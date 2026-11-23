@@ -1,0 +1,13 @@
+# This repo tracks only the meta layer: status, tooling, memory.
+# Every folder here is its own git repo, so everything is ignored by default
+# and only the meta files are un-ignored. New projects need no edit here.
+/*
+
+!/.gitignore
+!/PROJECTS.md
+!/projects.sh
+!/memory/
+
+# noise
+.DS_Store
+*.tmp
