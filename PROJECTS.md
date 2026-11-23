@@ -1,14 +1,14 @@
 # Projects
 
-Generated 2026-11-23 00:40 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-23 01:17 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 2 | 2026-11-22 23:10 README.md |
-| `/mnt/fire/StarDrive` | main | 2026-11-20 | 4 | 12 | 2026-11-22 14:22 docs/kit/prompts/weapon-logic.html |
-| `/mnt/fire/StarDrive/docs/kit` | main | 2026-11-22 | 11 | 0 | 2026-11-22 14:22 prompts/weapon-logic.html |
+| `/mnt/fire/StarDrive` | main | 2026-11-20 | 4 | 12 | 2026-11-23 01:16 .claude/skills/playtest-review/SKILL.md |
+| `~/Code/kit` | main | 2026-11-22 | 11 | 0 | 2026-11-23 01:16 test-prompt.py |
 
 ## In flight
 
@@ -82,16 +82,16 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-17 03:13  docs/era-explorer
 - 2026-11-17 00:45  docs/kit-plan.md
 
-### /mnt/fire/StarDrive/docs/kit
+### ~/Code/kit
 
+- 2026-11-23 01:16  test-prompt.py
+- 2026-11-23 01:16  build-moddable.py
 - 2026-11-22 14:22  prompts/moddable-content.html
 - 2026-11-22 14:22  moddable/tech.html
 - 2026-11-22 14:22  moddable/ships.html
 - 2026-11-22 14:22  moddable/races-diplomacy.html
 - 2026-11-22 14:22  moddable/game-options.html
 - 2026-11-22 14:22  moddable-audit.txt
-- 2026-11-22 14:21  build-moddable.py
-- 2026-11-22 14:18  test-prompt.py
 - 2026-11-22 14:18  moddable-content-explainer-prompt.md
 - 2026-11-22 07:17  moddable-data.py
 - 2026-11-22 07:15  moddable-data-world.py

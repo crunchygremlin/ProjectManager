@@ -12,7 +12,7 @@ roots=(
   "$HOME/Code/pixel-dungeon"
   "$HOME/Code/scratch"
   "/mnt/fire/StarDrive"
-  "/mnt/fire/StarDrive/docs/kit"
+  "$HOME/Code/kit"
 )
 
 # directories that make "newest file" useless if you count them

@@ -32,7 +32,7 @@ STATE = pathlib.Path.home() / ".config/manicode/projects"
 MAP = {
     "stardrive": "/mnt/fire/StarDrive",
     "darkdelve": "~/Code/DarkDelve",
-    "kit": "/mnt/fire/StarDrive/docs/kit",
+    "kit": "~/Code/kit",
     "pixel-dungeon": "~/Code/pixel-dungeon",
     "scratch": "~/Code/scratch",
 }

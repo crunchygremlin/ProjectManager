@@ -11,8 +11,8 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
   `docs/milestones.html`, `docs/modding-exploration-plan.md`, `docs/ai-driven-tests.md`,
   `UnitTests/AITests/Empire/TreatyVsWarPlanTests.cs`,
   `UnitTests/Ships/FreighterHullCarrierTests.cs`, `.mailmap`, `AGENTS.md`.
-- `docs/kit` is a separate repo (`SDBlackBox/StarDrive-community-kit`) nested inside;
-  11 modified files, all from a single afternoon (2026-11-22 14:18-14:22).
+- The community kit moved out to `~/Code/kit` on 2026-11-23 — see `kit.md`; it used to
+  be nested here.
 - Submodules `SDNative/NanoMesh` and `SDNative/ReCpp` are uninitialized (empty dirs).
 - Review bar: `AGENTS.md` -> `.claude/skills/self-review-before-commit/stardrive-checklist.md`.
 - Open question: move to `~/Code`? Stayed on `/mnt/fire` for NVMe speed. Revisit only

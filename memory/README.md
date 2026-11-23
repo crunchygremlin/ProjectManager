@@ -22,7 +22,7 @@ is born, delete one when it dies.
 |---|---|---|---|
 | StarDrive | `/mnt/fire/StarDrive` | `TeamStarDrive/StarDrive`, branch `main` | `stardrive.md` |
 | darkdelve | `~/Code/DarkDelve` | `crunchygremlin/DarkDelve`, branch `master` | `darkdelve.md` |
-| kit | `/mnt/fire/StarDrive/docs/kit` | `SDBlackBox/StarDrive-community-kit`, branch `main` | notes currently in `stardrive.md` |
+| kit | `~/Code/kit` | `SDBlackBox/StarDrive-community-kit`, branch `main` | `kit.md` |
 | pixel-dungeon | `~/Code/pixel-dungeon` | `00-Evan/shattered-pixel-dungeon` fork, branch `master` | `pixel-dungeon.md` |
 | scratch | `~/Code/scratch` | local only, branch `main`, no commits | `scratch.md` |
 
