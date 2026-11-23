@@ -135,9 +135,10 @@ def show(name, index, chars, last, as_json):
         sys.exit(f"{name} has {len(cs)} chats, index {index} out of range")
     chat = cs[index]
     f = chat / "chat-messages.json"
-    print(f"{name}  {chat.name}  path={path}  state={state_dir(path).name}")
     if not f.exists():
         sys.exit(f"{f} missing - this chat has only a log, no transcript")
+    if not as_json:
+        print(f"{name}  {chat.name}  path={path}  state={state_dir(path).name}")
     recs = [r for r in json.loads(f.read_text()) if isinstance(r, dict)]
     payload = [
         {
@@ -158,9 +159,10 @@ def show(name, index, chars, last, as_json):
         body = "\n".join("    " + line for line in text.splitlines()[:12])
         return f"  [{item['variant']}] {item['timestamp'] or ''}\n{body}"
 
-    print(f"  {len(payload)} records, {sum(1 for p in payload if p['text'].strip())} with text\n")
+    with_text = [p for p in payload if p["text"].strip()]
+    print(f"  {len(payload)} records, {len(with_text)} with text\n")
     print("-- first")
-    print(fmt(payload[0]) if payload else "    (empty transcript)")
+    print(fmt(with_text[0]) if with_text else "    (no text in transcript)")
     if last and len(payload) > 1:
         tail = payload[-last:]
         print(f"\n-- last {min(last, len(payload))}")
