@@ -1,12 +1,11 @@
 # Projects
 
-Generated 2026-11-22 23:11 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-23 00:40 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
-| `~/Code/pd/pixel-dungeon` | master | 2015-10-01 | 0 | 0 | 2026-06-20 15:44 src/com/watabou/pixeldungeon/windows/WndWandmaker.java |
 | `~/Code/scratch` | main | (no commits) | 0 | 2 | 2026-11-22 23:10 README.md |
 | `/mnt/fire/StarDrive` | main | 2026-11-20 | 4 | 12 | 2026-11-22 14:22 docs/kit/prompts/weapon-logic.html |
 | `/mnt/fire/StarDrive/docs/kit` | main | 2026-11-22 | 11 | 0 | 2026-11-22 14:22 prompts/weapon-logic.html |

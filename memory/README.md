@@ -24,7 +24,6 @@ is born, delete one when it dies.
 | darkdelve | `~/Code/DarkDelve` | `crunchygremlin/DarkDelve`, branch `master` | `darkdelve.md` |
 | kit | `/mnt/fire/StarDrive/docs/kit` | `SDBlackBox/StarDrive-community-kit`, branch `main` | notes currently in `stardrive.md` |
 | pixel-dungeon | `~/Code/pixel-dungeon` | `00-Evan/shattered-pixel-dungeon` fork, branch `master` | `pixel-dungeon.md` |
-| pd | `~/Code/pd/pixel-dungeon` | original 2015 `watabou` tree, branch `master` | same file, redundant clone |
 | scratch | `~/Code/scratch` | local only, branch `main`, no commits | `scratch.md` |
 
 `projects.sh` reads its own `roots` array, so a new project needs a row here and a

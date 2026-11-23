@@ -10,7 +10,6 @@ set -uo pipefail
 roots=(
   "$HOME/Code/DarkDelve"
   "$HOME/Code/pixel-dungeon"
-  "$HOME/Code/pd/pixel-dungeon"
   "$HOME/Code/scratch"
   "/mnt/fire/StarDrive"
   "/mnt/fire/StarDrive/docs/kit"
