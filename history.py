@@ -6,6 +6,7 @@
     history.py darkdelve show           # newest chat: first prompt + last exchanges
     history.py darkdelve show 2         # second-newest chat
     history.py darkdelve show --chars 1200 --last 8
+    history.py grep "shadowbrain"      # search every chat on this machine
 
 Where this lives:
     ~/.config/manicode/projects/<basename of the project path>/chats/<ISO time>/
@@ -22,6 +23,7 @@ anywhere as long as it keeps its name.
 
 import json
 import pathlib
+import re
 import sys
 
 STATE = pathlib.Path.home() / ".config/manicode/projects"
@@ -170,8 +172,54 @@ def show(name, index, chars, last, as_json):
             print(fmt(item))
 
 
+def all_chats():
+    """Every (project, chat dir, transcript) on disk, newest chat first."""
+    if not STATE.is_dir():
+        return []
+    out = []
+    for pdir in sorted(STATE.iterdir()):
+        cdir = pdir / "chats"
+        if not cdir.is_dir():
+            continue
+        for chat in sorted((p for p in cdir.iterdir() if p.is_dir()), key=lambda p: p.name, reverse=True):
+            f = chat / "chat-messages.json"
+            if f.exists():
+                out.append((pdir.name, chat, f))
+    return out
+
+
+def grep(pattern, limit):
+    """Case-insensitive search across every stored chat, one line per record."""
+    rx = re.compile(pattern, re.I)
+    hits = 0
+    for project, chat, f in all_chats():
+        try:
+            recs = json.loads(f.read_text())
+        except Exception as exc:
+            print(f"(skipped {project}/{chat.name}: {exc})", file=sys.stderr)
+            continue
+        if not isinstance(recs, list):
+            continue
+        for i, rec in enumerate(recs):
+            if not isinstance(rec, dict):
+                continue
+            text = text_of(rec)
+            mt = rx.search(text)
+            if not mt:
+                continue
+            a, b = max(0, mt.start() - 160), min(len(text), mt.end() + 220)
+            snip = " ".join(text[a:b].split())
+            who = rec.get("variant") or rec.get("role") or "?"
+            print(f"{project:12} {chat.name[:19]} #{i:<4} {who}: {snip[:400]}")
+            hits += 1
+            if limit and hits >= limit:
+                print(f"\n({hits} hits, stopped at --limit {limit})")
+                return
+    print(f"\n{hits} hits")
+
+
 def main(argv):
-    chars, last, as_json = 600, 4, False
+    chars, last, as_json, limit = 600, 4, False, 25
     rest = []
     i = 0
     while i < len(argv):
@@ -180,10 +228,17 @@ def main(argv):
             chars = int(argv[i + 1]); i += 2; continue
         if a == "--last" and i + 1 < len(argv):
             last = int(argv[i + 1]); i += 2; continue
+        if a == "--limit" and i + 1 < len(argv):
+            limit = int(argv[i + 1]); i += 2; continue
         if a == "--json":
             as_json = True; i += 1; continue
         rest.append(a); i += 1
 
+    if rest and rest[0] in ("grep", "search"):
+        if len(rest) < 2:
+            sys.exit("usage: history.py grep PATTERN [--limit N]")
+        grep(rest[1], limit)
+        return
     if not rest:
         listing(list(MAP))
         return
@@ -191,7 +246,7 @@ def main(argv):
         listing([rest[0]])
         return
     if rest[1] != "show":
-        sys.exit("usage: history.py [project] [show [index]] [--chars N] [--last N] [--json]")
+        sys.exit("usage: history.py [project] [show [index]] | grep PATTERN  [--chars N] [--last N] [--limit N] [--json]")
     show(rest[0], int(rest[2]) if len(rest) > 2 else 0, chars, last, as_json)
 
 

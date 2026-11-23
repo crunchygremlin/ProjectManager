@@ -4,10 +4,12 @@
 /*
 
 !/.gitignore
+!/AGENTS.md
 !/PROJECTS.md
 !/projects.sh
 !/history.py
 !/memory/
+!/skills/
 
 # noise
 .DS_Store
