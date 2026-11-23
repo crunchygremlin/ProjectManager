@@ -6,6 +6,7 @@
 !/.gitignore
 !/PROJECTS.md
 !/projects.sh
+!/history.py
 !/memory/
 
 # noise

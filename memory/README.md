@@ -29,3 +29,17 @@ is born, delete one when it dies.
 
 `projects.sh` reads its own `roots` array, so a new project needs a row here and a
 line there. Everything else in `~/Code` is ignored by this repo by design.
+
+## Freebuff state
+
+- Chats live in `~/.config/manicode/projects/<basename of the project path>/chats/<ISO time>/`.
+  `chat-meta.json` carries `messageCount` and `firstPrompt`; `chat-messages.json` is the
+  transcript; `log.jsonl` is client debug output, not conversation.
+- The client picks that directory by the folder **basename**, not by the project-id UUID.
+  So a repo can move (`/mnt/fire/StarDrive` -> `~/Code/StarDrive`) and keep its history,
+  but renaming it strands the old chats. Two checkouts with the same basename share one.
+- `.freebuff/project-id` UUIDs seen so far: StarDrive `1e5942aa-5d6f-4201-bdd2-9890cb1206cb`,
+  DarkDelve `a079f7d4-5f9a-40f1-b392-0aedbf8354bb`. Nothing else has one; the marker only
+  appears in git repos launched directly, so it is not a reliable project registry.
+- `~/Code/history.py <project>` lists those chats; `... show` prints the newest transcript's
+  first prompt and last exchanges, which is how a session gets reloaded into context.
