@@ -35,7 +35,8 @@ Do not run bare `git` in this directory and read it as a subproject's state.
 
 ## House rules
 
-- `~/Code` has no remote. Nothing here is pushed anywhere.
+- `~/Code` has a private remote: `crunchygremlin/ProjectManager` (`origin`).
+  Committing here does not push; push deliberately.
 - Anything not explicitly un-ignored in `.gitignore` stays out of this repo, so
   sub-repos never become gitlinks.
 - Memory entries are facts and dates, newest at the top; delete what is settled.
