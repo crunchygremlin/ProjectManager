@@ -10,6 +10,8 @@
 !/history.py
 !/memory/
 !/skills/
+!/shadowbrain-soft-scope.patch
+!/shadowbrain-soft-scope.sh
 
 # noise
 .DS_Store
