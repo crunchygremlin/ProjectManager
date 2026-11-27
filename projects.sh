@@ -8,6 +8,7 @@
 set -uo pipefail
 
 roots=(
+  "$HOME/Code/era-explorer"
   "$HOME/Code/DarkDelve"
   "$HOME/Code/pixel-dungeon"
   "$HOME/Code/scratch"

@@ -1,14 +1,15 @@
 # Projects
 
-Generated 2026-11-23 01:17 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-26 21:08 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
+| `~/Code/era-explorer` | main | 2026-11-26 | 0 | 0 | 2026-11-26 21:08 ship-programme-plan.md |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
-| `~/Code/scratch` | main | (no commits) | 0 | 2 | 2026-11-22 23:10 README.md |
-| `/mnt/fire/StarDrive` | main | 2026-11-20 | 4 | 12 | 2026-11-23 01:16 .claude/skills/playtest-review/SKILL.md |
-| `~/Code/kit` | main | 2026-11-22 | 11 | 0 | 2026-11-23 01:16 test-prompt.py |
+| `~/Code/scratch` | main | (no commits) | 0 | 6 | 2026-11-26 21:04 shadowbrain-stardrive-champion.jsonl |
+| `/mnt/fire/StarDrive` | main | 2026-11-26 | 5 | 57 | 2026-11-26 21:04 docs/combat-design-loop-arena.md |
+| `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
 
@@ -60,39 +61,75 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/scratch
 
+- 2026-11-26 21:04  shadowbrain-stardrive-champion.jsonl
+- 2026-11-26 20:51  shadowbrain-stardrive-arena.jsonl
+- 2026-11-26 17:16  shadowbrain-mcp-tools-missing.jsonl
+- 2026-11-26 17:07  shadowbrain-kit-translation.jsonl
 - 2026-11-22 23:10  README.md
 - 2026-11-22 23:10  .gitignore
 
 ### /mnt/fire/StarDrive
 
+- 2026-11-26 21:04  docs/combat-design-loop-arena.md
+- 2026-11-26 21:04  docs/champion-talon-slayer.md
+- 2026-11-26 21:03  game/StarDrive
+- 2026-11-26 21:03  game/Content/ShipDesigns/Prototypes/Talon Slayer mk1.design
+- 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V8.design
+- 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V7.design
+- 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V6.design
+- 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V5.design
+- 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V4.design
+- 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V3.design
+- 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V2.design
+- 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V1.design
+- 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V0.design
+- 2026-11-26 20:51  docs/combat-design-loop.md
+- 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V8.design
+- 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V7.design
+- 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V6.design
+- 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V5.design
+- 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V4.design
+- 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V3.design
+- 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V2.design
+- 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V1.design
+- 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V0.design
+- 2026-11-26 20:48  UnitTests/Ships/CombatDataCollectionTests.cs
+- 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V8.design
+- 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V7.design
+- 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V6.design
+- 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V5.design
+- 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V4.design
+- 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V3.design
+- 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V2.design
+- 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V1.design
+- 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V0.design
+- 2026-11-26 20:44  game/Content/ShipDesigns/Prototypes/AI G1 V1.design
+- 2026-11-26 20:43  game/Content/ShipDesigns/Prototypes/AI G1 V8.design
+- 2026-11-26 20:43  game/Content/ShipDesigns/Prototypes/AI G1 V7.design
+- 2026-11-26 20:43  game/Content/ShipDesigns/Prototypes/AI G1 V6.design
+- 2026-11-26 20:43  game/Content/ShipDesigns/Prototypes/AI G1 V5.design
+- 2026-11-26 20:43  game/Content/ShipDesigns/Prototypes/AI G1 V4.design
+- 2026-11-26 20:43  game/Content/ShipDesigns/Prototypes/AI G1 V3.design
+- 2026-11-26 20:43  game/Content/ShipDesigns/Prototypes/AI G1 V2.design
+- 2026-11-26 20:43  game/Content/ShipDesigns/Prototypes/AI G1 V0.design
+- 2026-11-26 18:21  game/Content/ShipDesigns/Prototypes/AI P5 Anvil.design
+- 2026-11-26 18:21  game/Content/ShipDesigns/Prototypes/AI P4 Anvil.design
+- 2026-11-26 18:14  game/Content/ShipDesigns/Prototypes/AI P3 Anvil.design
+- 2026-11-26 18:06  game/Content/ShipDesigns/Prototypes/AI P2 Anvil.design
+- 2026-11-26 18:02  game/Content/ShipDesigns/Prototypes/AI P1 Anvil.design
+- 2026-11-26 15:41  .gitignore
+- 2026-11-26 15:33  UnitTests/SDUnitTests.csproj
 - 2026-11-22 14:18  AGENTS.md
 - 2026-11-22 01:54  .claude/skills/playtest-review
 - 2026-11-21 22:44  README.md
-- 2026-11-21 22:43  UnitTests/SDUnitTests.csproj
-- 2026-11-21 22:43  .gitignore
 - 2026-11-21 19:00  docs/modding-exploration-plan.md
 - 2026-11-18 02:50  .mailmap
 - 2026-11-18 02:38  docs/code-findings.md
 - 2026-11-18 02:38  docs/ai-driven-tests.md
-- 2026-11-18 02:32  game/StarDrive
 - 2026-11-18 02:31  UnitTests/Ships/FreighterHullCarrierTests.cs
 - 2026-11-18 02:27  game/Content/ShipDesigns/TEST_Carrier_Med.design
 - 2026-11-17 23:44  UnitTests/AITests/Empire/TreatyVsWarPlanTests.cs
 - 2026-11-17 21:24  docs/milestones.html
 - 2026-11-17 03:13  docs/era-explorer
 - 2026-11-17 00:45  docs/kit-plan.md
-
-### ~/Code/kit
-
-- 2026-11-23 01:16  test-prompt.py
-- 2026-11-23 01:16  build-moddable.py
-- 2026-11-22 14:22  prompts/moddable-content.html
-- 2026-11-22 14:22  moddable/tech.html
-- 2026-11-22 14:22  moddable/ships.html
-- 2026-11-22 14:22  moddable/races-diplomacy.html
-- 2026-11-22 14:22  moddable/game-options.html
-- 2026-11-22 14:22  moddable-audit.txt
-- 2026-11-22 14:18  moddable-content-explainer-prompt.md
-- 2026-11-22 07:17  moddable-data.py
-- 2026-11-22 07:15  moddable-data-world.py
 
