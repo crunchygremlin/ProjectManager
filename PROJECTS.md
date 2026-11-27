@@ -1,14 +1,14 @@
 # Projects
 
-Generated 2026-11-26 21:08 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-26 23:10 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
 | `~/Code/era-explorer` | main | 2026-11-26 | 0 | 0 | 2026-11-26 21:08 ship-programme-plan.md |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
-| `~/Code/scratch` | main | (no commits) | 0 | 6 | 2026-11-26 21:04 shadowbrain-stardrive-champion.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-26 | 5 | 57 | 2026-11-26 21:04 docs/combat-design-loop-arena.md |
+| `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
+| `/mnt/fire/StarDrive` | main | 2026-11-26 | 7 | 84 | 2026-11-26 23:09 combat-data/nn/SCHEMA.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -61,6 +61,9 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/scratch
 
+- 2026-11-26 23:10  shadowbrain-stardrive-nn-shape.jsonl
+- 2026-11-26 22:02  shadowbrain-stardrive-arena-scale.jsonl
+- 2026-11-26 21:31  shadowbrain-stardrive-era1-grid.jsonl
 - 2026-11-26 21:04  shadowbrain-stardrive-champion.jsonl
 - 2026-11-26 20:51  shadowbrain-stardrive-arena.jsonl
 - 2026-11-26 17:16  shadowbrain-mcp-tools-missing.jsonl
@@ -70,9 +73,39 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-11-26 22:00  game/StarDrive
+- 2026-11-26 21:59  Ship_Game/Utils/Log.cs
+- 2026-11-26 21:54  UnitTests/Ships/CombatDataCollectionTests.cs
+- 2026-11-26 21:45  Ship_Game/Spatial/SpatialManager.cs
+- 2026-11-26 21:38  docs/ship-ai-g4-v8-deckplan.md
+- 2026-11-26 21:31  game/Content/ShipDesigns/Prototypes/Talon Slayer mk1-e1.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r4c4.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r4c3.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r4c2.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r4c1.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r4c0.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r3c4.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r3c3.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r3c2.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r3c1.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r3c0.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r2c4.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r2c3.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r2c2.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r2c1.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r2c0.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r1c4.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r1c3.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r1c2.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r1c1.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r1c0.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r0c4.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r0c3.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r0c2.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r0c1.design
+- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r0c0.design
 - 2026-11-26 21:04  docs/combat-design-loop-arena.md
 - 2026-11-26 21:04  docs/champion-talon-slayer.md
-- 2026-11-26 21:03  game/StarDrive
 - 2026-11-26 21:03  game/Content/ShipDesigns/Prototypes/Talon Slayer mk1.design
 - 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V8.design
 - 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V7.design
@@ -93,7 +126,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V2.design
 - 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V1.design
 - 2026-11-26 20:50  game/Content/ShipDesigns/Prototypes/AI G3 V0.design
-- 2026-11-26 20:48  UnitTests/Ships/CombatDataCollectionTests.cs
 - 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V8.design
 - 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V7.design
 - 2026-11-26 20:47  game/Content/ShipDesigns/Prototypes/AI G2 V6.design
