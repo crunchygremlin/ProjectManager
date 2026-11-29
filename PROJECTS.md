@@ -1,15 +1,15 @@
 # Projects
 
-Generated 2026-11-28 23:12 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-28 23:55 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/stardrive-ship-lab` | main | 2026-11-28 | 0 | 0 | 2026-11-28 23:11 state.html |
+| `~/Code/stardrive-ship-lab` | main | 2026-11-28 | 0 | 0 | 2026-11-28 23:55 carriers.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 0 | 0 | 2026-11-26 21:08 ship-programme-plan.md |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-28 | 13 | 600 | 2026-11-28 23:02 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-28 | 13 | 606 | 2026-11-28 23:51 combat-data/arena-kestrel6-wing.txt |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -74,9 +74,15 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-11-28 23:50  game/Content/ShipDesigns/Prototypes/LLM Kestrel Talon.design
+- 2026-11-28 23:48  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV8.design
+- 2026-11-28 23:48  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV7.design
+- 2026-11-28 23:26  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV6.design
+- 2026-11-28 23:25  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV5.design
+- 2026-11-28 23:24  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV4.design
+- 2026-11-28 23:20  game/StarDrive
 - 2026-11-28 22:12  UnitTests/Ships/CombatDataCollectionTests.cs
 - 2026-11-28 22:12  Ship_Game/Troops/Troop.cs
-- 2026-11-28 22:12  game/StarDrive
 - 2026-11-28 22:11  Ship_Game/Universe/SolarBodies/SolarSystemBody.cs
 - 2026-11-28 22:11  Ship_Game/Ships/CombatTelemetry.cs
 - 2026-11-28 22:08  Ship_Game/Ships/Components/LoyaltyChanges.cs
