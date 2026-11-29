@@ -4,6 +4,24 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 
 ## 2026-11-29
 
+- Boarding defence is a control pool, and the skill now carries it (2026-11-29): `MechanicalBoardingDefense`
+  is summed from `Active && Powered` command modules only - `Bridge` 30, `Cockpit` 10, `CIC` 50, floor 1 -
+  and `Powered` is the conduit graph, not the power store, so nothing external can switch it off; only killing
+  the module removes points, and repair is `if (!InCombat)`. Attackers roll `Strength` x `BoardingStrength`
+  (Space Marine 4.5 a round) against the pool, defence rolls 50 % - level per point (20 % EMPed). Measured in
+  `CV26` vs `mk3-d` (defence 50), 20 flights: 6+ landings captured 5 of 5 in the Space Marine seat, 5 or
+  fewer 0 of 5 - about **8 defence points per marine**. Fits: 50 (`Bridge`+2 `Cockpit`, or one `CIC`) holds
+  5-6; `CIC`+`Bridge` 80 holds 9-10. Ships per target by arithmetic (2-v-1 is not flyable): 2 for a
+  50-defence cruiser or `Apollo` (30 + 2 troops), 3 for an 80-defence `CIC` fit. Our own Kestrels carry only
+  a `Cockpit` (10) and are one marine from being taken.
+
+- Siphon cannot help boarding (2026-11-29): `LLM Kestrel CV26` = CV20 with the two `EMPTurret2x2` swapped for
+  `SiphonBeamTurret2x2` (one knob, 10,400 research vs 11,100, gate clean) took `mk3-d` **9 of 20** vs CV20's
+  13 of 30 - the same rate for 700 fewer points. `CauseSiphonDamage` runs only from
+  `CauseSpecialBeamDamageToShield`, `SiphonBeam` has `DamageAmount` 0 and no `PowerDamage`, so it does no
+  module damage and drains no store; the defence pool rides on `Powered` wiring. Spec `arena-cap26.txt`, run
+  `sdrun-v26`; skill rows M50/M51.
+
 - Capture practice on `Blockade buster mk3-d` (2026-11-29): the ceiling is ~43 %, not consistency. Best build
   `LLM Kestrel CV20` (CV19 + 2 `OrdnanceLocker` -> `MarineBarracks2x2`, i.e. 8 marines, 4 bays, FA1 wing,
   2 EMP turrets, 11,100 research) took **13 of 30** fights, captures at 30-80 s. Nothing else moved it:
