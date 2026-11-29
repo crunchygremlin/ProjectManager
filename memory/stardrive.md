@@ -2,6 +2,28 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-11-29
+
+- Carrier ladder, rounds 1-4 (2026-11-29): `LLM Kestrel` CV13/CV15/CV16 against the five stock light
+  carriers, 20 flights a round, wing pinned on both sides. CV13+FA1 7 W/13 D/0 L; CV15 (2 x
+  `LRMmk2`, plate armour) 6/14/0 - each `LRMmk2` shot costs 32 ordnance, so it was dry at ~118 s and
+  dealt less than CV13 (387 k vs 423 k mean); CV16 (32 armour cells -> 8 x 2x2 `OrdnanceLocker`,
+  2,304 rounds, 279 s of fire) won 12/8, then 13/7 vs Talon and 11/9 vs FA1, no losses, never dry.
+  Cost 9,920 of the 11,610 budget. Designs committed `0b31ee6ef`; page `carriers.html` pushed
+  `61e4322`.
+- Harness: `Samples[-1].<A|B>.Ordnance` is the only end-of-fight ammo reading (`ShipA.HealthPercent`
+  is a static stat). The wing pin is still symmetric, so promoting only the enemy's hangar is not
+  flyable; every round puts the same fighter on both sides.
+
+## 2026-11-28
+
+- The yard validates the power budget (2026-11-28): `ShipDesignIssues.CheckPowerBudget` compares
+  `Ship.PowerFlowMax` with `PowerDemand` (all idle draws + every weapon at `PowerFireUsagePerSecond`),
+  as a new `DesignIssueType.PowerBudget` in the design screen's Issues panel and `run.sh check`
+  (`POWER|flow=..|demand=..|coverage=..%|SHORT`, printed for every design whether or not it clears
+  the 75 % completion gate). `Minor` 75-99 % coverage, `Major` 50-75 %, `Critical` under 50 %; it
+  stays quiet when `recharge < 0`, which `NegativeRecharge` already reports. Unit test missing.
+
 ## 2026-11-22
 
 - Last build: 2026-11-18 02:32 (`obj/Debug/StarDrive.dll`, `UnitTests/bin/Debug/*`,
@@ -49,6 +71,301 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
   matchups, 205,920 flights at 20 reps ~ 30 min at 114 flights/s; first cut 72 designs / 2,556
   matchups / 51,120 flights / ~7.5 min. Machine `python3` has no numpy, so `export` writes CSV
   and skips the `.npz`.
+- Dataset capacity (2026-11-27): the net is not the limit. A 2-layer MPNN (36/11 features, hidden
+  128) is ~139 k params with no per-design table, so N is free; a 24 GB card holds a few million
+  edges (~420 MB activations at 412 k). The limits are simulation (114 flights/s) and full-mode
+  storage (~390 KB/pair): N=28 -> 15 k flights, 2 min, 5.8 GB; N=70 -> 97 k flights, 14 min, 36 GB;
+  N=144 -> 412 k flights, 60 min, 157 GB; N=300 -> 4.4 h, 683 GB. Era bands are cumulative
+  (B1 0-1830, B2 2470-4400, B3 5140, B4 6390, B5 8700-10140; legal modules 113/138/142/149/154;
+  new weapon types per band 48/12/2/1/5), so era 1 already has ~28 legal designs and later bands add
+  mostly PD and delivery - build one cumulative graph with an era field, not five disjoint ones.
+  Reps per edge, not node count, is the quality constraint: +-11 pts at 20 reps, +-8 at 40, +-5 at 100.
+- Field trial harness (2026-11-27): `combat-data/tools/field.py` flies designs against a
+  role-balanced field picked from `pool-e<era>.json` (`--field e1 --k 6 --reps 3 --fly`,
+  `--report <tag>`, `--design` takes a comma list, `--against` names opponents directly). The
+  arena flies one ship a side, so a task fleet cannot be flown as a fleet; `FleetRatios` /
+  `FleetShips.ExtractShipSet` only chooses which roles to face. 18 flights = 0.4 s of sim.
+- Hull ladder measured (2026-11-27): Hunter 200, Gunboat 480, LightCruiser 1,200 (all era 1),
+  Battleship 3,500 (era 2), Dreadnought 6,500 (era 5). The LightCruiser is therefore an era-1
+  hull, and era 2's new hull is the Battleship, which beat the e2 LightCruiser 12/12 (dead in
+  15 s, taking 54,525-88,516). Frigates go 0/9 vs light cruisers. e3/e4 add weapons but no hull,
+  so the five bands are three hull eras: cruiser e1, battleship e2-e4, dreadnought e5. No
+  destroyer hull exists for any of the nine styles (the RoleName slot is unused), and there is
+  no heavy cruiser: Terran cells are Hunter 42, Gunboat 70, Heavy Gunboat 94, LightCruiser 310,
+  Battleship 780, Dreadnought 1,378. The 420-cell Light Carrier has role cruiser but is excluded
+  as a carrier, the largest human hull a duel pool ignores.
+- Trial results (2026-11-27), after the thruster fix: Talon Slayer mk1-e1 10/18 vs an e1 field
+  (all corvettes dead, 0/3 vs both light cruisers even when it out-damaged one 30,333-29,162)
+  and 6/12 vs an e2 field (kills e2 corvettes/gunboats, loses to e2 cruiser and battleship).
+  E1 and E2 Gunboat each go 0/9 vs light cruisers, dead in 11 s: one era = about one hull class.
+- Gotcha (2026-11-27): `WarpEngine_*` is typed `Engine` with thrust 0, so picking engines by
+  type gives a ship two drives and no thruster; with `strict: false` mkdesign silently drops
+  the module that will not fit. Those ships have zero speed and produce fights where neither
+  side fires. `erapool.py` now requires `thrust > 0`, tries engine sizes as fallbacks, and
+  `check` fails a design with no thruster (column `no thr`).
+- Per-era pools built (2026-11-27): `combat-data/tools/erapool.py` (`list`, `build --era all
+  --reps 20`, `check`) writes one all-pairs pool per Human band, node = hull x weapon family x
+  defence, gated on the research cost of the unlocking tech and excluding all 28 secret-gated
+  modules. Human hulls are the Terran ones (race file `ship_type: Terran`, not Cordrazine): 4 at
+  era 1, 5 from 2, 6 from 5 (Dreadnought 6,500).  200 nodes / 158,560 flights across e1-e5 after the plasma cut, 45 GB
+  raw / 2.1 GB on disk; e2-e4 are the same node set because only 3 weapons arrive after 4,400.
+  No explosive family exists (bombs are planet-only), and plasma is dropped: its only mount
+  reaches 1,000 vs a 24,000 start and dealt 0 in 12 of 12 flights (`MIN_RANGE = 4000`).
+  Hunter has two outward cells and carries one 1x2 gun or one rack; IonCannon1x2 hit for 6,144
+  while HVVulcanCannon dealt 0 in 4 of 4, so a dud is per-mount and only a flight finds it. Outputs: `pool-<era>.json`, `arena-<era>-pool.txt`.
+- Sharding (2026-11-27): `combat-data/tools/shard.py` (plan/check/stitch) + `shard-run.sh` split
+  the pair matrix into N arena specs and merge results; e1 = 992 pairs in 8 shards, check proves
+  each pair once, stitch reads the `log-*.txt` PASS/FAIL lines (not 460 GB of duel JSONs) and
+  writes `index-<tag>.json` with the glob for `nnshape.py export`. Spec paths resolve against the
+  harness cwd - make them absolute before cd.
+- Stance is a design attribute, not a flight setting (2026-11-27): `DefaultCombatState` lives in the
+  .design and `Ship_Initialize` applies it at spawn, so stance is a node axis the net must emit. 13
+  values in `Ship_Game/AI/ShipAI/CombatState.cs`; 7 are ranged movement (Artillery, BroadsideLeft/
+  Right, OrbitLeft/Right, AttackRuns, ShortRange), 2 stationary (HoldPosition, OrbitalDefense), rest
+  non-fighting. Stance is now a build axis: `STANCES = ShortRange/Artillery/AttackRuns` in erapool.py,
+  mirrors skipped. Terran Light Carrier hull is unlock-free, its FighterBay needs FighterTheory (550
+  RP). `DebugDisableShipLaunch` (PrepareHarness) only blocks planet/shipyard launch plans; hangar
+  fighters are gated by `CarrierBays.DisableFighterLaunch`, unset in the arena - a carrier has no
+  fighters because no design carries a FighterBay with a per-slot HangarShipUID. One pool now, no
+  eras: 192 nodes, 36,672 pairs, 733,440 flights at 20 reps, 208 GB raw / 10.3 GB disk, ~3.1 h on 8
+  installs. 8 hulls x 4 families x 2 defences x 3 stances; Hunter packs only with 1x1/1x2 fallbacks.
+  Era gates are gone from erapool.py (BANDS = [('full', inf)]); ungated modules now count as legal.
+- Scenario datasets (2026-11-27, planned not built): freighters/colony/troop/scout/carriers come
+  after the duel matrix as a second dataset - same node features, different targets, so a separate
+  edge table, never merged into the battle tensor. Harness shape: a `scenario` mode beside `arena` in
+  `UnitTests/bin/Debug/_runner/Program.cs`. What the code already measures: freighter =
+  `ShipAI_Trade` + `Planet_Trade.AverageFoodImportTurns`; colony = `Ship_Cargo.StartingEquipment()`
+  (NumberOfFood/Equipment/Colonists/DeployBuildingOnColonize) plus arrival time - production and
+  population are planet tiles and fertility, not the ship; troop = `LandTroopsOnPlanet` landed count
+  against `Planet_BuildDefenses`; scout = `Ship.SensorRange` (20,000 default), mostly geometry.
+  Order: scout, colony, freighter, troop.
+- Lineages, 2026-11-27 (measured): `combat-data/tools/lineage.py` screens every stance design of
+  one hull (24 per hull) against same-hull anchors + one weak reference, then loops evolve.py with
+  cap 8 gens, plateau 2 at +2%. Result 243 designs from 6 of 8 hulls: Light Carrier 7 gens/63,
+  Hunter 5/45, Heavy Gunboat 5/45, Gunboat 4/36, Battleship 4/36, Dreadnought 2/18
+  (`lineages.json`, designs named `AI L*`). Military Transport and LightCruiser never engaged:
+  0 of 48 pairs in 200 s despite dps>0 and thrust/mass~20 on all 24 designs - open packer/power
+  defect. Hunter is flight-inert for kinetic/energy/beam (only guided lands hits, 18 of 24 nodes
+  dead), so `erapool.py check` (guns present) does not prove a design fights. Fitness vs a weak
+  anchor saturates (209k, 368k) because dealt/(taken+1) divides by ~0; rank within a round only.
+  evolve.py mount types fixed: weapons are Turret, Weapon, MainGun, MissileLauncher, Bomb, Drone
+  (was Turret/Weapon only, so every missile-elite mutation was skipped).
+- Training-set spec, the formula behind the plan (2026-11-27, restated from the chat after a
+  compaction lost it, then corrected twice by the owner; final wording 2026-11-27):
+  **designs = empire × signature-tags × signature × combat stance.** Role is not an axis - it is
+  derived from the signature (`RoleData.GetDesignRole`), and a tag set is a property of the
+  signature, so the product is a coverage grid filled by generated signatures, not a count (the
+  doc's own `role × group × signature` overcount, SCHEMA 294). The opponent side is a mirror of
+  AI-built ships - one empire is not enough, though it may be deferred for the first test.
+  Signature tags are the multi-label groups of `groups.py` (31 from 199 modules; "kinetic, shields,
+  armour, point defence" is one such set), enumerated so that each (empire, tag-set) cell holds
+  signatures covering different tag combinations - the axis the 192-node pool never varied; there is
+  no era axis either. (My earlier "race × role × signature × 2" was a misreading of this.) empire = every
+  empire whose own tech tree unlocks the hull, fully unlocked apart from secrets: measured, that is
+  8 races at 5-7 duel hulls each, Remnant 1 (Xeno Cruiser only), Corsair and Draugar none - see the
+  hull-validity bullet; role = *derived* from the modules (`RoleData.GetDesignRole`) and not the
+  hull, so
+  freighters, colony ships, troop ships, scouts, carriers and support ships belong in the data - the
+  net is meant to be given hull + role + the pile of modules this race can field and emit a design,
+  so the civil roles are how it learns engines/cargo/colonisation/landing trade-offs, not filler;
+  signature = the module multiset on a hull (`signature.py`), with sig-group as a multi-label
+  feature. Order of work: all
+  combat roles first, then scenario datasets for the civil ones (freighter = goods delivered over
+  time, colony = time and modules that make a good colony ship, troop = landings, scout = sensor
+  coverage, carrier = fighter complement). Combat stance is a build axis, not a separate edge -
+  owner: "the combat stance is baked into the ship design": `DefaultCombatState=` in the `.design`,
+  applied at spawn; `CombatState.cs` has 13 values and the pool carries **3 for now** (owner: "we
+  likely can reduce it by taking only these stances for now"): ShortRange, Artillery, AttackRuns -
+  the three where the ship picks a distance against its weapon range, which is what a missile boat
+  gets wrong by closing. Deferred: Broadside L/R and Orbit L/R (mirrors add pairs, not decisions),
+  HoldPosition/OrbitalDefense (fixed targets); Evade/AssaultShip/GuardMode/None never fight. 9
+  stances would be 504 Terran designs / 21.5 h / 1.44 TB raw; 3 is 168 / 2.4 h / 159 GB.
+  Coverage on 2026-11-27: 1 race of 10 (Terran), 64 signatures x 3 stances = 192 designs, 4 roles,
+  243 evolved designs across 6 of 8 hulls; **race axis 0 of 8 usable races, civil roles 0 designs,
+  sig-group only a feature, and 48 of the 192 sit on hull files no tech unlocks.**
+
+- Hulls must be researchable (2026-11-27, parsed `game/Content/Technology/**/*.xml`: 190 techs,
+  125 hull files). A hull counts only if a non-secret technology lists it in `HullsUnlocked`,
+  because "no empire can use hulls it can not normally research". 53 combat-role hulls pass over 8
+  races (45 once single-seat fighters are dropped): Terran 8/7, Kulrathi 7/6, Vulfen 7/6,
+  Cordrazine/Draylok/Opteris/Pollops/Ralyeh 6/5, Remnant 1 (Xeno Cruiser @ Cruisers), Corsair and
+  Draugar 0. `Terran/Caravan` is `VisibleName=Military Transport` - a transport with no unlock
+  entry, so its 0 damage in 48 pairs is a freighter, not a packer bug - and the spaced
+  `Heavy Gunboat` / `Light Carrier` files duplicate the researchable `HeavyGunboat` / `LightCarrier`
+  (same role, same size, no tech names them): 24 + 24 of the 192 designs are those orphans, and
+  Light Carrier is also the lineage whose fitness saturated. `LightCruiser` **is** researchable
+  (Cruisers, 1,200, ShipHull, no prereq), so its zero damage is the open packer/power defect and
+  must be fixed before the pool grows.
+
+- Freighter hulls are out of the duel pool for now (owner, 2026-11-27: "we can do it later with
+  special scenarios rather than duel combat"). What the era work already established, so the
+  scenarios do not rediscover it: a carrier built on a freighter hull keeps `HullRole=freighter`
+  while deriving `RoleName.carrier` and setting `CanBuildCarriers`; the tech picker can target it and
+  then needs `FighterTheory`; the fleet planner picks it for a carrier slot
+  (`UnitTests/Ships/FreighterHullCarrierTests.cs`, 420 lines, one test per gate). And a freighter
+  only earns anything inside an economy - `CanSupplyStation` wants two colonies with free
+  export/import slots and `ShipAI_Trade` cancels when the exporter runs dry (SCHEMA 551) - which a
+  duel has no way to score. Carriers themselves stay legal nodes (LightCarrier @ Cruisers 1,200),
+  flying as gun platforms until `mkdesign` writes the 4th slot field that names a hangar's fighter.
+
+- Fighters are their own pool (2026-11-27, owner): "single pilot fights are also important. its what
+  the empire starts with and they are used in carriers", and carrier-only designs are spawn-only
+  ("there is a carrier only tag ... those cant be built by the game ai normally"). Built as
+  `erapool.py build --fighters`: the 8 researchable fighter hulls x families x defences x the 3
+  stances, **no warp engine** (a hangar fighter needs no FTL, `bill()` now skips the warp slot), each
+  design written `IsCarrierOnly=true` (`mkdesign.py`). That flag is the
+  design-level carrier restriction - `ShipDesign_WriterParser.cs:64` writes it,
+  `ShipTechLineFocusing.cs:112` refuses to target such a design without `CanBuildCarriers`,
+  `ShipAI.OrderAction.cs:885` keeps it with the carrier, `ShipDesign_Stats.cs:262` drops it from the
+  pickable set - so no game AI builds one; only a spawn produces one, which is what the arena does.
+
+- The first matrix is archived off the working drive (2026-11-27): 32,510 files / 3.74 GB (10,764 duel
+  json, 21,542 hits/samples csv, 204 arena run json) zipped to
+  `/mnt/dirt/archive/stardrive-combat-data-2026-11-27.zip` - 119 MB at deflate 6, `testzip` clean and
+  entry/byte totals matched against the source list *before* the originals were deleted. It is
+  archival, not a training set: it is the stale 192-design pool (48 designs on orphan hull files,
+  3 stances). `combat-data/` went 3.7 GB -> 79 MB. Kept in place: `tools/` (55 files),
+  `nn/SCHEMA.md`, `pool-*.json` (7), `champions/` (5), `arena-*-pool.txt` (7) and the prototype
+  `.design` files under `game/Content/ShipDesigns/Prototypes/`.
+
+- Pair start distance changed 2026-11-27 (owner: "10X the ships maxium sublight speed ... assur[e]
+  5-10 sec approach"): both spawn paths now use `ApproachRange` in `CombatDataCollectionTests.cs`,
+  `10 * max(sublight) + rA + rB`, instead of max sensor range. Start ranges are 367-1,461 units
+  against 24,000 before, so contact takes 5-10 s. On a 200-flight sample of the rebuilt 168-node
+  pool, zero-damage flights fell 112/200 -> 61/200 at a 120 s cap; raising the cap to 240 s does
+  not move those 61, so they are kiting standoffs, not slow approaches. Start distances (measured
+  over 200 pairs): mean 871, median 919, range 367-1461. The 10 x speed term is only 220-390 of
+  that; hull radii make up the rest, so a cruiser pair really closes for ~20 s, not 5.
+  Costs at the new start, one install: 133 ms sim + 936 KB apparent per flight at a 120 s cap
+  (240 s: 266 ms, 1.09 MB) = ~525 GB for the whole pool. That number is apparent size: the same
+  output tarred and `zstd -3`'d is 11 KB/flight, i.e. **~6 GB for all 561,120 flights**, so the
+  pool does not need chunked writing at all. `du -sb` lies about this (apparent size), and
+  /mnt/fire's btrfs `compress-force=zstd:1` only bought 4% on these files - compress explicitly.
+
+- A timeout can be decisive (owner's call 2026-11-27): `StandoffWinner` in the harness names a
+  winner when one side dealt >= 10x the other's damage at the cap, otherwise "none". On the
+  200-flight sample it settled 99 of 167 timeouts (49 attacker, 50 defender) and left 68 even
+  trades, taking decisive labels from 33/200 to 132/200; the stricter "took no damage" rule
+  settles 87, so 10:1 scores lopsided exchanges too without a zero special case. Arena pairs use `Recorder.DealtBy`, the single duel sums its own Weapons
+  aggregates (`DuelRun.DealtBy`). `win_a` is therefore no longer NaN on every timeout - SCHEMA's
+  target table and the comment in `nnshape.py` were updated to match, and pairs where neither
+  side landed a shot still come out `winner: none`, pinned to 0 by the probe.
+
+- First-run shape (owner, 2026-11-27): the **attacker side is the AI-generated ships**, not the
+  design grid - `AI*` prototype designs are what the game's own AI fields, so they are the opponent
+  the net has to beat. One race only: the 285 AI designs split Terran 244 / Cordrazine 41, and the
+  first run takes the 244 Terran ones. Defender side stays the 168 FULL nodes, reps 1, tag `full`, so
+  the spec is 244x168 = 40,992 flights (`tools/arena-spec.py --race Terran --reps 1 --out
+  arena-ai-first-run.txt`). Note this is no longer all-pairs: every edge has an AI ship on side A.
+
+- Driving it: `tools/fly-chunks.sh <spec> [chunk=400] [parallel=8]` splits the spec and flies one
+  chunk per install through `install-arena.sh`, which now takes `PARTS=<dir>` so install i flies
+  part-i.txt (before that, N installs flew the same spec N times). `ROOT` holds `parts/` and the
+  installs, and each chunk gets a `.done` marker, so a killed run resumes. 400-flight maps measured
+  0.12 s/flight sim (400 flights = 49.5 s at a 90 s cap), i.e. no worse than the 200-flight maps
+  (0.13). Eight installs actually run ~12 flights/s (a batch of 8x400 = 3,200 flights takes
+  260-310 s), so 40,992 flights is about an hour. The driver's own rate line was 8x too high until
+  2026-11-27: with `PARTS` each install flies one part, so multiplying the parts' sum by the pass
+  count double-counts.
+
+- Live dashboard: `tools/dashboard.py` rewrites `combat-data/dashboard.html` every 5 s (`--watch 5`),
+  and the page reloads itself on a 5 s meta refresh, so one open tab is the whole UI - no server,
+  works from `file://`. It digests each finished map once into `<root>/dashboard-cache.json` rather
+  than re-reading the output, and shows run progress + ETA, who is winning, top/worst 5 designs with
+  W-L-T, damage dealt/taken per flight, damage per cost, the `hull family defence stance` signature
+  and the weapon UIDs pulled from each `.design`, plus an ELI5 glossary. Handoff prompt for a deep
+  dive is `combat-data/ANALYSIS-PROMPT.md`.
+
+- First-run defect, 2026-11-27 (needs a builder fix, not a harness one): a block of `FULL Battleship`
+  designs deal **exactly 0 damage in every flight** while taking 85-120 k per flight - e.g. `FULL
+  Battleship guided shield Artillery` (`QTCannon`), `FULL Battleship beam plate ShortRange`
+  (`DisintegratorArray`), and their family neighbours. They carry a single gun on a 400-600 cell hull
+  with one `PowerPlant`. Across the same sample the AI attackers win ~71% of decided fights against
+  FULL designs, which is the wrong way round for max-tech ships vs era builds, so treat the early
+  win/loss split as suspect until both ends are explained.
+
+- Power/ammo fix, 2026-11-27: the zero-damage battleships had no engine room. `bill()` ranked plants
+  by footprint, so `BosonTransmiter` - typed PowerPlant, 1x1, flow 1/s, store 0, it is the power
+  *transmitter* - won the tie for smallest, and 96 of 168 FULL designs carried thirteen of them plus
+  one QTCannon that needs 2850 per shot. `erapool.py` now sizes the plant from the battery
+  (`power_plan`: flow >= 1.25x continuous fire + every module's PowerDraw, so warp is indefinite;
+  store >= 1.1x the dearest shot) and the ammo from 3x the 120 s fight (360 s; `OrdinanceCapacity`
+  read from the module xmls, 130 per locker), and refuses a design whose written placement lines fail
+  those checks. Switches: `AMMO_SECONDS`, `POWER_HEADROOM`, `MIN_PLANT_FLOW` (100 excludes
+  transmitters/solar). Pool is now 162 nodes - 6 Hunter guided dropped because no guided mount plus
+  three fights of ammo fits a 42-cell hull - and `check` reports 0 no-power / 0 no-shot / 0 dry.
+
+- Start distance is 10,000 units + both hull radii (`ApproachRange`), not 10 s of travel: at 10k the
+  long mounts (BigCannon 12.5k, QTCannon 12k, beams 11k) start inside their own reach. 200-flight
+  probe (`ROOT=/mnt/fire/sdrun-power`, `arena-probe-power.txt`): start 10,238-11,208, 8/200 zero
+  damage, 161/200 decisive, AI 57 / us 40, and the split now mixes by family (guided 22-10 ours,
+  beam 7-33) instead of the old 71% AI sweep.
+
+- `combat-data/PIPELINE.html` is the end-to-end explainer: scripts table, why the game's own AI ships
+  are the attacker baseline, how a node is chosen, the power/ammo/start rules, and when the net takes
+  over as chooser (after the tensors; evolution is the chooser until then).
+
+- The Linux build was broken by one character of case: `StarDrive.csproj` compiled
+  `Ship_Game/Universe/StarField.cs`, the tracked file is `Starfield.cs` (`CS2001`). Fixed in the
+  csproj; without it nothing in `Ship_Game` rebuilds on this machine, so no harness change can be
+  compiled at all.
+
+- Sharding scales with private installs (2026-11-27, measured, 12 cores): `combat-data/tools/install-arena.sh`
+  flies one arena spec in N private installs at once - each gets its own `<root>/game`,
+  `<root>/UnitTests/bin/Debug` and `<root>/prefix` (btrfs reflinks: 12 installs = 30 GB apparent,
+  `df` unmoved). 124-pair shard, all launched at once, every instance PASS: N=1 7.9 s 15.6/s,
+  2 8.2 s 30.1/s, 4 9.5 s 52.2/s, 6 12.1 s 61.7/s, 8 15.1 s 65.7/s (peak), 12 24.5 s 60.6/s
+  (per-shard time 3.1x solo: memory + the write, not a lock). Two shared files caused the old flat
+  15.5/s ramp: `game/blackbox.log` (exclusive lock for the process lifetime, dies ~1 s) and the
+  prefix's `StarDrive.user.config` (`GlobalStats.LoadConfig` rewrites it every start, dies ~110 ms,
+  ConfigurationErrorsException "changed by another program"). 1.6 M flights -> ~6.8 h at 8 installs;
+  222,600 (106-design pool, 20 reps) -> ~1 h; the 28 h and 4 h numbers are withdrawn. Arena output is
+  `arena-<timestamp>.json` with no tag, so instances need separate `combat-data` dirs and stitch must
+  glob across them. Half a shard is still the JSON write (2.8 s, ~284 KB/flight) - the next lever.
+  `matrix` mode stays ~100x slower per flight (124 lines = sequential duels, 76 in 570 s).
+- Eras are nearly free to drop (2026-11-27): e5 reaches 153 of the 199 catalogued modules and
+  full unlock adds only `CanopyShield` (154); 17 modules have no Human research path and 28 are
+  secret. The real expansion is race: the hull file carries 125 hulls and 57 combat hulls over
+  ten races plus Misc (Terran 10, Remnant 7, Kulrathi 6, Vulfen 6, Cordrazine 5, Draylok 5,
+  Opteris 5, Pollops 5, Ralyeh 5, Corsair 2), about 285 designs at 5 nodes per hull -> ~80,900
+  ordered pairs, ~1.6M flights, ~3h55m, ~460 GB raw. `docs/era-explorer/era-scan.py --race <Name>
+  --json <path>` emits a per-race dataset, so this is a loop, not new machinery. Net input becomes
+  a tech envelope, era optional. Seeding: freeze an anchor set for scoring, keep every past
+  target in the buffer, rebuild the LLM target on a ~70 % win-rate trigger rather than every 5
+  rounds.
+- Module groups (2026-11-27): `combat-data/tools/groups.py` counts a group per module type
+  and per catalogue tag: 199 modules -> 31 groups, 2^31 possible group sets, 20-23 of them
+  with >=3 modules in a given era, and the pools realize only 26-28 patterns (at most 4 piles
+  per pattern; the coarsest era-1 pattern merges Gunboat kinetic plate at 19 parts with
+  LightCruiser kinetic plate at 86). Groups are a multi-label feature vector, not an identity:
+  keep the pile, use groups plus area share as features.
+- Battle tensor (2026-11-27): a flight is a cell in [era, my design, their design];
+  role is derived, not a free axis: `RoleData.GetDesignRole()` combines hull role, declared
+  `Role=`, `ShipCategory` and module **area shares** (hangar 10 % -> carrier, bombs 5 % ->
+  bomber, troop bays 10 % -> troopShip, supply/inhibitor 10 % -> support, colony module,
+  cargo 50 % + civilian -> freighter, Recon + unarmed -> scout), then clamps gunboat/corvette
+  to corvette and carrier to battleship. Our builder packs none of those modules, so all 200
+  designs derive to their hull role (the Gunboat hull is role frigate). Built set = 7,928 ordered
+  pairs / 158,560 flights = 19.9 % of the 39,800 all-pairs matrix (cross-era
+  never flown, e2-e4 repeat). Complete e1-e5 all-pairs = 796,000 flights (1h56m), 226 GB raw /
+  11 GB disk; the 106 unique signatures = 11,130 pairs / 222,600 flights / 0h32m /
+  63 GB raw / 3.1 GB.
+- Signatures (2026-11-27): `combat-data/tools/signature.py` (`show | roles | group`) reduces a
+  design to `hull|module xN;...` with placement dropped. 200 designs collapse to 106 signatures,
+  42 spanning eras (94 duplicate nodes, mostly e2/e3/e4), and a pile is 7-8 distinct parts over
+  16-86 copies - e1 LightCruiser kinetic plate is 86 parts, 53 of them conduits. Signature ->
+  design file is 1:1 because mkdesign is deterministic, so it works as an action space for
+  "hull + role + module counts -> ship". Role-vs-role is one bit: e1 champions went cruiser 6/6,
+  gunboat 1/6, hunter 0/6, so module signal needs same-hull matchups. Gunboat guided dealt
+  24,998 vs the cruiser's 12,644 and still lost 0/3, all at the 90 s cap.
+- Dataset cost, measured (2026-11-27): one full-mode flight output is 283,796 B raw and 14,101 B
+  under `compress-force=zstd:1` on /mnt/fire (20.1x, better than gzip -9 at 13,769 B). So the raw
+  capacity numbers are 20x too pessimistic on disk: N=110 cumulative set = 68 GB raw / 3.4 GB on
+  disk, N=300 = 509 GB raw / 25 GB. A lite index is 540 B/flight (129 MB for that set); a distilled
+  target table is 40 B/flight (~10 MB). Keep designs + spec + exported tensors (all MB-scale) and
+  delete the pair jsons once export is frozen - the sim is deterministic, so they regenerate in ~35
+  min for N=110. The net is 543 KB fp32 / 272 KB fp16 (2.2 MB with Adam); training memory is batch-
+  driven (~0.8 GB at 65k edges, 2.9 GB full-batch), the dataset never enters VRAM.
 - Arena capacity (2026-11-27): fights are packed in a square grid and the universe radius is read
   from the spec in the test constructor, because the spatial quadtree is built once from the
   universe width and anything outside it lands in one unpruned corner leaf. Specs:

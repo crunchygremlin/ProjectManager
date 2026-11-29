@@ -1,15 +1,15 @@
 # Projects
 
-Generated 2026-11-28 23:57 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-29 02:02 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/stardrive-ship-lab` | main | 2026-11-28 | 0 | 0 | 2026-11-28 23:57 carriers.html |
+| `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 02:01 carriers.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 0 | 0 | 2026-11-26 21:08 ship-programme-plan.md |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-28 | 13 | 607 | 2026-11-28 23:56 game/Content/ShipDesigns/Prototypes/LLM Kestrel CV9.design |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 13 | 607 | 2026-11-29 02:00 combat-data/arena-kestrel6-cv16-talon.txt |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
