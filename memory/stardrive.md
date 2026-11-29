@@ -4,6 +4,16 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 
 ## 2026-11-29
 
+- Boarding a same-tech cruiser (2026-11-29): CV17 (**10,970** research; CV16 9,870, FA1 1,960) vs three stock
+  cruisers at that level. Unaided first: **0 captures in 20**, 13 losses - the heavy cruisers carry
+  `MechanicalBoardingDefense` **50** against the 30 of the cheap `Neutron Mk1` it took earlier. With EMP
+  (`LLM Kestrel CV19` = CV17 with 2 `EMPTurret2x2` in the `LRMmk1` 2x2 slots + `AdvancedCellMed` for the
+  `ArmoredMissile`, since an EMP shot draws 800 and CV17's store was 400): **`Blockade buster mk3-d` (10,080)
+  captured 2 of 6, at 55 s and 80 s**; 0 of 6 vs `Apollo mk1-b` (10,580, carries 2 troops) and 0 of 8 vs
+  `mk4-a` (11,230, kills CV19 every time). Boarding is a roll race resolved in `Ship_Troop.cs`: attackers roll
+  `Strength`-times-`BoardingStrength`, mechanical defence rolls 50 % per point (**20 % when EMPed**, `EMPBDisabled`),
+  and defence successes damage the landed troops first. So a capture needs ~60-90 s of survival, no defending
+  troops, and EMP; the dice alone never beat 50.
 - Vanilla cruiser benchmark, and the new ladder ship (2026-11-29): `Blockade buster mk4-a` is the most
   expensive stock Terran cruiser inside the allowance (`Terran/LightCruiser`, 11,230 of 11,610 by
   `erapool.design_research`, gate completion 100, 10 weapons, 528 rounds). 20 flights vs the five stock light
