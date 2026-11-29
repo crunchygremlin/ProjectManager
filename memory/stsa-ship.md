@@ -38,6 +38,25 @@ remote is wanted but was not created yet.
   Two `LLM M10R Hellstorm` files were also cut: agent-added, not upstream.
 - Still, the sync is gated on `<install>/.sync-baseline` and only takes designs newer than it,
   so a fresh install never exports whatever the tree happens to contain.
+- STSA installed 2026-11-29. It is **not** a mod-manager install: the game's AutoPatcher
+  downloaded `StarTrek_v1.60.0014.zip` from the mod's own `DownloadSite`, unzipped it to
+  `<prefix>/AppData/Roaming/StarDrive/Patches/Star Trek v1.60.0014`, and copied 7,055 files
+  into the install. Result: `game/Mods/Star Trek/` (758 M, 353 hull files, 2,099 designs) plus
+  544 files overwritten inside `game/Content/` and 3 new ones.
+- It also **replaced the game binaries**: `StarDrive.dll`, `SDGraphics.dll`, `SDUtils.dll`,
+  `SDNative.dll` and `StarDrive.runtimeconfig.json` now differ from the dev build. The install
+  runs STSA's 1.60.0014, not `/mnt/fire/StarDrive`'s 1.60.00099 build of 03:02. Re-copy
+  `game/` from the dev tree to get the dev build back.
+- The mod's Star Trek hulls are **not** in `Content/Hulls` — they stay in
+  `Mods/Star Trek/Hulls` and load only through the mod system. `Content/Hulls` keeps its 125
+  vanilla `.hull` files, and 36 vanilla faction designs (the Salvage Ship family) were
+  overwritten with mod versions. The 8 vanilla prototypes were untouched.
+- `ActiveMod` in `StarDrive.user.config` is still `""` after the install, and
+  `ResourceManager.LoadItAll` calls `SaveActiveMod()` only when a mod loads and
+  `ClearActiveMod()` when it fails and falls back to vanilla. So an empty `ActiveMod` = vanilla
+  was the last load. The log ends at `AutoPatcher: … trying to relaunch`, so the restart is
+  unconfirmed; relaunch and look for `Load ModPath:… Mod:Star Trek` (mod) vs
+  `Load Vanilla GameVersion:…` (vanilla) in `blackbox.log`.
 - Open: `combat-data/tools/arena.sh` hardcodes `cd /mnt/fire/StarDrive`, so the
   arena cannot fly an STSA tree yet; needs `cd "${GAME_ROOT:-/mnt/fire/StarDrive}"`.
 - Open: `~/Code/combat-data` is a stray copy holding only `fly-serial.sh`; not in
