@@ -12,8 +12,18 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
   `CV26` vs `mk3-d` (defence 50), 20 flights: 6+ landings captured 5 of 5 in the Space Marine seat, 5 or
   fewer 0 of 5 - about **8 defence points per marine**. Fits: 50 (`Bridge`+2 `Cockpit`, or one `CIC`) holds
   5-6; `CIC`+`Bridge` 80 holds 9-10. Ships per target by arithmetic (2-v-1 is not flyable): 2 for a
-  50-defence cruiser or `Apollo` (30 + 2 troops), 3 for an 80-defence `CIC` fit. Our own Kestrels carry only
-  a `Cockpit` (10) and are one marine from being taken.
+  50-defence cruiser or `Apollo` (30 + 2 troops), 3 for an 80-defence `CIC` fit. Correction: our Kestrels are
+  not just a `Cockpit` - the CV26 JSON shows `MechanicalBoardingDefense` 10 **plus** `TroopBoardingDefense` 80
+  (8 marines), 56 when Cordrazine flies the same hull with its 7-strength troop. One marine takes an *empty*
+  Kestrel in ~3 rounds and is deleted by a loaded one (8 x 10 x 45 % = 36 defence successes in round one); the
+  hull drops to 10 as the troops launch, and no Kestrel was captured in any of the 20 CV26 flights.
+- EMP has two hard gates (2026-11-29, code + CV26 spawn JSON, no flight): `EmpDamage` is applied only in the
+  `!damagingShields` branch of `TryDamageModule`, i.e. the bubble must be down (`ShieldPower > 1f`), except the
+  per-projectile `ShieldPenChance` (45 % on `EmpCannon`); and `EmpTolerance` = hull `SurfaceArea` (310 on
+  `mk3-d`, 420 on the Kestrel) with `EMPDamage` decaying 60/s on high alert. `EmpCannon` is 100 EMP per 4 s, so
+  two `EMPTurret2x2` = 50/s against 60/s recovery: even with shields down they never lift the meter, and 200 a
+  volley is under 310. Three turrets are 75/s net 15/s, ~20 s to cross. `EmpCannon` also carries `SiphonDamage`
+  1200, so CV20's EMP slots were siphoning as well. Skill rows M52/M53.
 
 - Siphon cannot help boarding (2026-11-29): `LLM Kestrel CV26` = CV20 with the two `EMPTurret2x2` swapped for
   `SiphonBeamTurret2x2` (one knob, 10,400 research vs 11,100, gate clean) took `mk3-d` **9 of 20** vs CV20's
