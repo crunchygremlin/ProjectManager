@@ -30,6 +30,7 @@ STATE = pathlib.Path.home() / ".config/manicode/projects"
 
 # name -> path. Mirrors the Map table in memory/README.md.
 MAP = {
+    "stardrive-ship-lab": "~/Code/stardrive-ship-lab",
     "era-explorer": "~/Code/era-explorer",
     "stardrive": "/mnt/fire/StarDrive",
     "darkdelve": "~/Code/DarkDelve",

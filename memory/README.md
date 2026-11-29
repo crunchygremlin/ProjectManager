@@ -26,6 +26,7 @@ is born, delete one when it dies.
 | era-explorer | `~/Code/era-explorer` | local only, branch `main` | `era-explorer.md` |
 | pixel-dungeon | `~/Code/pixel-dungeon` | `00-Evan/shattered-pixel-dungeon` fork, branch `master` | `pixel-dungeon.md` |
 | scratch | `~/Code/scratch` | local only, branch `main`, no commits | `scratch.md` |
+| ship lab | `~/Code/stardrive-ship-lab` | `crunchygremlin/stardrive-ship-lab`, branch `main` | `stardrive-ship-lab.md` |
 
 `projects.sh` reads its own `roots` array, so a new project needs a row here and a
 line there. Everything else in `~/Code` is ignored by this repo by design.

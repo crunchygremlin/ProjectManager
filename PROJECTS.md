@@ -1,14 +1,15 @@
 # Projects
 
-Generated 2026-11-26 23:10 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-28 23:12 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
+| `~/Code/stardrive-ship-lab` | main | 2026-11-28 | 0 | 0 | 2026-11-28 23:11 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 0 | 0 | 2026-11-26 21:08 ship-programme-plan.md |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-26 | 7 | 84 | 2026-11-26 23:09 combat-data/nn/SCHEMA.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-28 | 13 | 600 | 2026-11-28 23:02 combat-data/skills/llm-ship-construction/SKILL.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -73,38 +74,561 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-11-26 22:00  game/StarDrive
+- 2026-11-28 22:12  UnitTests/Ships/CombatDataCollectionTests.cs
+- 2026-11-28 22:12  Ship_Game/Troops/Troop.cs
+- 2026-11-28 22:12  game/StarDrive
+- 2026-11-28 22:11  Ship_Game/Universe/SolarBodies/SolarSystemBody.cs
+- 2026-11-28 22:11  Ship_Game/Ships/CombatTelemetry.cs
+- 2026-11-28 22:08  Ship_Game/Ships/Components/LoyaltyChanges.cs
+- 2026-11-28 18:50  Ship_Game/Ships/Ship_Events.cs
+- 2026-11-28 16:44  UnitTests/StarDriveTestContext.cs
+- 2026-11-28 07:12  game/Content/ShipDesigns/Prototypes/LLM KIN R6 Dual.design
+- 2026-11-28 07:12  game/Content/ShipDesigns/Prototypes/LLM KIN R5 Cruiser.design
+- 2026-11-28 05:27  game/Content/ShipDesigns/Prototypes/LLM S Heavy P.design
+- 2026-11-28 05:27  game/Content/ShipDesigns/Prototypes/LLM S Heavy F.design
+- 2026-11-28 05:26  game/Content/ShipDesigns/Prototypes/LLM S Heavy BS.design
+- 2026-11-28 05:07  game/Content/ShipDesigns/Prototypes/LLM S Lamp.design
+- 2026-11-28 05:07  game/Content/ShipDesigns/Prototypes/LLM S Heavy.design
+- 2026-11-28 05:07  game/Content/ShipDesigns/Prototypes/LLM S Fusion.design
+- 2026-11-28 05:07  game/Content/ShipDesigns/Prototypes/LLM G Lamp S2.design
+- 2026-11-28 05:07  game/Content/ShipDesigns/Prototypes/LLM G Lamp S1.design
+- 2026-11-28 05:07  game/Content/ShipDesigns/Prototypes/LLM G Heavy S2.design
+- 2026-11-28 05:07  game/Content/ShipDesigns/Prototypes/LLM G Heavy S1.design
+- 2026-11-28 05:07  game/Content/ShipDesigns/Prototypes/LLM Arm Pla.design
+- 2026-11-28 04:18  game/Content/ShipDesigns/Prototypes/LLM Siphon.design
+- 2026-11-28 04:18  game/Content/ShipDesigns/Prototypes/LLM Siphon Ctrl.design
+- 2026-11-28 04:18  game/Content/ShipDesigns/Prototypes/LLM Beam Band.design
+- 2026-11-28 03:35  game/Content/ShipDesigns/Prototypes/LLM PDTEST.design
+- 2026-11-28 03:35  game/Content/ShipDesigns/Prototypes/LLM Intcept Laser.design
+- 2026-11-28 03:32  game/Content/ShipDesigns/Prototypes/LLM Intcept Vulcan.design
+- 2026-11-28 03:13  game/Content/ShipDesigns/Prototypes/LLM Intcept Shield.design
+- 2026-11-28 03:13  game/Content/ShipDesigns/Prototypes/LLM Intcept PD SR.design
+- 2026-11-28 03:13  game/Content/ShipDesigns/Prototypes/LLM Intcept PD.design
+- 2026-11-28 03:13  game/Content/ShipDesigns/Prototypes/LLM Intcept NoPD.design
+- 2026-11-28 02:59  game/Content/ShipDesigns/Prototypes/LLM LRM Orbit.design
+- 2026-11-28 02:59  game/Content/ShipDesigns/Prototypes/LLM Armour R5.design
+- 2026-11-28 02:54  game/Content/ShipDesigns/Prototypes/LLM Broadside LRM.design
+- 2026-11-28 02:53  game/Content/ShipDesigns/Prototypes/LLM Aegis OL.design
+- 2026-11-28 02:53  game/Content/ShipDesigns/Prototypes/LLM Aegis BS.design
+- 2026-11-28 02:52  game/Content/ShipDesigns/Prototypes/LLM Shield 5R OL.design
+- 2026-11-28 02:52  game/Content/ShipDesigns/Prototypes/LLM Shield 5R BR.design
+- 2026-11-28 02:49  game/Content/ShipDesigns/Prototypes/LLM Shield 8.design
+- 2026-11-28 02:49  game/Content/ShipDesigns/Prototypes/LLM Shield 5R.design
+- 2026-11-28 02:49  game/Content/ShipDesigns/Prototypes/LLM Shield 5.design
+- 2026-11-28 02:49  game/Content/ShipDesigns/Prototypes/LLM Armour 48.design
+- 2026-11-28 02:48  game/Content/ShipDesigns/Prototypes/LLM Shield Broad.design
+- 2026-11-28 02:48  game/Content/ShipDesigns/Prototypes/LLM HalfShield Broad.design
+- 2026-11-28 02:42  game/Content/ShipDesigns/Prototypes/LLM Wall Arty.design
+- 2026-11-28 02:42  game/Content/ShipDesigns/Prototypes/LLM Spread Broad.design
+- 2026-11-28 02:39  game/Content/ShipDesigns/Prototypes/LLM Plain Escort.design
+- 2026-11-28 02:39  game/Content/ShipDesigns/Prototypes/LLM PD Escort.design
+- 2026-11-28 02:07  game/Content/ShipDesigns/Prototypes/SC3 Mix FiveFour Short.design
+- 2026-11-28 02:07  game/Content/ShipDesigns/Prototypes/SC3 Mix FiveFour Arty.design
+- 2026-11-28 02:07  game/Content/ShipDesigns/Prototypes/SC3 Mix AllLong Arty.design
+- 2026-11-28 02:07  game/Content/ShipDesigns/Prototypes/SC3 Glass.design
+- 2026-11-28 02:06  game/Content/ShipDesigns/Prototypes/SC2 Ton9.design
+- 2026-11-28 02:06  game/Content/ShipDesigns/Prototypes/SC2 Ton6.design
+- 2026-11-28 02:06  game/Content/ShipDesigns/Prototypes/SC2 Ton4.design
+- 2026-11-28 02:06  game/Content/ShipDesigns/Prototypes/SC2 Ton2.design
+- 2026-11-28 02:06  game/Content/ShipDesigns/Prototypes/SC2 Ton1.design
+- 2026-11-28 02:06  game/Content/ShipDesigns/Prototypes/SC2 Tank.design
+- 2026-11-28 02:06  game/Content/ShipDesigns/Prototypes/SC2 Mix AllLong Arty.design
+- 2026-11-28 02:06  game/Content/ShipDesigns/Prototypes/SC2 Alpha.design
+- 2026-11-28 02:04  game/Content/ShipDesigns/Prototypes/SC Stance ShortRange.design
+- 2026-11-28 02:04  game/Content/ShipDesigns/Prototypes/SC Stance OrbitLeft.design
+- 2026-11-28 02:04  game/Content/ShipDesigns/Prototypes/SC Stance HoldPosition.design
+- 2026-11-28 02:04  game/Content/ShipDesigns/Prototypes/SC Stance GuardMode.design
+- 2026-11-28 02:04  game/Content/ShipDesigns/Prototypes/SC Stance BroadsideLeft.design
+- 2026-11-28 02:04  game/Content/ShipDesigns/Prototypes/SC Stance AttackRuns.design
+- 2026-11-28 02:04  game/Content/ShipDesigns/Prototypes/SC Stance Artillery.design
+- 2026-11-28 02:04  game/Content/ShipDesigns/Prototypes/SC Plasma Short.design
+- 2026-11-28 02:04  game/Content/ShipDesigns/Prototypes/SC Plasma Runs.design
+- 2026-11-28 02:04  game/Content/ShipDesigns/Prototypes/SC Plasma Arty.design
+- 2026-11-27 23:44  game/Content/ShipDesigns/Prototypes/TL Shielded t1840.design
+- 2026-11-27 23:44  game/Content/ShipDesigns/Prototypes/TL Missile t810.design
+- 2026-11-27 23:44  game/Content/ShipDesigns/Prototypes/TL Missile t360.design
+- 2026-11-27 23:44  game/Content/ShipDesigns/Prototypes/TL Missile t1510.design
+- 2026-11-27 23:44  game/Content/ShipDesigns/Prototypes/TL Missile t100.design
+- 2026-11-27 23:44  game/Content/ShipDesigns/Prototypes/TL Kinetic t360.design
+- 2026-11-27 23:44  game/Content/ShipDesigns/Prototypes/TL Kinetic t100.design
+- 2026-11-27 23:43  game/Content/ShipDesigns/Prototypes/TL Shielded t1340.design
+- 2026-11-27 23:43  game/Content/ShipDesigns/Prototypes/TL Kinetic t310.design
+- 2026-11-27 23:41  game/Content/ShipDesigns/Prototypes/TL Shielded t990.design
+- 2026-11-27 23:41  game/Content/ShipDesigns/Prototypes/TL Shielded t2490.design
+- 2026-11-27 23:41  game/Content/ShipDesigns/Prototypes/TL Missile t2410.design
+- 2026-11-27 23:41  game/Content/ShipDesigns/Prototypes/TL Kinetic t810.design
+- 2026-11-27 16:57  game/Content/ShipDesigns/Prototypes/b4c1.design
+- 2026-11-27 16:57  game/Content/ShipDesigns/Prototypes/b4c0.design
+- 2026-11-27 16:57  game/Content/ShipDesigns/Prototypes/b3c7.design
+- 2026-11-27 16:57  game/Content/ShipDesigns/Prototypes/b3c6.design
+- 2026-11-27 16:57  game/Content/ShipDesigns/Prototypes/b3c5.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b3c4.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b3c3.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b3c2.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b3c1.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b3c0.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b2c7.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b2c6.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b2c5.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b2c4.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b2c3.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b2c2.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b2c1.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b2c0.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b1c7.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b1c6.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b1c5.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b1c4.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b1c3.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b1c2.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b1c1.design
+- 2026-11-27 16:56  game/Content/ShipDesigns/Prototypes/b1c0.design
+- 2026-11-27 16:41  game/Content/ShipDesigns/Prototypes/H1 HvyGB kinetic artillery.design
+- 2026-11-27 16:41  game/Content/ShipDesigns/Prototypes/H1 HvyGB brawl.design
+- 2026-11-27 16:41  game/Content/ShipDesigns/Prototypes/H1 Gunboat shield brawl.design
+- 2026-11-27 16:41  game/Content/ShipDesigns/Prototypes/H1 Gunboat kinetic artillery.design
+- 2026-11-27 16:41  game/Content/ShipDesigns/Prototypes/H1 Gunboat fast artillery.design
+- 2026-11-27 16:41  game/Content/ShipDesigns/Prototypes/H1 Gunboat brawl.design
+- 2026-11-27 16:34  game/Content/ShipDesigns/Prototypes/E1 HvyGB brawl.design
+- 2026-11-27 16:34  game/Content/ShipDesigns/Prototypes/E1 Hunter brawl.design
+- 2026-11-27 16:34  game/Content/ShipDesigns/Prototypes/E1 Gunboat shield brawl.design
+- 2026-11-27 16:34  game/Content/ShipDesigns/Prototypes/E1 Gunboat brawl.design
+- 2026-11-27 14:51  game/Content/ShipDesigns/Prototypes/FULL LightCruiser guided shield ShortRange.design
+- 2026-11-27 14:51  game/Content/ShipDesigns/Prototypes/FULL LightCruiser guided shield AttackRuns.design
+- 2026-11-27 14:51  game/Content/ShipDesigns/Prototypes/FULL LightCruiser guided shield Artillery.design
+- 2026-11-27 14:51  game/Content/ShipDesigns/Prototypes/FULL LightCruiser guided plate ShortRange.design
+- 2026-11-27 14:51  game/Content/ShipDesigns/Prototypes/FULL LightCruiser guided plate AttackRuns.design
+- 2026-11-27 14:51  game/Content/ShipDesigns/Prototypes/FULL LightCruiser guided plate Artillery.design
+- 2026-11-27 14:51  game/Content/ShipDesigns/Prototypes/FULL LightCruiser beam shield ShortRange.design
+- 2026-11-27 14:51  game/Content/ShipDesigns/Prototypes/FULL LightCruiser beam shield AttackRuns.design
+- 2026-11-27 14:51  game/Content/ShipDesigns/Prototypes/FULL LightCruiser beam shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser kinetic shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser kinetic shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser kinetic shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser kinetic plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser kinetic plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser kinetic plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser energy shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser energy shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser energy shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser energy plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser energy plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser energy plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser beam plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser beam plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL LightCruiser beam plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier kinetic shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier kinetic shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier kinetic shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier kinetic plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier kinetic plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier kinetic plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier guided shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier guided shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier guided shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier guided plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier guided plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier guided plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier energy shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier energy shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier energy shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier energy plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier energy plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier energy plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier beam shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier beam shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier beam shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier beam plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier beam plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Light Carrier beam plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter kinetic shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter kinetic shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter kinetic shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter kinetic plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter kinetic plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter kinetic plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter energy shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter energy shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter energy shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter energy plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter energy plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter energy plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter beam shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter beam shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter beam shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter beam plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter beam plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Hunter beam plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat kinetic shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat kinetic shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat kinetic shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat kinetic plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat kinetic plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat kinetic plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat guided shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat guided shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat guided shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat guided plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat guided plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat guided plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat energy shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat energy shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat energy shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat energy plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat energy plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat energy plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat beam shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat beam shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat beam shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat beam plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat beam plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Heavy Gunboat beam plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat kinetic shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat kinetic shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat kinetic shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat kinetic plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat kinetic plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat kinetic plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat guided shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat guided shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat guided shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat guided plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat guided plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat guided plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat energy shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat energy shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat energy shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat energy plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat energy plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat energy plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat beam shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat beam shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat beam shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat beam plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat beam plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Gunboat beam plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought guided shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought guided shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought guided shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought guided plate ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought guided plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought guided plate Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought beam shield ShortRange.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought beam shield AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought beam shield Artillery.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought beam plate AttackRuns.design
+- 2026-11-27 14:50  game/Content/ShipDesigns/Prototypes/FULL Dreadnought beam plate Artillery.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought kinetic shield ShortRange.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought kinetic shield AttackRuns.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought kinetic shield Artillery.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought kinetic plate ShortRange.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought kinetic plate AttackRuns.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought kinetic plate Artillery.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought energy shield ShortRange.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought energy shield AttackRuns.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought energy shield Artillery.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought energy plate ShortRange.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought energy plate AttackRuns.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought energy plate Artillery.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Dreadnought beam plate ShortRange.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Battleship guided shield ShortRange.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Battleship guided shield AttackRuns.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Battleship guided shield Artillery.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Battleship guided plate AttackRuns.design
+- 2026-11-27 14:49  game/Content/ShipDesigns/Prototypes/FULL Battleship guided plate Artillery.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship kinetic shield ShortRange.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship kinetic shield AttackRuns.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship kinetic shield Artillery.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship kinetic plate ShortRange.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship kinetic plate AttackRuns.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship kinetic plate Artillery.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship guided plate ShortRange.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship energy shield ShortRange.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship energy shield AttackRuns.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship energy shield Artillery.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship energy plate ShortRange.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship energy plate AttackRuns.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship energy plate Artillery.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship beam shield ShortRange.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship beam shield AttackRuns.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship beam shield Artillery.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship beam plate ShortRange.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship beam plate AttackRuns.design
+- 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship beam plate Artillery.design
+- 2026-11-27 12:24  StarDrive.csproj
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle kinetic shield ShortRange.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle kinetic shield AttackRuns.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle kinetic shield Artillery.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle kinetic plate ShortRange.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle kinetic plate AttackRuns.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle kinetic plate Artillery.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle guided shield ShortRange.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle guided shield AttackRuns.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle guided shield Artillery.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle guided plate ShortRange.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle guided plate AttackRuns.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle guided plate Artillery.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle energy shield ShortRange.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle energy shield AttackRuns.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle energy shield Artillery.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle energy plate ShortRange.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle energy plate AttackRuns.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle energy plate Artillery.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle beam shield ShortRange.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle beam shield AttackRuns.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle beam shield Artillery.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle beam plate ShortRange.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle beam plate AttackRuns.design
+- 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle beam plate Artillery.design
+- 2026-11-27 05:59  game/Content/ShipDesigns/Prototypes/AI LDREADNG2 V8.design
+- 2026-11-27 05:59  game/Content/ShipDesigns/Prototypes/AI LDREADNG2 V7.design
+- 2026-11-27 05:59  game/Content/ShipDesigns/Prototypes/AI LDREADNG2 V6.design
+- 2026-11-27 05:59  game/Content/ShipDesigns/Prototypes/AI LDREADNG2 V5.design
+- 2026-11-27 05:59  game/Content/ShipDesigns/Prototypes/AI LDREADNG2 V4.design
+- 2026-11-27 05:59  game/Content/ShipDesigns/Prototypes/AI LDREADNG2 V3.design
+- 2026-11-27 05:59  game/Content/ShipDesigns/Prototypes/AI LDREADNG2 V2.design
+- 2026-11-27 05:59  game/Content/ShipDesigns/Prototypes/AI LDREADNG2 V1.design
+- 2026-11-27 05:59  game/Content/ShipDesigns/Prototypes/AI LDREADNG2 V0.design
+- 2026-11-27 05:58  game/Content/ShipDesigns/Prototypes/AI LDREADNG1 V8.design
+- 2026-11-27 05:58  game/Content/ShipDesigns/Prototypes/AI LDREADNG1 V7.design
+- 2026-11-27 05:58  game/Content/ShipDesigns/Prototypes/AI LDREADNG1 V6.design
+- 2026-11-27 05:58  game/Content/ShipDesigns/Prototypes/AI LDREADNG1 V5.design
+- 2026-11-27 05:58  game/Content/ShipDesigns/Prototypes/AI LDREADNG1 V4.design
+- 2026-11-27 05:58  game/Content/ShipDesigns/Prototypes/AI LDREADNG1 V3.design
+- 2026-11-27 05:58  game/Content/ShipDesigns/Prototypes/AI LDREADNG1 V2.design
+- 2026-11-27 05:58  game/Content/ShipDesigns/Prototypes/AI LDREADNG1 V1.design
+- 2026-11-27 05:58  game/Content/ShipDesigns/Prototypes/AI LDREADNG1 V0.design
+- 2026-11-27 05:57  game/Content/ShipDesigns/Prototypes/AI LBATTLEG4 V8.design
+- 2026-11-27 05:57  game/Content/ShipDesigns/Prototypes/AI LBATTLEG4 V7.design
+- 2026-11-27 05:57  game/Content/ShipDesigns/Prototypes/AI LBATTLEG4 V6.design
+- 2026-11-27 05:57  game/Content/ShipDesigns/Prototypes/AI LBATTLEG4 V5.design
+- 2026-11-27 05:57  game/Content/ShipDesigns/Prototypes/AI LBATTLEG4 V4.design
+- 2026-11-27 05:57  game/Content/ShipDesigns/Prototypes/AI LBATTLEG4 V3.design
+- 2026-11-27 05:57  game/Content/ShipDesigns/Prototypes/AI LBATTLEG4 V2.design
+- 2026-11-27 05:57  game/Content/ShipDesigns/Prototypes/AI LBATTLEG4 V0.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG4 V1.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG3 V8.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG3 V7.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG3 V6.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG3 V5.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG3 V4.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG3 V3.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG3 V2.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG3 V1.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG3 V0.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG2 V8.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG2 V7.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG2 V6.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG2 V5.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG2 V4.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG2 V3.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG2 V2.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG2 V1.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG2 V0.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG1 V8.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG1 V7.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG1 V6.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG1 V5.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG1 V4.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG1 V3.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG1 V2.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG1 V1.design
+- 2026-11-27 05:56  game/Content/ShipDesigns/Prototypes/AI LBATTLEG1 V0.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG7 V8.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG7 V7.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG7 V6.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG7 V5.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG7 V4.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG7 V3.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG7 V2.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG7 V1.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG7 V0.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG6 V8.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG6 V7.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG6 V6.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG6 V5.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG6 V4.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG6 V3.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG6 V2.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG6 V1.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG6 V0.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG5 V8.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG5 V7.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG5 V6.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG5 V5.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG5 V4.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG5 V3.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG5 V2.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG5 V1.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG5 V0.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG4 V8.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG4 V7.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG4 V6.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG4 V5.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG4 V4.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG4 V3.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG4 V2.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG4 V1.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG4 V0.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG3 V8.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG3 V7.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG3 V6.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG3 V5.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG3 V4.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG3 V3.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG3 V2.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG3 V1.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG3 V0.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG2 V8.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG2 V7.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG2 V6.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG2 V5.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG2 V4.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG2 V3.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG2 V2.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG2 V1.design
+- 2026-11-27 05:51  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG2 V0.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG1 V8.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG1 V7.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG1 V6.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG1 V5.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG1 V4.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG1 V3.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG1 V2.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG1 V1.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LLIGHTCG1 V0.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG5 V8.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG5 V7.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG5 V6.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG5 V5.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG5 V4.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG5 V3.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG5 V2.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG5 V1.design
+- 2026-11-27 05:50  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG5 V0.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG4 V8.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG4 V7.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG4 V6.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG4 V5.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG4 V4.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG4 V3.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG4 V2.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG4 V1.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG4 V0.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG3 V8.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG3 V7.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG3 V6.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG3 V5.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG3 V4.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG3 V3.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG3 V2.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG3 V1.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG3 V0.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG2 V8.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG2 V7.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG2 V6.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG2 V5.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG2 V4.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG2 V3.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG2 V2.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG2 V1.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG2 V0.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG1 V8.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG1 V7.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG1 V6.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG1 V5.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG1 V4.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG1 V3.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG1 V2.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG1 V1.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LHEAVYGG1 V0.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG4 V8.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG4 V7.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG4 V6.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG4 V5.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG4 V4.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG4 V3.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG4 V2.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG4 V1.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG4 V0.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG3 V8.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG3 V7.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG3 V6.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG3 V5.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG3 V4.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG3 V3.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG3 V2.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG3 V1.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG3 V0.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG2 V8.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG2 V7.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG2 V6.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG2 V5.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG2 V4.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG2 V3.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG2 V2.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG2 V1.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG2 V0.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG1 V8.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG1 V7.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG1 V6.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG1 V5.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG1 V4.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG1 V3.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG1 V2.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG1 V1.design
+- 2026-11-27 05:49  game/Content/ShipDesigns/Prototypes/AI LGUNBOAG1 V0.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG5 V8.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG5 V7.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG5 V6.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG5 V5.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG5 V4.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG5 V3.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG5 V2.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG5 V1.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG5 V0.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG4 V8.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG4 V7.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG4 V6.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG4 V5.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG4 V4.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG4 V3.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG4 V2.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG4 V1.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG4 V0.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG3 V8.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG3 V7.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG3 V6.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG3 V5.design
+- 2026-11-27 05:47  game/Content/ShipDesigns/Prototypes/AI LHUNTERG3 V0.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG3 V4.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG3 V3.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG3 V2.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG3 V1.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG2 V8.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG2 V7.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG2 V6.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG2 V5.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG2 V4.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG2 V3.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG2 V2.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG2 V1.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG2 V0.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG1 V8.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG1 V7.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG1 V6.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG1 V5.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG1 V4.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG1 V3.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG1 V2.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG1 V1.design
+- 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG1 V0.design
+- 2026-11-27 05:45  game/Content/ShipDesigns/Prototypes/AI EVHUNTER V0.design
+- 2026-11-27 00:56  docs/combat-design-loop-arena.md
 - 2026-11-26 21:59  Ship_Game/Utils/Log.cs
-- 2026-11-26 21:54  UnitTests/Ships/CombatDataCollectionTests.cs
 - 2026-11-26 21:45  Ship_Game/Spatial/SpatialManager.cs
 - 2026-11-26 21:38  docs/ship-ai-g4-v8-deckplan.md
 - 2026-11-26 21:31  game/Content/ShipDesigns/Prototypes/Talon Slayer mk1-e1.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r4c4.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r4c3.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r4c2.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r4c1.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r4c0.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r3c4.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r3c3.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r3c2.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r3c1.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r3c0.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r2c4.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r2c3.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r2c2.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r2c1.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r2c0.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r1c4.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r1c3.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r1c2.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r1c1.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r1c0.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r0c4.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r0c3.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r0c2.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r0c1.design
-- 2026-11-26 21:27  game/Content/ShipDesigns/Prototypes/E1 r0c0.design
-- 2026-11-26 21:04  docs/combat-design-loop-arena.md
 - 2026-11-26 21:04  docs/champion-talon-slayer.md
 - 2026-11-26 21:03  game/Content/ShipDesigns/Prototypes/Talon Slayer mk1.design
 - 2026-11-26 21:02  game/Content/ShipDesigns/Prototypes/AI G4 V8.design
@@ -149,7 +673,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-26 18:14  game/Content/ShipDesigns/Prototypes/AI P3 Anvil.design
 - 2026-11-26 18:06  game/Content/ShipDesigns/Prototypes/AI P2 Anvil.design
 - 2026-11-26 18:02  game/Content/ShipDesigns/Prototypes/AI P1 Anvil.design
-- 2026-11-26 15:41  .gitignore
 - 2026-11-26 15:33  UnitTests/SDUnitTests.csproj
 - 2026-11-22 14:18  AGENTS.md
 - 2026-11-22 01:54  .claude/skills/playtest-review
