@@ -1,8 +1,8 @@
 # STSA-Ship
 
 `~/Code/STSA-Ship` — ship work for the Star Trek: Shattered Alliance StarDrive
-mod, kept separate from the vanilla tree. Local repo, branch `main`; a GitHub
-remote is wanted but was not created yet.
+mod, kept separate from the vanilla tree. Branch `main`, remote
+`crunchygremlin/STSA-Ship` (private, pushed).
 
 ## 2026-11-29
 
@@ -81,9 +81,15 @@ remote is wanted but was not created yet.
 - `era-scan.py` bug fixed 2026-11-29: a folder whose designs are all foreign to the priced race has
   an empty `dbills`, and the band loop indexed `dbills[-1]`. Guarded with `if dbills:`.
 - GitHub repo created 2026-11-29: `crunchygremlin/STSA-Ship`, private, branch `main`, pushed.
-- Shadowbrain entries are staged at `docs/shadowbrain-stsa.jsonl` (9 entries, emitted by
-  `tools/emit-shadowbrain.py`) but not imported: the CLI refused with DB_LOCKED, the session server
-  (pid 3242738) holds `~/.shadowbrain/serve.lock`. Import with `--merge` when no server is running.
+- Shadowbrain is **not** used for this project (the brew CLI locks out while its server runs, and
+  Danny does not want it). Findings live here and in `docs/`; the staged JSONL and its emitter were
+  removed from the repo in `337de91`.
+- Status page for the repo: `docs/index.html`, rendered from `docs/stsa-data.json` by
+  `tools/build-page.py` (no templating, no external assets; rerun it after every scan). Dark page,
+  stat cards, a clusters × eras heat grid, role bars, and the checks with expandable detail.
+- GitHub Pages is **not enabled**: the free plan refuses Pages on a private repo
+  (`422 Your current plan does not support GitHub Pages for this repository`). Enabling it needs the
+  repo made public, or a paid plan. The page is committed either way.
 - Open: `combat-data/tools/arena.sh` hardcodes `cd /mnt/fire/StarDrive`, so the
   arena cannot fly an STSA tree yet; needs `cd "${GAME_ROOT:-/mnt/fire/StarDrive}"`.
 - Open: `~/Code/combat-data` is a stray copy holding only `fly-serial.sh`; not in
