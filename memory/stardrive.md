@@ -4,6 +4,13 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 
 ## 2026-11-29
 
+- Wing is not the lever (2026-11-29), measured: CV16 with FA1P 12/8, Talon 13/7, FA1 11/9, and no
+  wing named 12/8 (dynamic pick launched `Vulcan Scout`), 20 flights each; at 50 flights FA1 31/19 vs
+  FA1P 26/24 - 6 points, inside the noise. Our fighters deal 2.5 % of our damage; the enemy's deal
+  18 % of the damage we take (their carrier's guns are weaker). So the magazine won the rounds, not
+  the hangar. Every duel json has `Carriers[].Hangars[].Launched[]` (Design/Launches/DamageDealt/
+  DamageTaken) via `CombatTelemetry.OnShipLaunched` - the only per-fighter attribution. An empty 4th
+  spec field is not a no-fighter control: hangars stay dynamic and launch `Vulcan Scout`.
 - Carrier ladder, rounds 1-4 (2026-11-29): `LLM Kestrel` CV13/CV15/CV16 against the five stock light
   carriers, 20 flights a round, wing pinned on both sides. CV13+FA1 7 W/13 D/0 L; CV15 (2 x
   `LRMmk2`, plate armour) 6/14/0 - each `LRMmk2` shot costs 32 ordnance, so it was dry at ~118 s and
