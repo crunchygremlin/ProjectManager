@@ -11,15 +11,20 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
   Space Marine's `BoardingStrength` 45 vs `BoardingDefenseTotal` 30). A single marine took a stock light
   carrier in 19 of 20 fights, twice in four of them; the enemy took one of our `FA1` fighters in four.
   Six marines cannot clear five carriers, so every fight drains to the 600 s cap as a draw.
-- The gate that matters (2026-11-29): the carrier's own tactic **never issues the order**. Live-printed every
-  condition of `AssaultShipCombat.AssaultTargetShip` - all pass (ops true, in-space strength 40 > def/2 15,
-  target 10.8 km inside `DesiredCombatRange*2` 32.4 km, `AllowBoardShip` true, no treaty) - and the shuttles
-  still sat in `Escort` for 600 s. `shuttle.AI.OrderTroopToBoardShip(target)` from the harness boards at once.
-  So absence of `Boardings` in a corpus measures the missing order, not the design (a stock dropship also
-  never boards). Hook: env-gated `DriveBoarding()` in `UnitTests/Ships/CombatDataCollectionTests.cs`,
-  `STARDRIVE_COMBAT_BOARD=1` (scramble + `TryAssaultShipCombat` + direct order), `=2` dumps gates to
-  `board-diag.txt`. That file has 1,300+ lines of pre-existing uncommitted edits, so the hook stays
-  uncommitted; the CV17 design is committed `a1bf0270b`.
+- The gate that matters (2026-11-29, solved): `AssaultShipCombat.TryBoardShip` returns on
+  `!Owner.Loyalty.IsFaction && Target.ShipData.Role <= RoleName.drone`, and `Ship_Game/Ships/RoleName.cs`
+  orders `troopShip, support, bomber, carrier, fighter, scout, gunboat, drone, corvette...`, so carriers,
+  bombers, fighters, scouts, gunboats and troop ships are all on the wrong side: a non-faction empire only
+  auto-boards corvettes and up. Every other condition passes (live-printed: troops 6, ops true, 10.8 km
+  inside `DesiredCombatRange*2` 32.4 km, in-space strength 40 > def/2 15, `AllowBoardShip` true, no treaty),
+  which is why nothing looked wrong. Proof: CV17 vs a stock `Neutron Mk1` (role `cruiser`) boards and
+  captures in 5 of 6 fights at 39-68 s **with no harness hook** (`combat-data/arena-board-role.txt`,
+  `sdrun-kestrel42`). So absence of `Boardings` measures that rule, not the design.
+- Hook kept for the carrier ladder: env-gated `DriveBoarding()` in `UnitTests/Ships/CombatDataCollectionTests.cs`,
+  `STARDRIVE_COMBAT_BOARD=1` (scramble + `TryAssaultShipCombat` + direct `OrderTroopToBoardShip`), `=2` dumps
+  every gate to `board-diag.txt` in the game folder (`/tmp` resolves elsewhere under wine). That file has
+  1,300+ lines of pre-existing uncommitted edits, so the hook stays uncommitted; CV17 design committed
+  `a1bf0270b`.
 - Ten-minute clock (2026-11-29): `SECONDS_LIMIT=600`, same 20-flight rounds. CV13+FA1P 4 W/10 D/6 L
   (5 of 20 dry), CV15+FA1P 2/7/11 (8 dry), CV16+FA1P 10/5/5, CV16+FA1 12/6/2; 50 flights CV16+FA1P
   26/19/5, so the old 26/0/24 at five minutes was 19 losses that had not landed yet. CV16's losses
