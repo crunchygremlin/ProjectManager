@@ -17,13 +17,18 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
   (8 marines), 56 when Cordrazine flies the same hull with its 7-strength troop. One marine takes an *empty*
   Kestrel in ~3 rounds and is deleted by a loaded one (8 x 10 x 45 % = 36 defence successes in round one); the
   hull drops to 10 as the troops launch, and no Kestrel was captured in any of the 20 CV26 flights.
-- EMP has two hard gates (2026-11-29, code + CV26 spawn JSON, no flight): `EmpDamage` is applied only in the
-  `!damagingShields` branch of `TryDamageModule`, i.e. the bubble must be down (`ShieldPower > 1f`), except the
-  per-projectile `ShieldPenChance` (45 % on `EmpCannon`); and `EmpTolerance` = hull `SurfaceArea` (310 on
-  `mk3-d`, 420 on the Kestrel) with `EMPDamage` decaying 60/s on high alert. `EmpCannon` is 100 EMP per 4 s, so
-  two `EMPTurret2x2` = 50/s against 60/s recovery: even with shields down they never lift the meter, and 200 a
-  volley is under 310. Three turrets are 75/s net 15/s, ~20 s to cross. `EmpCannon` also carries `SiphonDamage`
-  1200, so CV20's EMP slots were siphoning as well. Skill rows M52/M53.
+- EMP is a rate race, not a shield problem (2026-11-29, code + spawn JSON, no flight): shields are per module
+  (`ShieldsAreActive` is that plate's `ShieldPower > 1f`), so EMP lands on any unshielded plate, and the only
+  way through a live one is `ShieldPenChance` (45 % `EmpCannon`, 0 % `EmpTorpedo`). The wall is `EmpTolerance` =
+  `SurfaceArea` + command `EMPProtection` (`Cockpit` 20 / `Bridge` 200 / `CIC` 400): `mk3-d` and `mk4-a` **550**,
+  `Apollo` **620**, our Kestrel **440**, any `CIC` fit 710 - against 60/s of decay on high alert. `EmpCannon` is
+  25 EMP/s a mount, so **two turrets are 50/s and can never stun**; 3 = 37 s to 550, 4 = 14 s, 5 = 8.5 s; `DualEmpCannon` (3x3) 62.5/s each, 2 = 8.5 s; `EMPTorpedo` 4,500 a hit = instant, holds 66 s (but 4.2 km range,
+  15 ordnance, interceptable). A stun stops weapons, AI, engines, regen and halves the boarding defence roll to
+  20 %. **75/25 siphon/EMP is below the 60/s floor by construction**; the minimum is 3 EMP of 8 mounts, and the
+  workable fit is 3 EMP + 5 siphon (32 cells - both `FighterBay`s and the torpedo row) at 1,215/s of 1,240
+  power. Siphon is 12 x 60 = 1,440 a volley = **221 shield/s a turret**, on shielded plates only; `mk3-d`'s
+  25,100 at 160/s regen takes 89 s on 2 siphons, 35 s on 4, 21 s on 6. `EmpCannon`'s `SiphonDamage` 1200 is dead
+  data - siphon is beam-only. Skill rows M52/M53.
 
 - Siphon cannot help boarding (2026-11-29): `LLM Kestrel CV26` = CV20 with the two `EMPTurret2x2` swapped for
   `SiphonBeamTurret2x2` (one knob, 10,400 research vs 11,100, gate clean) took `mk3-d` **9 of 20** vs CV20's
