@@ -8,6 +8,7 @@
 set -uo pipefail
 
 roots=(
+  "$HOME/Code/STSA-Ship"
   "$HOME/Code/stardrive-ship-lab"
   "$HOME/Code/era-explorer"
   "$HOME/Code/DarkDelve"
