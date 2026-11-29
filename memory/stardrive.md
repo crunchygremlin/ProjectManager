@@ -4,6 +4,17 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 
 ## 2026-11-29
 
+- Ten-minute clock (2026-11-29): `SECONDS_LIMIT=600`, same 20-flight rounds. CV13+FA1P 4 W/10 D/6 L
+  (5 of 20 dry), CV15+FA1P 2/7/11 (8 dry), CV16+FA1P 10/5/5, CV16+FA1 12/6/2; 50 flights CV16+FA1P
+  26/19/5, so the old 26/0/24 at five minutes was 19 losses that had not landed yet. CV16's losses
+  die at 24-34 % hull (`SHIPDIED` in `game/blackbox.log`, last weapon `LRM1`), engines `Disabled`
+  from 150-250 s; `ShipA.Modules` in the json is spawn data, so module loss is not in the telemetry.
+  Seat matters more than the design: same ship 10 W/14 L in the A seat, 16/5 in B (A is always the
+  player empire). `Duration` is the arena's stop time, shared by every fight in the chunk.
+- `AwaitingOrders` in `Samples` is a 20 ms phase artefact, not a stuck ship: `SampleAll()` runs before
+  `ReissueOrders()` and the AI log shows `AwaitingOrders` -> `AttackTarget` within 20 ms every second.
+  The real park only happens dry - CV15 dry at 90-120 s then 100 % of snapshots awaiting (1 % before)
+  and no gun damage after, no resupply. CV16 never went dry (min 1,164 of 2,304).
 - Wing is not the lever (2026-11-29), measured: CV16 with FA1P 12/8, Talon 13/7, FA1 11/9, and no
   wing named 12/8 (dynamic pick launched `Vulcan Scout`), 20 flights each; at 50 flights FA1 31/19 vs
   FA1P 26/24 - 6 points, inside the noise. Our fighters deal 2.5 % of our damage; the enemy's deal
@@ -11,7 +22,7 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
   the hangar. Every duel json has `Carriers[].Hangars[].Launched[]` (Design/Launches/DamageDealt/
   DamageTaken) via `CombatTelemetry.OnShipLaunched` - the only per-fighter attribution. An empty 4th
   spec field is not a no-fighter control: hangars stay dynamic and launch `Vulcan Scout`.
-- Carrier ladder, rounds 1-4 (2026-11-29): `LLM Kestrel` CV13/CV15/CV16 against the five stock light
+- Carrier ladder, rounds 1-4 (2026-11-29, five-minute clock): `LLM Kestrel` CV13/CV15/CV16 against the five stock light
   carriers, 20 flights a round, wing pinned on both sides. CV13+FA1 7 W/13 D/0 L; CV15 (2 x
   `LRMmk2`, plate armour) 6/14/0 - each `LRMmk2` shot costs 32 ordnance, so it was dry at ~118 s and
   dealt less than CV13 (387 k vs 423 k mean); CV16 (32 armour cells -> 8 x 2x2 `OrdnanceLocker`,
