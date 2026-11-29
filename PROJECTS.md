@@ -1,10 +1,10 @@
 # Projects
 
-Generated 2026-11-29 05:46 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-29 05:48 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-11-29 | 1 | 0 | 2026-11-29 12:22 stardrives/stardrive1/game/StarDrive.runtimeconfig.json |
+| `~/Code/STSA-Ship` | main | 2026-11-29 | 0 | 0 | 2026-11-29 12:22 stardrives/stardrive1/game/StarDrive.runtimeconfig.json |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 04:09 carriers.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
@@ -17,10 +17,6 @@ Generated 2026-11-29 05:46 by `projects.sh`. Refresh after a session: `~/Code/pr
 
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
-
-### ~/Code/STSA-Ship
-
-- 2026-11-29 05:46  tools/build-page.py
 
 ### ~/Code/era-explorer
 
