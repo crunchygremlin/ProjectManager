@@ -51,12 +51,23 @@ remote is wanted but was not created yet.
   `Mods/Star Trek/Hulls` and load only through the mod system. `Content/Hulls` keeps its 125
   vanilla `.hull` files, and 36 vanilla faction designs (the Salvage Ship family) were
   overwritten with mod versions. The 8 vanilla prototypes were untouched.
-- `ActiveMod` in `StarDrive.user.config` is still `""` after the install, and
-  `ResourceManager.LoadItAll` calls `SaveActiveMod()` only when a mod loads and
-  `ClearActiveMod()` when it fails and falls back to vanilla. So an empty `ActiveMod` = vanilla
-  was the last load. The log ends at `AutoPatcher: … trying to relaunch`, so the restart is
-  unconfirmed; relaunch and look for `Load ModPath:… Mod:Star Trek` (mod) vs
-  `Load Vanilla GameVersion:…` (vanilla) in `blackbox.log`.
+- The mod is active and persists: `StarDrive.user.config` has
+  `ActiveMod = Mods/ Star Trek/`, and the relaunched session logs
+  `Load ModPath:Mods/ Star Trek/  Mod:Star Trek  ModVersion:v1.60.0014` (first read of the config
+  was before that write, which is why it looked empty). `ResourceManager.LoadItAll` calls
+  `SaveActiveMod()` when a mod loads and `ClearActiveMod()` when it fails and falls back to
+  vanilla, so an empty `ActiveMod` is the tell for a failed mod load.
+- Mod descriptor (`Mods/Star Trek/Globals.yaml`): 7 Star Trek races, `UseVanillaShips: false`,
+  `UseVanillaTechs: false`, but `UseVanillaModules/Weapons/Buildings/Races: true`. So the mod
+  replaces ships/techs and inherits vanilla modules, weapons, buildings and races.
+  `SupportedBlackBoxVersions: "main,jupiter-1.60"`, so it reports supported on this build.
+- The arena can be made mod-aware without new machinery: `GamePlayGlobals.Deserialize` fills
+  `Mod.Path` from the `Globals.yaml` directory relative to cwd, `SetActiveModNoSave(me)` sets
+  `ModPath`/`Defaults`, and `UnitTests/{Empires/SpacePortScaleTests,Graphics/HullColorTests,
+  Data/DiplomacyDialogFallbackTests}.cs` already use
+  `SetActiveModNoSave(new ModEntry(GamePlayGlobals.Deserialize(new FileInfo("Mods/…/Globals.yaml"))))`.
+  The one line blocking it is `UnitTests/StarDriveTestContext.cs:59`,
+  `GlobalStats.SetActiveModNoSave(null)` — "Tests must always run against vanilla content".
 - Open: `combat-data/tools/arena.sh` hardcodes `cd /mnt/fire/StarDrive`, so the
   arena cannot fly an STSA tree yet; needs `cd "${GAME_ROOT:-/mnt/fire/StarDrive}"`.
 - Open: `~/Code/combat-data` is a stray copy holding only `fly-serial.sh`; not in
