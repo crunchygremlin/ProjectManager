@@ -1,15 +1,15 @@
 # Projects
 
-Generated 2026-11-29 02:39 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-29 02:55 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 02:38 carriers.html |
+| `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 02:54 carriers.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 0 | 0 | 2026-11-26 21:08 ship-programme-plan.md |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 13 | 607 | 2026-11-29 02:12 combat-data/arena-kestrel6-wing100-fa1.txt |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 13 | 607 | 2026-11-29 02:55 combat-data/skills/llm-ship-construction/SKILL.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -74,6 +74,8 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-11-29 02:52  UnitTests/Ships/CombatDataCollectionTests.cs
+- 2026-11-29 02:52  game/StarDrive
 - 2026-11-28 23:56  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV9.design
 - 2026-11-28 23:50  game/Content/ShipDesigns/Prototypes/LLM Kestrel Talon.design
 - 2026-11-28 23:48  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV8.design
@@ -81,8 +83,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-28 23:26  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV6.design
 - 2026-11-28 23:25  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV5.design
 - 2026-11-28 23:24  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV4.design
-- 2026-11-28 23:20  game/StarDrive
-- 2026-11-28 22:12  UnitTests/Ships/CombatDataCollectionTests.cs
 - 2026-11-28 22:12  Ship_Game/Troops/Troop.cs
 - 2026-11-28 22:11  Ship_Game/Universe/SolarBodies/SolarSystemBody.cs
 - 2026-11-28 22:11  Ship_Game/Ships/CombatTelemetry.cs

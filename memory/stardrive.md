@@ -4,6 +4,17 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 
 ## 2026-11-29
 
+- Boarding from a carrier is a dead end as built (2026-11-29): `LLM Kestrel CV17` = CV16 minus 8
+  `MicroTorpedo` and 6 `OrdnanceLocker`, plus 4 `TroopAssaultBay` (2x3) and 6 `MarineBarracks2x2`
+  (2x2, 6 marines after the hull cap). Gates clean (1,532 rounds), 20 flights vs the five stock light
+  carriers at 600 s: 2 W/4 D/14 L. With the launch forced, 80 shuttles went out (4 a fight, one wave
+  per bay) and **none landed** - `TroopLandings` are all friendly, `Boardings` empty; the shuttles die
+  crossing the 11 km standoff (`MODULDIED Assault Shuttle` reactor/engine/cockpit). The carrier's own
+  AI never launches troop shuttles in the arena: a stock `Heavy Dropship mk2-b` also refused to board
+  a `Ling mk1`, so the harness got an env-gated hook `STARDRIVE_COMBAT_BOARD=1` (`DriveBoarding()` in
+  `CombatDataCollectionTests.cs`, calls `Carrier.ScrambleAllAssaultShips()` once then
+  `TryAssaultShipCombat()` every second). That file has 1,300+ lines of pre-existing uncommitted edits,
+  so the hook is uncommitted; CV17 design is committed `a1bf0270b`.
 - Ten-minute clock (2026-11-29): `SECONDS_LIMIT=600`, same 20-flight rounds. CV13+FA1P 4 W/10 D/6 L
   (5 of 20 dry), CV15+FA1P 2/7/11 (8 dry), CV16+FA1P 10/5/5, CV16+FA1 12/6/2; 50 flights CV16+FA1P
   26/19/5, so the old 26/0/24 at five minutes was 19 losses that had not landed yet. CV16's losses
