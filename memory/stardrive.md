@@ -4,17 +4,22 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 
 ## 2026-11-29
 
-- Boarding from a carrier is a dead end as built (2026-11-29): `LLM Kestrel CV17` = CV16 minus 8
+- Boarding takes the ship but not the round (2026-11-29, corrected): `LLM Kestrel CV17` = CV16 minus 8
   `MicroTorpedo` and 6 `OrdnanceLocker`, plus 4 `TroopAssaultBay` (2x3) and 6 `MarineBarracks2x2`
-  (2x2, 6 marines after the hull cap). Gates clean (1,532 rounds), 20 flights vs the five stock light
-  carriers at 600 s: 2 W/4 D/14 L. With the launch forced, 80 shuttles went out (4 a fight, one wave
-  per bay) and **none landed** - `TroopLandings` are all friendly, `Boardings` empty; the shuttles die
-  crossing the 11 km standoff (`MODULDIED Assault Shuttle` reactor/engine/cockpit). The carrier's own
-  AI never launches troop shuttles in the arena: a stock `Heavy Dropship mk2-b` also refused to board
-  a `Ling mk1`, so the harness got an env-gated hook `STARDRIVE_COMBAT_BOARD=1` (`DriveBoarding()` in
-  `CombatDataCollectionTests.cs`, calls `Carrier.ScrambleAllAssaultShips()` once then
-  `TryAssaultShipCombat()` every second). That file has 1,300+ lines of pre-existing uncommitted edits,
-  so the hook is uncommitted; CV17 design is committed `a1bf0270b`.
+  (2x2, 6 marines after the hull cap). 20 flights vs the five stock light carriers at 600 s: **0 W/19 D/1 L
+  with 19 enemy carriers captured** (~20 s each; `Boardings[]` = `{Design, From, To, At}` loyalty flips, one
+  Space Marine's `BoardingStrength` 45 vs `BoardingDefenseTotal` 30). A single marine took a stock light
+  carrier in 19 of 20 fights, twice in four of them; the enemy took one of our `FA1` fighters in four.
+  Six marines cannot clear five carriers, so every fight drains to the 600 s cap as a draw.
+- The gate that matters (2026-11-29): the carrier's own tactic **never issues the order**. Live-printed every
+  condition of `AssaultShipCombat.AssaultTargetShip` - all pass (ops true, in-space strength 40 > def/2 15,
+  target 10.8 km inside `DesiredCombatRange*2` 32.4 km, `AllowBoardShip` true, no treaty) - and the shuttles
+  still sat in `Escort` for 600 s. `shuttle.AI.OrderTroopToBoardShip(target)` from the harness boards at once.
+  So absence of `Boardings` in a corpus measures the missing order, not the design (a stock dropship also
+  never boards). Hook: env-gated `DriveBoarding()` in `UnitTests/Ships/CombatDataCollectionTests.cs`,
+  `STARDRIVE_COMBAT_BOARD=1` (scramble + `TryAssaultShipCombat` + direct order), `=2` dumps gates to
+  `board-diag.txt`. That file has 1,300+ lines of pre-existing uncommitted edits, so the hook stays
+  uncommitted; the CV17 design is committed `a1bf0270b`.
 - Ten-minute clock (2026-11-29): `SECONDS_LIMIT=600`, same 20-flight rounds. CV13+FA1P 4 W/10 D/6 L
   (5 of 20 dry), CV15+FA1P 2/7/11 (8 dry), CV16+FA1P 10/5/5, CV16+FA1 12/6/2; 50 flights CV16+FA1P
   26/19/5, so the old 26/0/24 at five minutes was 19 losses that had not landed yet. CV16's losses
