@@ -4,6 +4,13 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 
 ## 2026-11-29
 
+- Vanilla cruiser benchmark, and the new ladder ship (2026-11-29): `Blockade buster mk4-a` is the most
+  expensive stock Terran cruiser inside the allowance (`Terran/LightCruiser`, 11,230 of 11,610 by
+  `erapool.design_research`, gate completion 100, 10 weapons, 528 rounds). 20 flights vs the five stock light
+  carriers at 600 s: **0 W/17 D/3 L**, dry in 18 of 20 at a median 230 s, our hull 0.57 vs their 0.80. Hand
+  built the two layouts first (`LLM Kestrel CR1`/`CR2`, `mkdesign.py` + `powerpatch.py`) and dropped them on
+  the user's call: stock cruiser for the ladder (page `3a187f5`), CV16 stays the ship we keep changing, now
+  as the troop ship (CV17 is its boarding fit).
 - Boarding takes the ship but not the round (2026-11-29, corrected): `LLM Kestrel CV17` = CV16 minus 8
   `MicroTorpedo` and 6 `OrdnanceLocker`, plus 4 `TroopAssaultBay` (2x3) and 6 `MarineBarracks2x2`
   (2x2, 6 marines after the hull cap). 20 flights vs the five stock light carriers at 600 s: **0 W/19 D/1 L
