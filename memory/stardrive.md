@@ -4,6 +4,19 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 
 ## 2026-11-29
 
+- Capture practice on `Blockade buster mk3-d` (2026-11-29): the ceiling is ~43 %, not consistency. Best build
+  `LLM Kestrel CV20` (CV19 + 2 `OrdnanceLocker` -> `MarineBarracks2x2`, i.e. 8 marines, 4 bays, FA1 wing,
+  2 EMP turrets, 11,100 research) took **13 of 30** fights, captures at 30-80 s. Nothing else moved it:
+  bays (CV21, 8 bays no wing: 4/10; CV20 landed 79 troops vs CV21's 68, so bays were never the limit), EMP
+  (CV24 = CV20 with `LRMmk1` back instead of EMP: **5/10**, and the target never shows a stun gap in
+  `Samples` - `EmpCannon` shots land but a cruiser's tolerance absorbs them), troop count (LightCarrier hull
+  is 20x36 and full - 2 free cells, no 2x3/2x2 filler block accepts a bay or barracks, so 8 marines is the
+  cap; `MarineBarracks6x3` would need 15 cells for 6 troops we cannot place). Failures are 600 s timeouts
+  with our hull at 0.61-0.63 and their defence still up: the 8 marines are a fixed pool, defence kills 2-3 a
+  turn, and once the last one dies nothing more happens. A consistent win needs more marines than the hull
+  carries or a working stun; neither is inside the 11,610 budget. Specs `combat-data/arena-cap2021.txt`,
+  `arena-cap24.txt`, `arena-cap20.txt`; runs `sdrun-cap2021`, `sdrun-cap24`, `sdrun-cap20`.
+
 - Boarding a same-tech cruiser (2026-11-29): CV17 (**10,970** research; CV16 9,870, FA1 1,960) vs three stock
   cruisers at that level. Unaided first: **0 captures in 20**, 13 losses - the heavy cruisers carry
   `MechanicalBoardingDefense` **50** against the 30 of the cheap `Neutron Mk1` it took earlier. With EMP
