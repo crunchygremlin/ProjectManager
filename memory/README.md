@@ -27,7 +27,7 @@ is born, delete one when it dies.
 | pixel-dungeon | `~/Code/pixel-dungeon` | `00-Evan/shattered-pixel-dungeon` fork, branch `master` | `pixel-dungeon.md` |
 | scratch | `~/Code/scratch` | local only, branch `main`, no commits | `scratch.md` |
 | ship lab | `~/Code/stardrive-ship-lab` | `crunchygremlin/stardrive-ship-lab`, branch `main` | `stardrive-ship-lab.md` |
-| STSA-Ship | `~/Code/STSA-Ship` | local only for now, branch `main` | `stsa-ship.md`; GitHub repo pending |
+| STSA-Ship | `~/Code/STSA-Ship` | `crunchygremlin/STSA-Ship` (private), branch `main` | `stsa-ship.md` |
 
 `projects.sh` reads its own `roots` array, so a new project needs a row here and a
 line there. Everything else in `~/Code` is ignored by this repo by design.

@@ -68,6 +68,22 @@ remote is wanted but was not created yet.
   `SetActiveModNoSave(new ModEntry(GamePlayGlobals.Deserialize(new FileInfo("Mods/…/Globals.yaml"))))`.
   The one line blocking it is `UnitTests/StarDriveTestContext.cs:59`,
   `GlobalStats.SetActiveModNoSave(null)` — "Tests must always run against vanilla content".
+- Roster surveyed 2026-11-29 by `tools/stsa-scan.py`: 11 tech clusters, 6 eras (600-point seam,
+  bands 0-9000 / 9600-10570 / 13000 / 16000 / 20000 / 21000), 2,099 mod designs over 352 hulls.
+  Clustering is on the module UIDs a race's designs mount, because the tech *tree* is shared almost
+  whole (312 techs, only 5 hidden) and merges every race into one cluster. Reports: `docs/roster.md`
+  and `docs/status.md`; dataset `docs/stsa-data.json`.
+- Findings worth acting on: the Corsair/Draugar cluster is the only line that stops before the top
+  era (E3); construction (9) and colony (21) designs are nearly all vanilla defaults; 15 bombers and
+  28 scouts across 21 races; 9 modules nothing unlocks (`Raider Bay`, `MeteorPart`, `Pirate Inhibitor`,
+  `PirateAssaultBay`, `CombatEngine_2x2`, `SalvageCargo1x1/2x2`, two `TEST_*`); 34 hulls no tech
+  unlocks; 121 designs broken (104 unbuildable for their own race, 17 over their hull's cells).
+- `era-scan.py` bug fixed 2026-11-29: a folder whose designs are all foreign to the priced race has
+  an empty `dbills`, and the band loop indexed `dbills[-1]`. Guarded with `if dbills:`.
+- GitHub repo created 2026-11-29: `crunchygremlin/STSA-Ship`, private, branch `main`, pushed.
+- Shadowbrain entries are staged at `docs/shadowbrain-stsa.jsonl` (9 entries, emitted by
+  `tools/emit-shadowbrain.py`) but not imported: the CLI refused with DB_LOCKED, the session server
+  (pid 3242738) holds `~/.shadowbrain/serve.lock`. Import with `--merge` when no server is running.
 - Open: `combat-data/tools/arena.sh` hardcodes `cd /mnt/fire/StarDrive`, so the
   arena cannot fly an STSA tree yet; needs `cd "${GAME_ROOT:-/mnt/fire/StarDrive}"`.
 - Open: `~/Code/combat-data` is a stray copy holding only `fly-serial.sh`; not in

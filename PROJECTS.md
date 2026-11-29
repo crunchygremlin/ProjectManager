@@ -1,22 +1,26 @@
 # Projects
 
-Generated 2026-11-29 04:43 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-29 05:10 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-11-29 | 0 | 0 | 2026-11-29 04:43 tools/sync-designs.sh |
+| `~/Code/STSA-Ship` | main | 2026-11-29 | 0 | 0 | 2026-11-29 12:22 stardrives/stardrive1/game/StarDrive.runtimeconfig.json |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 04:09 carriers.html |
-| `~/Code/era-explorer` | main | 2026-11-26 | 0 | 0 | 2026-11-26 21:08 ship-programme-plan.md |
+| `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 13 | 607 | 2026-11-29 04:09 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 13 | 608 | 2026-11-29 05:05 game/blackbox.log |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
 
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
+
+### ~/Code/era-explorer
+
+- 2026-11-29 05:01  era-scan.py
 
 ### ~/Code/DarkDelve
 
@@ -75,6 +79,7 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-11-29 05:04  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV26.design
 - 2026-11-29 03:12  UnitTests/Ships/CombatDataCollectionTests.cs
 - 2026-11-29 03:02  game/StarDrive
 - 2026-11-28 23:56  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV9.design
