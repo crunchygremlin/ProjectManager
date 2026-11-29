@@ -4,6 +4,15 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 
 ## 2026-11-29
 
+- With a stun, the boarding load is **four marines, not one** (2026-11-29, simulation validated against the
+  measured wall): `mechanicalDefenseChance` is the only term EMP changes, 50 -> 20 per point. Dice model
+  (10-Strength marines, 45, pool 50, level 0, 5 s rounds, 40k trials) reproduces the arena at 50 % - 4 marines
+  32 %, 5 98 %, 6 certain - then gives 1 marine **0 %**, 2 **0.1 %**, 3 **67 %**, 4 **99.9 %**, 5 100 % at 20 %.
+  Capture time 20 s for 4 (4 rounds), 30 s for 3, so the stun must hold 20-30 s: one `EMPTorpedo` hit covers it,
+  cannons must keep firing past the 60/s decay. Pool 30 falls to 2 marines (88 %), an 80-defence `CIC` still
+  needs 5-6. Design upshot: a stun build can swap barracks cells for EMP mounts and still board better than
+  CV20's 8. Skill row M54.
+
 - Boarding defence is a control pool, and the skill now carries it (2026-11-29): `MechanicalBoardingDefense`
   is summed from `Active && Powered` command modules only - `Bridge` 30, `Cockpit` 10, `CIC` 50, floor 1 -
   and `Powered` is the conduit graph, not the power store, so nothing external can switch it off; only killing
