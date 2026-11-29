@@ -31,10 +31,13 @@ remote is wanted but was not created yet.
 - Saved state lives in the prefix, not in `game/`: `AppData/Roaming/StarDrive/{Saved Designs,
   Fleet Designs, WIP, Saved Games}` are created on first run. So designs are written inside a
   gitignored install — `tools/sync-designs.sh` exports them to `designs/`.
-- The copied install already carries 637 `.design` files from the dev tree
-  (`game/Content/ShipDesigns/Prototypes/`), so the sync is gated on
-  `<install>/.sync-baseline` and only takes files newer than it. Otherwise the first sync
-  would commit the whole experiment pile.
+- The copy was pruned to vanilla on 2026-11-29: `game/Content/ShipDesigns/` now matches the
+  upstream merge-base with `origin/main` file-for-file. 627 of the 637 inherited
+  `Prototypes/*.design` files were deleted (the LLM/AI/SC experiment pile). The 8 vanilla
+  prototypes are `{Cordrazine,Draylok,Kulrathi,Opteris,Pollops,Ralyeh,Terran,Vulfar}-Prototype.design`.
+  Two `LLM M10R Hellstorm` files were also cut: agent-added, not upstream.
+- Still, the sync is gated on `<install>/.sync-baseline` and only takes designs newer than it,
+  so a fresh install never exports whatever the tree happens to contain.
 - Open: `combat-data/tools/arena.sh` hardcodes `cd /mnt/fire/StarDrive`, so the
   arena cannot fly an STSA tree yet; needs `cd "${GAME_ROOT:-/mnt/fire/StarDrive}"`.
 - Open: `~/Code/combat-data` is a stray copy holding only `fly-serial.sh`; not in
