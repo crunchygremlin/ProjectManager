@@ -1,10 +1,10 @@
 # Projects
 
-Generated 2026-11-29 16:08 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-29 21:36 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-11-29 | 0 | 6 | 2026-11-29 16:08 tools/step-matrix.py |
+| `~/Code/STSA-Ship` | main | 2026-11-29 | 0 | 29 | 2026-11-29 21:35 tools/shiplayout.py |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 16:04 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
@@ -20,11 +20,34 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
-- 2026-11-29 16:08  tools/step-matrix.py
-- 2026-11-29 16:07  tools/tech-walk.py
-- 2026-11-29 16:07  specs/tech-walk.json
+- 2026-11-29 21:35  tools/shiplayout.py
+- 2026-11-29 21:34  tools/design-bill.py
+- 2026-11-29 21:33  designs/KL C9 Warblood Rampage mk1.design
+- 2026-11-29 21:32  tools/_dbgplumb.py
+- 2026-11-29 20:54  specs/c9-warblood.txt
+- 2026-11-29 20:47  specs/layouts
+- 2026-11-29 20:45  tools/armoury.py
+- 2026-11-29 20:26  designs/KL B'rel Ember mk1.design
+- 2026-11-29 20:24  designs/KL Kron Warhammer mk1.design
+- 2026-11-29 20:19  designs/KL D7 Hammer mk1.design
+- 2026-11-29 19:02  designs/KL SuQ'Jagh Blaze mk1.design
+- 2026-11-29 19:02  designs/KL Riskadh Sabre mk1.design
+- 2026-11-29 18:54  specs/rung-line.txt
+- 2026-11-29 18:49  designs/KL Komo Val Torch mk1.design
+- 2026-11-29 18:09  tools/tech-walk.py
+- 2026-11-29 18:09  tools/tech-line.py
+- 2026-11-29 18:09  specs/tech-walk.json
+- 2026-11-29 17:46  designs/KL K'vort mk1.design
+- 2026-11-29 17:46  designs/KL D7 K'tinga mk1.design
+- 2026-11-29 17:44  designs/KL D4 Predator mk1.design
+- 2026-11-29 17:44  designs/KL B'rel mk1.design
+- 2026-11-29 17:38  designs/KL Plasma Bird mk4.design
+- 2026-11-29 17:38  designs/KL Plasma Bird mk3.design
+- 2026-11-29 17:38  designs/KL Plasma Bird mk2.design
+- 2026-11-29 17:38  designs/KL Plasma Bird mk1.design
+- 2026-11-29 17:38  designs/KL D4 Missile Bird mk1.design
+- 2026-11-29 16:10  tools/step-matrix.py
 - 2026-11-29 16:07  specs/matrix
-- 2026-11-29 16:04  tools/arena-parallel.sh
 - 2026-11-29 14:37  tools/arena-content.py
 
 ### ~/Code/era-explorer

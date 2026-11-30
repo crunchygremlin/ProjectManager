@@ -1,0 +1,562 @@
+---
+name: stsa-ship-lab
+description: Design, audit and place Star Trek Shattered Alliance (STSA) StarDrive ships - the 21 races in 11 module clusters, the research rungs and their switches, the hull/module build gate, .design authoring, and the scan-page verification loop. Use when adding, replacing or reviewing an STSA design.
+---
+
+# STSA ship lab
+
+STSA is not vanilla with skins. Its `Mods/Star Trek/Globals.yaml` sets
+`UseVanillaShips: false` and `UseVanillaTechs: false`: 21 races, 352 hulls, 2,099
+designs and a tech tree of its own (312 techs). Modules, weapons, buildings and
+races are inherited (`UseVanillaModules/Weapons/Buildings/Races: true`), so a vanilla
+module UID is valid here - but the tech that unlocks it is STSA's.
+
+The working copy is `~/Code/STSA-Ship`. `/mnt/fire/StarDrive` is the pristine vanilla
+checkout and is never modified: no mod files, no designs. Modded installs live in
+`stardrives/stardriveN/` and are gitignored; the committed product is `designs/`.
+
+## 1. The three axes
+
+A ship is placed by **cluster x rung x role**. None of the three is a field in the
+`.design` file; all three are derived, and the derivation is what makes STSA work
+different from vanilla. A rung is the research reach of the chain the design
+needs; there is no era cap, and the ladder runs from a 0-point corvette to a
+23,781-reach capital.
+
+### Cluster: who shares a tech line
+
+The tech *tree* is shared almost whole by every race (312 techs, only 5 hidden), so
+clustering on the tree merges everyone into one blob. The scan clusters on the
+**module UIDs a race's designs actually mount** (Jaccard >= 0.5, single linkage) and
+gets 11 clusters:
+
+| cluster | label | races |
+|---|---|---|
+| C1 | Cordrazine | Cordrazine, Draylok, Human, Kulrathi, Opteris, Pollops, Ralyeh, Vulfen (8) |
+| C2 | Corsair | Corsairs, Draugar |
+| C3 | Cardassia | Cardassia |
+| C4 | dominion | Dominion |
+| C5 | FreeBorg | FreeBorg |
+| C6 | Klingon | Klingon |
+| C7 | Corsair | Orion Syndicate |
+| C8 | Remnant | Remnant |
+| C9 | Romulan | Romulan |
+| C10 | fed | StarFleet |
+| C11 | vulcan | vulcan |
+
+`Unknown` and `Revoran` exist as race files but have no designs and no cluster.
+
+A cluster is the unit you design for: races in one cluster can share hulls and
+modules, and a gap in C1 is one design covering 8 races. `docs/roster.md` words the
+cluster rule as "reachable-tech Jaccard >= 0.85"; that sentence is stale. The code
+(`tools/stsa-scan.py`, the `jaccard(race_data[x]['modules'], ...) >= 0.5` loop) is
+the truth.
+
+### Research: what the tree charges, and what it gates
+
+**Price is not the sticker.** `Technology.ActualCost` at the galaxy default
+`SettingsResearchModifier` of 1, with `ChangeResearchCostBasedOnSize: true` and
+`CostBasedOnSizeThreshold: 3000` (both set by the mod), charges
+`Cost x (1 + Cost/3000)` at or under the threshold and `Cost x 2` above it:
+300 -> 330, 600 -> 720, 1,000 -> 1,330, 2,000 -> 3,330, 3,000 -> 6,000,
+23,781 -> 47,560. `TechEntry.TechCost` then adds the two multipliers that are not
+in the XML's `Cost`: a root node x101 (roots are force-researched at start, so
+never budget one) and a multi-level tech x `MultiLevelCostMultiplier^level` (11
+techs here; Coherency, Energization and OrdnanceDevelopment run 15 levels).
+
+**Reach** is the planning number: the cheapest sum of node costs from any free
+node. `tools/tech-line.py` computes it, and reach and price order the tree the same
+way at settings 1.0 - the multiplier above is what makes the top rung so much dearer
+than its sticker.
+
+**The switches, as set in v1.60.0014.** Check them again before trusting a ladder;
+`python3 tools/tech-line.py --switches` prints them from the installed Globals and
+content:
+
+| switch | value | what it means for a design |
+|---|---|---|
+| `EnableShipTechLineFocusing` | **false** | the AI's line-focus ship picker is off |
+| `DisableShipPicker` | **true** | and so is its cheapest-ship picker |
+| `ChangeResearchCostBasedOnSize` | true | the price curve above |
+| `CostBasedOnSizeThreshold` | 3000 | where the x2 starts |
+| `UseDestroyers` | false | no destroyer rung to plan |
+| `EnableECM` | false | ECM modules and bonuses do nothing |
+| `EnableSalvageOps` | true | salvage techs are on the tree |
+| `ResearchStationProductionPerResearch` | 1 | stations give 1 research a turn, not 1.5 |
+
+With both pickers off, `ShipTechLineFocusing.FindBestShip` falls through to
+`UseShipTechProgression` on every call: the AI researches the missing techs of the
+**cheapest researchable ship**, sorted by remaining bill, and takes a hull-only
+shortcut when `TechCost / MaxResearchPotential <= TotalPopBillion`. Nobody in game
+follows a line. The line is our planning overlay, and the ship the AI picks at a
+rung is the one with the smallest bill - so a design whose bill is the minimum at
+its rung is the only one that steers it.
+
+The tech-side switches, counted by the same command:
+
+- 312 techs: 259 on the tree, **33 secret**, 15 free at start for a Klingon, 5
+  hidden from it. A secret tech cannot be researched at all - 21 of them carry
+  hulls or modules - it arrives from exploration, a derelict, conquest or a spy.
+- Free at start is **trait-gated**, not race-named: `Militaristic` gives Corvettes,
+  ArmorTheory, KineticWeapons, Energy Cannons, LaserBeamTurrets, Fighter_Shields,
+  AutoTuretsMk1/2/4 and Military. That is why a Klingon's first rung is a corvette
+  at 0 while a Cordrazine's corvette sits at 100.
+- **`UnlockedMod/Type` and `UnlockedHull/ShipType` are the race gate.** 1,694 of
+  1,899 module unlocks name a people, and `IsTypeUnlockableBy` accepts only empty,
+  `ALL` or this empire's `ShipType`. A Romulan battery is not an option at any
+  price, and a module's cost is the cheapest tech that names it **for this race**.
+- **Module role flags** (`FrigateModule`, `StationModule`, ...) are the yard's
+  filter (`ModuleSelectScrollList`). `Kli_station_hevey_torpedo_mk1` is 5x6 and
+  81,144 dps but Station/Platform only: a ship mounting it is a hand-authored
+  bypass of the builder, not something a player can make.
+- `RequiresResearchStations/MiningOps/SalvageOps` hide 5 techs when the galaxy
+  turns those features off; `HiddenFrom` / `HiddenFromAllExcept` hide more per
+  people (`SolarArrays*` for a Klingon).
+- `LowPriorityCostMultiplier` is 1 on all 312 techs, so nothing is discounted to
+  the AI.
+
+### The rung ladder
+
+`python3 tools/tech-line.py --race Klingon` prints it. Reach / real points, with the
+combat hulls each rung adds:
+
+| reach | real | hulls (cells) |
+|---|---|---|
+| 0 | 0 | D12Brel corvette (48), KTar scout (18) |
+| 380 | 420 | D10Riskadh frigate (170), Kvek frigate (158) |
+| 600 | 720 | L24KomoVal corvette (130), D11OneWing corvette (70) |
+| 1,280 | 1,820 | Vorcha cruiser (358), SuQJagh cruiser (280) |
+| 1,600 | 2,450 | Kvort frigate (258), Raptor fighter (38) |
+| 2,600 | 4,850 | VoDleh frigate (280), D4Predator corvette (108) |
+| 4,780 | 9,560 | Kron battleship (758), BirdOfDeath (725), D7Ktinga frigate (262) |
+| 6,600 | 13,200 | FekLhr cruiser (438) |
+| 11,280 | 22,560 | C9Warblood capital (1,124) |
+| 14,781 | 29,560 | QehRal capital (1,188) |
+| 23,781 | 47,560 | NeghVar capital (1,665) |
+
+Every race shares that skeleton except the trait-gated start: 15 of the 21 race
+files reach a frigate at 380, but only 8 of them (the `Militaristic` ones) also have
+a corvette at 0 - the Cordrazine/StarFleet/vulcan group starts its corvette at 100
+and its frigate at 480. Corsairs, Draugar, Orion Syndicate, Revoran and Unknown own
+no combat hull at all. `--races` prints every race's first rung per role. 25 of a
+Klingon's 28 legal hulls sit at or under 9,000 reach; only the three capitals are
+above it, and 224 of the 273 reachable techs are too.
+
+**Line rule.** One design per rung, cheapest hull first, and the design's bill must
+be that rung's node set: a ship that needs a tech off the line is a detour that
+delays the next hull. The bottom three rungs (0, 380, 600) are 720 real points
+together; 4,780 is 9,560 by itself, and everything past FekLhr at 6,600 is 34,360 of
+the 47,560 points to the top.
+
+**Alternatives when the next rung is too dear.** Take a tech off the line only if
+it is (a) at or below the current rung's reach, so it cannot delay the next hull,
+and (b) unlocks a module the rung's hulls can actually mount. That is the
+low-hanging fruit, measured with `--fruit`:
+
+| module | reach | real | cells | dps | range |
+|---|---|---|---|---|---|
+| Kling_DisruptorCannonMk1 | 150 | 150 | 2x2 | 224 | 4,000 |
+| auto_turets_mk1 | 160 | 160 | 2x4 | 600 | 5,000 |
+| AdvancedKineticTurret_3x3 | 400 | 450 | 3x3 | 321 | 6,600 |
+| DisruptorTurret3x3 | 440 | 500 | 3x3 | 300 | 6,500 |
+| MissileLauncher1x3 | 380 | 420 | 1x3 | 52 | 13,000 |
+| PlasmaThrower | 530 | 620 | 2x2 | 1,120 | 800 |
+| Kling_PhotonTorpedoMk1 | 560 | 660 | 1x4 | 1,594 | 4,500 |
+| Kling_DisruptorBeamMk2 | 590 | 700 | 3x8 | 315 | 7,200 |
+| MRM mk1 / LRMmk2 | 3,200 | 6,400 | 2x2 / 3x3 | 178 / 354 | 5,000 / 13,000 |
+| Klingon_kenetic_disrupter | 4,540 | 9,080 | 4x6 | 3,180 | 10,800 |
+
+The station batteries are the trap in this table: `Kli_orbital_defence_torpedo`
+is 480 reach (550 real) for 18,621 dps and `Kli_station_hevey_torpedo_mk1` is 5,380
+for 81,144, but their role flags are Station/Platform only. A frigate rung's real
+best is a 600-dps turret or a 1,594-dps torpedo, not an orbital.
+
+When the next hull is more than twice the current rung in real points - the
+4,780, 11,280 and 23,781 jumps - the cheaper move is a second design **at the
+current rung** with modules already unlocked: a refit for the missing role, not a
+new branch.
+
+### Eras are a label, not a cap
+
+`stsa-scan.py` still bands designs by the 600-point seam on sticker cost, and the
+published page uses those bands as reporting buckets. Do not treat one as a
+restriction: the tree runs 0-23,781 reach, 224 of its 273 reachable techs are under
+9,000, and a design at any rung is legitimate. The bands are also computed by
+`era-scan.py`, which still has the `<RootNode>0</RootNode>` defect, so a design that
+mounts one of those 8 techs is banded and billed too low in `docs/stsa-data.json` -
+priced with `tech-line.py` instead.
+
+### Role
+
+`Role=` is written in the file, but the game re-derives `carrier`, `bomber`, `troop`
+and `support` from module shares of the hull's cell count (`RoleData.GetDesignRole`):
+carrier > 10% hangar, bomber > 5% bombs, troop ship > 10% with at least one bay and
+one capacity, and a `carrier` with no hangars falls back to `battleship`. So a token
+bay makes a carrier whatever the header says. Write the role you intend and check it
+afterwards; a role that does not match the modules is a design bug that no scan can
+see.
+
+### Race themes: one per race, written down before the first design
+
+A race build starts with a theme, and the theme is a rule, not flavour text. It settles
+which weapon families the race spends its rungs on, what stance its designs default to,
+and what the hull trades away. Write it here before building so the next session
+inherits it instead of re-inventing the race.
+
+**Klingon (C6).** Disruptors first: `Kling_DisruptorCannonMk1` banks on corvettes and
+frigates, `Kling_DisruptorBeamMk1/Mk2` on cruisers, `Klingon_kenetic_disrupter` as the
+heavy beam from the battleship rung. Then photon torpedoes (`Kling_PhotonTorpedoMk1/Mk2`
+and the 4,480-reach `torpedo_bomb_mk1` battery on battleships and capitals) and, from
+Plasma Vectoring II, plasma throwers as the knife-fight weapon; missiles for standoff.
+Ships are fast and nimble in sublight - fill the E block with `CombatEngine_2x1` and keep
+mass down - and cramped: cockpit and sensor only, no barracks, no hangar unless the
+hull's role demands one. Aggressive and honour-bound: `ShortRange` for cannon and plasma
+loadouts, `Artillery` only when the damage is torpedoes and long beams.
+
+Klingon arcs are **wide and merging**. Lay the batteries to cover as much of the sky as
+the cells allow: main tubes and heavy beams on the **centreline** (`x = GuiDWidth/2`), so
+their arcs overlap into one forward cone rather than sitting in separate corners, and
+turrets out on the flanks so a target is under fire whichever way it comes in. Front-line
+ships are **attack-run** ships: a bow that is mostly weapons, `DefaultCombatState=ShortRange`
+(or `AttackRuns` on a hull fast enough to make the pass pay), and `Artillery` reserved for
+the torpedo/beam ships that are meant to hold the cone open.
+
+Corollary from the capital flights: a Klingon capital's damage comes from the heavy
+beam on the centreline, with torpedoes as the signature and the arc-widener, and point
+defence is not optional once the enemy mounts it. A torpedo wall with no beams and no
+PD looks strong on paper and fires nothing.
+
+The other clusters still need their themes written before their lines are built: C1
+Cordrazine, C2 Corsair, C3 Cardassia, C4 Dominion, C5 FreeBorg, C7 Orion, C8 Remnant, C9
+Romulan, C10 StarFleet, C11 vulcan.
+
+## 2. Ground rules for a new design
+
+- **Hull must be unlockable by the race.** A hull with no tech naming it in
+  `<HullsUnlocked><UnlockedHull>` is unreachable: 34 such hulls exist. The hull's
+  `.hull` file also carries `Role=` and the `Slots` grid; the design inherits both.
+- **Hull and module techs are the whole gate.** `WeCanBuildThis`
+  (`Ship_Game/Empire_ShipsWeCanBuild.cs`) asks `IsHullUnlocked(hull)` and then that
+  every tech in `TechsNeeded` is researched. `TechsNeeded` is the hull's tech closure
+  plus, for each unique module, the closure of the tech that unlocks it, each node
+  paid once. That union is the design's bill, and its deepest node is its rung.
+- **Never mount a dead module.** A module no tech in this content root unlocks makes
+  the design unbuildable for every race. The current nine: `Raider Bay` (15 designs),
+  `MeteorPart` (7), `Pirate Inhibitor` (6), `PirateAssaultBay` (6),
+  `CombatEngine_2x2` (5), `SalvageCargo1x1`, `SalvageCargo2x2`,
+  `TEST_ModuleAmplifier`, `TEST_ModuleShield`. Re-run the scan before trusting the
+  list; fixing one is a tech-file job, not a ship job.
+- **Style is the race's `ShipType`, not its name.** Human is `Terran`, StarFleet is
+  `fed`, Draugar is `Draug`, vulcan is `vulcan`, Corsairs and Orion Syndicate are both
+  `Corsair`. Faction empires filter designs on `Traits.ShipType == ShipStyle`
+  (`Empire_ShipsWeCanBuild.cs:223`). A major empire is gated by hull + techs, not
+  style, so a stray style does not make a ship unbuildable - but it does make it
+  invisible to faction logic and to the roster's attribution. Set it exactly.
+- **Do not orphan a race default.** `Races/<race>.xml` names designs in
+  `StartingShip`, `StartingScout`, `PrototypeShip`, `DefaultSmallTransport`,
+  `DefaultTroopShip`, `DefaultColonyShip`, `DefaultConstructor`,
+  `DefaultAssaultShuttle`, `DefaultSupplyShuttle`, `DefaultResearchStation`,
+  `DefaultMiningStation`, `DefaultMiningShip`, `DefaultSalvageShip`. If you replace a
+  design that one of those names, either keep the name or update the race file.
+- **No duplicate design names.** The game keeps one design per name and picks by
+  cost / warp / strength (`RemoveDuplicateShipDesigns`), so a duplicate silently
+  deletes its twin.
+
+## 3. The `.design` file
+
+Plain `key=value` header, then one line per placed module. **Do not author this by
+hand** - write a `.layout` and compile it (section 4); hand-editing the placement list
+is retired. The yard is for checking a compiled design in the builder's own editor,
+and hand-edit afterwards only the header, the role and a refit. Rescan after any hand
+edit.
+
+```
+Version=1
+Name=Akira mk4                  # must match the file name, no .design
+Hull=Terran/Fed_Akira           # path under Hulls/, no extension
+Role=battleship                 # derived roles may disagree; see above
+Style=fed                       # the race's ShipType
+ModName=Star Trek
+Size=24,39                      # exactly the hull's Size=W,H
+GridCenter=12,18               # Size / 2
+DefaultCombatState=Artillery
+ShipCategory=Unclassified
+HangarDesignation=General
+IsShipyard=false
+IsOrbitalDefense=false
+IsCarrierOnly=false
+# Maps module UIDs to Index, first UID has index 0
+ModuleUIDs=Fed_ablative_ship_armor_Small;Fed_PhaserCannon_3x3;warpcore_4x4
+Modules=3                       # MUST equal the number of placement lines
+# gridX,gridY;moduleUIDIndex;sizeX,sizeY;turretAngle;moduleRot;hangarShipUID
+8,0;0
+9,0;1;3,3
+10,12;2;4,4
+```
+
+- Multi-cell modules repeat their footprint (`3,3`, `4,4`) and are placed at their
+  lower-left cell. 1x1 modules are just `x,y;index`.
+- `Modules=` is a count of placement lines, not of cells. A mismatch means the game
+  cannot find the design at all: `SPAWN-FAILED|Failed to find ship template`.
+- `ModuleUIDs` takes **module** UIDs (the part), not weapon-type names.
+- The hull's `Slots` grid is the cell map: `_` empty, `O` outer, `I` inner, `IO`
+  either, `E` engine mount. A design that needs more cells than the grid has shows
+  up in the scan as `modules overflow hull (N > M cells)`.
+- Completion is placed area / hull area; fill the grid (100%), and use armour for the
+  leftovers. The yard refuses a design under 75%.
+
+## 4. Verification loop
+
+The survey is the gate, and since 2026-11-29 the mod can also be **flown headless**.
+The install's prefix carries `ActiveMod = Mods/ Star Trek/`, so a run started from
+that install loads STSA content; the arena spec is one line per flight,
+`Attacker|Defender|tag[|wing]`, comments allowed, minimum two lines per map.
+
+```bash
+python3 tools/tech-line.py --switches                                  # flags, gates, free set
+python3 tools/tech-line.py --races                                     # every race's rungs
+python3 tools/tech-line.py --race Klingon --fruit 900 --role frigate    # rung + cheap guns
+python3 tools/tech-walk.py --json specs/tech-walk.json                 # 149 budget steps
+python3 tools/step-matrix.py --walk specs/tech-walk.json --steps 1-9   # designs + spec
+bash tools/arena-parallel.sh specs/matrix/step-001.txt 32 60 4         # 4 installs
+```
+
+Both tools build their own view (`/tmp/stsa-view`: pristine `/mnt/fire/StarDrive`
+Content plus the install's Mods) unless `--repo` names a different one. They share
+one model: `RootNode` read as an int, the race gate on `UnlockedMod`/`UnlockedHull`,
+module role flags, and `ActualCost`.
+A step is a reach budget; the walk adds whatever comes online at or under it.
+`--fruit REACH --role ROLE` answers "what could this rung already carry" and is the
+honest way to find an alternative without leaving the line.
+
+Measured 2026-11-29: **16.3 flights/s** at 256 flights of 30 s on four installs
+(7.9/s on two), so the batch shape is chunks of 32 pairs and `60`-`120` s caps.
+Three traps, all of which make a design that looks fine and fights for nothing:
+
+- **Only mod designs spawn.** A vanilla design resolves by name but dies with
+  `Failed to find ship template` - STSA ships no vanilla hulls. A name that is not a
+  design aborts the whole map (`Could not find ship '<name>.design'`).
+- **An unarmed ship is invisible.** The packer silently skips a module that will not
+  fit, so a 3x5 main gun on a 10x9 corvette becomes a ship with `Weapons: []` that
+  logs a clean timeout. Check the design's `ModuleUIDs` for the gun, and check the
+  duel's `ShipA.Weapons`, not just whether the flight ran.
+- **Power, not layout, decides whether a ship moves.** Stock `D12 B'rel mk1` is
+  8x `Engine` + 4x `WarpEngine` for 101,600 thrust and a 300-unit store, powered by
+  two `PowerConduit`s strung along row 6. `stsa-pack.py` lays no conduits and lights
+  mounts with 1x1 plants, and the E block has only a few neighbouring hull cells -
+  so a big engine count leaves most of them `WARN unpowered` and the ship does 60
+  speed instead of 342. Four engines is what a small hull powers that way; anything
+  faster needs a conduit trunk in the packer.
+
+### Build from a `.layout`, not from a placement list
+
+`tools/shiplayout.py` is the build path (2026-11-30). The design is written as blocks
+and compiled; nothing counts cells in the author's head, which is what made a 1,124-cell
+capital impossible to draw and every refit a re-transcription.
+
+```
+Name: KL C9 Warblood Rampage mk1
+Hull: Klingon/Kling_C9Warblood
+Role: battleship
+Style: Klingon
+Combat: Artillery
+
+legend:
+c Cockpit
+K Klingon_kenetic_disrupter
+C Kli_CanopyShield
+E CombatEngine_2x1
+
+blocks:
+c 23 8
+K 6-9 28-33
+E 3-4 25-54
+```
+
+- `<letter> <x0>-<x1> <y0>-<y1>`, `y=0` at the bow, `x` right; spans are inclusive and
+  a lone number is a 1-cell span. A block is one module or a **tiled run**: a span that
+  is a multiple of the module's native size gets copies (`E 3-4 25-54` = fifteen 2x1
+  engines), and a 1x1 module fills the span cell by cell (the C9's ~460 armour cells
+  are filler, not blocks).
+- `legend:` is letter -> module UID. Header keys are the `.design` keys, plus `Combat:`
+  (writes `DefaultCombatState`) and `Fill:` (three UIDs: outer, inner, engine mount;
+  defaults `Kli_PlaSteelArmorSmall`, `NuclearReactorSmall`, `Engine`).
+- Blocks are checked for overlap against each other, so a cockpit inside a canopy is a
+  compile error (`block 'r' 23-25 12-14 overlaps block 'c' 23-23 12-12 at 23,12`) and
+  not two modules fighting for the same cells.
+
+The commands, in the order a hull is built:
+
+```bash
+python3 tools/shiplayout.py --new Klingon/Kling_C9Warblood specs/layouts/foo.layout
+python3 tools/shiplayout.py --map Klingon/Kling_C9Warblood                  # 50x55, 1124 cells
+python3 tools/shiplayout.py --fits Klingon/Kling_C9Warblood EnergyPDHeavy   # legal origins
+python3 tools/shiplayout.py specs/layouts/foo.layout --dry                  # compile, write nothing
+python3 tools/shiplayout.py specs/layouts/foo.layout                        # -> designs/<Name>.design
+python3 tools/design-bill.py designs/foo.design                             # rung, dead modules
+```
+
+`--new HULL` writes the starter: header from the `.hull`, the filler legend, and the
+hull's **cell map as comment rows** (`O` outer, `I` inner, `B` either, `E` engine, `.`
+empty), which is the map laid out the way the compiler reads it. `--map` prints the
+same grid on demand and `--fits` prints every legal origin for one module as a `%`
+overlay plus a per-row x list - use it instead of guessing which cells a 4x6 beam can
+occupy.
+
+What the compiler does, so the author does not have to:
+
+- verifies every span against the module's native size and the hull's `Restrictions`,
+  and checks every occupied cell is a hull cell; a `3x7` tube declared on a 4-row band
+  is an error, not a silent overlap;
+- fills every remaining hull cell - outer -> armour, inner -> reactor `I`, engine mount
+  -> small engine - so completion is by construction;
+- **plumbs before filling.** It simulates `Ship_PowerCalc`'s radius strips (the corner
+  test is `(rad+0.25)^2`, so a radius-3 reactor does not reach a diagonal) and drops a
+  radius-3 `NuclearReactorSmall` or a 1x1 `PowerSolar` next to any mount that would be
+  dark, then re-checks: a mount still dark is an error (`unpowered: EnergyPDHeavy at
+  2,23`), because a gun with no power is a gun that never fires and a dark engine is a
+  ship at 60 speed. Plumbing after the filler had nowhere to go and silently dropped
+  every plant it could not place - it runs first now.
+- reports `placements`, fill %, total thrust, filler and plumbing counts, errors, paper
+dps per weapon and coverage at bow / fwd45 / beam / aft135 / stern.
+
+What it does **not** do: price the design, check the module is unlocked by any tech, or
+derive the role. `AdvAmplifier` mounts and compiles and is **dead** (nothing in the
+content unlocks it); `design-bill.py` reports it in a `DEAD:` column. So compile, then
+bill, then read the role section above - the compiler writes the `Role` you gave it.
+
+A span that is a multiple of a module's size is legal even when it does not divide the
+hull neatly; the C9 nacelles are `E 3-4 43-54` and `E 44-45 43-46` + `E 45-46 47-54`
+precisely because the 50x55 grid steps in by two at the stern.
+
+Weapon **arc** has to enter the layout, not just the damage tally: `torpedo_bomb_mk1`
+is 30 degrees, `Klingon_kenetic_disrupter` 60, photon torpedoes and `auto_turets_mk2/mk4`
+180, `Kling_DisruptorCannonMk3` 360. Only a 360-degree mount can answer a stern attack.
+The compiler's coverage line is **arc width, not a firing solution**: it sums the dps
+whose half-arc covers a bearing and ignores where the mount sits and which way it
+points, so a 60-degree gun in the stern blocks still reads as bow coverage. Read it as
+"this design has / has not got an answer to that bearing".
+
+**Beams out-damage torpedoes at capital level.** The dps model (`DamageAmount x
+SalvoCount / FireDelay`, `tools/armoury.py`) is sound for projectiles and underrates
+beams by roughly 30x, so never rank a beam by it. In the first C9 Warblood flight the
+eight 30-degree bomb tubes never fired at all and both heavy photon tubes' shots were
+intercepted, while the stock `C9Warblood mk1`'s kinetic disruptor landed 739,194 in
+the same 90 s. Two consequences: carry `EnergyPDHeavy` (2x2, arc 120) against torpedo
+and fighter fire, and take `Kli_CanopyShield` (3x6, 153,000 shield power) seriously -
+that is where a stock capital's hit pool comes from.
+
+**Price the design, not just the hull.** `tools/design-bill.py` reports a whole
+`.design`'s rung (max of hull and every module it mounts), so a design can be checked
+against the rung it was built for and an opponent picked at the same bill:
+`python3 tools/design-bill.py designs/*.design`.
+
+**Comparing weapon lines without confounding it.** `tools/klingon-clusters.py` is the
+worked example: group a race's weapon modules by `era-scan.family`, sort every design
+into the family that does most of its paper damage, then pair the groups **only on
+hulls they share** and fly each pair both directions. Mixing hull sizes measures the
+hull, not the gun. Score kills first, then damage - the arena only names a winner at
+10x damage, so a 90 s standoff comes back `none` and needs its own rule. Read the hit
+csv when attributing damage: designs are hybrids (the Klingon torpedo capitals did
+most of their damage with a beam they carry), so the group label is about the
+loadout, not a pure gun test.
+
+**One race, priced properly.** `era-scan.py` must see pristine `Content` with the
+install's `Mods` on top. Build a throwaway view, never point it at the install (that
+Content is already patched by STSA and every mod file would count twice):
+
+```bash
+cd ~/Code/STSA-Ship
+V=$(mktemp -d); mkdir -p "$V/game"
+ln -s /mnt/fire/StarDrive/game/Content "$V/game/Content"
+ln -s "$PWD/stardrives/stardrive1/game/Mods" "$V/game/Mods"
+python3 ~/Code/era-explorer/era-scan.py --repo "$V" --mod "Star Trek" \
+        --race StarFleet --designs starfleet --top 10
+```
+
+`--designs` is a folder under `ShipDesigns` in either content root; `.` reads the
+mod's whole design tree.
+
+**The whole mod** (27 folders, a couple of minutes):
+
+```bash
+python3 tools/stsa-scan.py --repo stardrives/stardrive1 --mod "Star Trek" --out docs
+python3 tools/build-page.py
+```
+
+Expected clean-ish output: 21 races, 352 hulls, 2,099 designs, 11 clusters, 6 eras,
+0 scan errors, 0 undefined modules, 0 missing race defaults. Broken / foreign /
+dead-module counts should not grow; if one does, the new design is why. Rebuild the
+page after every scan - `docs/` is what Pages serves, and it is generated, never
+hand-edited.
+
+**Which folder to put a design in.** The install is disposable and its Content is
+already patched, so a design saved by the yard lives in the prefix
+(`AppData/Roaming/StarDrive/Saved Designs`) and is invisible to the scan until it is
+copied:
+
+- `stardrives/stardrive1/game/Mods/Star Trek/ShipDesigns/<race folder>/` - priced as
+  that race's folder, which is what you want when testing a new ship.
+- `stardrives/stardrive1/game/Content/ShipDesigns/Prototypes/` - picked up by the
+  `.` pass and attributed from `Style`; also what `tools/sync-designs.sh` exports.
+
+Then `tools/sync-designs.sh 1` copies the design into `designs/` (only files newer
+than the install's `.sync-baseline`, so a fresh install exports nothing). Commit
+`designs/`, not `stardrives/`.
+
+## 5. Traps
+
+- **`<RootNode>0</RootNode>` is not a root node.** The game's `IsRootNode` is
+  `RootNode != 0`; reading the element's presence frees 8 mod techs - including
+  `AntiMatterWeaponry`, 3,450 cost for a 2,071-dps projector - and puts 56 nodes at
+  reach 0 instead of 15, so the walk's first rung arrives 41 techs deep.
+  `era-scan.py` still does this; `tech-line.py` and `tech-walk.py` do not, so a
+  ladder from those two is the one to quote.
+- **`UnlockedMod/Type` is the race gate, and the scan drops it.** `era-scan.py`
+  prices a module by the cheapest tech that lists it, whoever's `<Type>` is on the
+  entry, so its module costs mean "some people can unlock this". For a design, only
+  empty, `ALL` or the race's own `ShipType` counts.
+- **Module role flags are the yard filter.** A `StationModule`/`PlatformModule`
+  battery (e.g. `Kli_station_hevey_torpedo_mk1`, 5x6, 81,144 dps) has every ship
+  role set false, so the in-game builder will not offer it; packing one onto a
+  frigate produces a ship a player cannot reproduce.
+- **The install's Content is not vanilla.** The STSA patcher copied 544 files into
+  `game/Content/`. Any tool run against the install double-counts the mod; use the
+  pristine `/mnt/fire/StarDrive/game/Content` as the base.
+- **The scan's 319 techs are not the runtime tree.** `stsa-scan.py` merges vanilla
+  and mod `Technology` by file name without honouring `UseVanillaTechs: false`, so 7
+  vanilla leftovers (`advamplifier`, `armoredshield`, `crystalarmor`,
+  `energyshielding`, `fighter shields`, `heavyshields`, `integrated systems`) are
+  counted. The mod's real tree is its 312 UIDs. A module whose only unlock is one of
+  those seven is actually dead even if the scan calls it live.
+- **Folder is not race.** The scan's attribution uses `Style` first (race name or
+  `ShipType`) and falls back to the folder; the game does not gate major empires on
+  style at all. Cardassia's `StartingScout` is `Shuttle scout mk1` with
+  `Style=Terran`, so the survey counts it as a Human design. Junk styles (`Misc`,
+  `Platforms`, `Hulls`, `capital`, `vulcan huls`) fall back to the folder guess.
+- **Two races share `ShipType` `Corsair`** (Corsairs and Orion Syndicate), so a
+  `Style=Corsair` design is ambiguous. The scan resolves it first-match-wins; do not
+  read Orion's design count as authoritative.
+- **Pages caches for 600 s.** Verify a deploy by md5-comparing `docs/*.html` against
+  the bytes at `https://crunchygremlin.github.io/STSA-Ship/?cb=$(date +%s)`.
+  A generated `x.html` beside `x.md` breaks the Jekyll build; `docs/_config.yml`
+  excludes the `.md` files for that reason. `.nojekyll` in `docs/` did not fix it.
+- **A design is only as good as its modules.** The vanilla ship-construction skill
+  (`/mnt/fire/StarDrive/combat-data/skills/llm-ship-construction/SKILL.md`) holds the
+  engine laws that still apply here - power store before flow, conduit adjacency,
+  stance range as a multiple of weapon range, PD cannot shoot ships, carrier launch
+  radius is sensor range. Read it before arguing about a layout; do not copy its
+  vanilla tech clusters or its no-era-cap rule.
+
+## 6. Where the work stands (2026-11-29)
+
+2,099 mod designs; 121 broken (104 unbuildable for their own race, 17 over their
+hull's cells), 158 on another race's hull, 34 hulls with no unlocking tech, 9 dead
+modules, 0 undefined modules, 0 missing defaults.
+
+Thin roles, cheapest wins first: construction 9, bomber 15, supply 19, colony 21,
+scout 28. C2 has never built scout, corvette, battleship, carrier, bomber, platform,
+freighter, colony, construction or supply at any era, and stops at E3. Roles a
+cluster has never built at all are listed in `docs/roster.md`; the raw answer to any
+"what exists / what is missing" question is `docs/stsa-data.json`, which is
+generated. Regenerate rather than quote from here once content changes.

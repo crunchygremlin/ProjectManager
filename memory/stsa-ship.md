@@ -1,8 +1,214 @@
 # STSA-Ship
 
+## 2026-11-30 (layout compiler, arcs, and the torpedo wall that lost)
+
+- `STSA-Ship/tools/shiplayout.py` is the new build path: a `.layout` file lists blocks
+  as `<letter> <x0>-<x1> <y0>-<y1>`, and the compiler derives the placement list,
+  checks every span against the module's native size, fills the hull (armour outer,
+  reactor inner, small engine on E mounts), simulates Ship_PowerCalc's strips, adds a
+  plant wherever a mount would be dark, and prints dps by bearing. The design is mine;
+  translating it and plumbing it is the script's. Hand-written x/y lists are retired.
+- The compiler is now the documented build path in the ship-lab skill (section 4): the
+  `.layout` format, the `--dry` / `--map` / `--fits` loop, what it checks and what it does
+  not (no tech price, no dead-module check, no role derivation - `design-bill.py` after it).
+  `--new HULL` was added to `shiplayout.py`: it writes a starter `.layout` from the hull
+  file - header, filler legend, and the hull's cell map as comment rows - because
+  transcribing a capital's grid by hand is where the build lost its hour.
+- `AdvAmplifier` compiles fine and is **dead**: no tech in the content unlocks it, and
+  it is what `design-bill.py` prints in its `DEAD:` column for the C9 layout. Compile,
+  then bill, then fly.
+- The C9 layout now compiles clean: 725 placements, 1122/1124 fill, 4.03M thrust, 6
+  kinetic disruptors, 4 PD, 2 heavy photon + 4 tri-torpedo, 8 shields + canopy.
+- Missing `XSize`/`YSize` means 1x1: `Engine`, `OrdnanceLockerSmall` and `WarpEngine_1x1`
+  carry no size tags, which is why the older reader never found them.
+- `Restrictions=IO` means "outer or inner", not "both". `NuclearReactorSmall` is `I`, so
+  it cannot sit on a flank's outer cells at all - outer bands need `PowerSolar` (O,
+  radius 1) relays. The power plan therefore decides where a capital's guns can go.
+- Arc is a design variable: `torpedo_bomb_mk1` 30 degrees, `Klingon_kenetic_disrupter`
+  60, `auto_turets_mk2/mk4` and photon torpedoes 180, `Kling_DisruptorCannonMk3` 360.
+  Only a 360-degree mount can answer a stern attack.
+- **Beams beat torpedoes at capital level.** First C9 flight: eight 30-degree bomb tubes
+  never fired and both heavy photon tubes' shots were shot down before landing, while
+  the stock `C9Warblood mk1`'s `Klingon_kenetic_disrupter` landed 739,194 in the same
+  90 s. The dps model (DamageAmount x Salvo / FireDelay) is sound for projectiles but
+  underrates beams ~30x - fly beams, never rank them by that number. `EnergyPDHeavy`
+  (2x2, arc 120) is mandatory against torpedo fire, and `Kli_CanopyShield` (3x6,
+  153,000 shield power) is where the stock C9's 2.55M hp comes from.
+- `STSA-Ship/tools/design-bill.py` prices a whole `.design`: rung = max(hull, modules).
+  `KL C9 Warblood Rampage mk1` lands at exactly 11,280; `KL Kron Warhammer mk1` at 4,950
+  (hull 4,780) because of `Kli_ArmoredShield4x4`.
+- Measured 2026-11-30 at its own bill: beat `dominion LIGHT CRUISER MK1` (13,660) and
+  `Leviathan mk2` (9,810) both ways, split with `Romulan-Rom-Hveik mk2` (one timeout),
+  lost both ways to `C9Warblood mk1`/`mk2` and `BirdOfDeath mk4`, stood off against
+  `Kulrathi-Protector MK1`.
+
+## 2026-11-30 (power defects fixed, battleship rung built)
+
+- **Two real layout defects, both power-radius failures, both found in the duel JSON's
+  `Modules[].Powered` flags, not by eye.** `KL B'rel Ember mk1` had `Thrust 0`/`MaxSTLSpeed 0`: its
+  six `Engine` 1x1s sat outside every plant radius and 2 of 6 turrets were dark, because
+  `NuclearReactorMed` is radius 2 and `BasicFuelCell`/`Engine` are radius 0. Rebuilt with radius-3
+  `NuclearReactorSmall` spot plants at 4,5 / 4,6 / 5,6 and two `PowerSolar` next to the outboard
+  turrets: 48/48 cells, 0 unpowered, 152,400 thrust, **725 STL** (was 0).
+- **`KL D7 Hammer mk1` never fired its main armament.** All four `torpedo_bomb_mk1` were unpowered:
+  the tubes hung off the narrow top of the D7 where no hull cell is inside a plant's radius, so only
+  the two flak turrets ever fired (40k a flight). Rebuilt with the four tubes in the wide body at
+  y14-18 (x4/7/9/12), radius-3 reactors at 6,13 and 12,13 over their power-check cells: 252/262
+  cells, 0 unpowered. Now **6-0-0** v Romulan-Rom-Veles, Enterprise a and Kulrathi-Talon at
+  4,310-4,370 bill, ~1M damage a flight, 1,254,400 thrust / 662 STL.
+- **`KL Kron Warhammer mk1` built** on the Kron battleship hull (758 cells, rung 4,780): 8
+  `torpedo_bomb_mk1` in two broadsides, 2 `Klingon_kenetic_disrupter` heavy beams, 2 `auto_turets_mk2`
+  flak, 6 disruptor cannons, 5 shields, 60 `CombatEngine_2x1`; 337 placements, 756/758 cells, 0
+  unpowered, 1.12M HP, 596 STL. **6-0-0** v the same 4,310-bill trio.
+- **Power rule, restated from `Ship_PowerCalc.Recalculate`:** power is checked at a module's
+  **top-left cell only**; `DistributePowerFrom` marks full-width strips N/S/E/W by `PowerRadius` plus
+  rounded corners (squared distance, radius+0.25). `Engine` 1x1 is radius 0 - it never powers itself;
+  `CombatEngine_2x1` is radius 1 and store 2000, so a contiguous E block self-powers.
+- **Restrictions are a yard filter, not a spawn rule:** the shipped Riskadh/Komo Val/SuQ'Jagh
+  designs put `NuclearReactor*` on O cells and spawn and fire fine, so do not "fix" a working design
+  on a `needs I` warning alone.
+- **Hull maps: read them as a character grid, never as `x:type` lists.** Two passes at the C9
+  Warblood failed on transcription (`x20/x29` do not exist at y9-13; the I spine is x24-25, not
+  x23-26), which cost several repair rounds at ~150 fit errors each. Print rows as
+  `O O i I I E . C c` strings (50 chars wide, one per line) and author against that; the
+  validator's `unfilled` report then gives every remaining cell **with its type**, so the fill pass
+  is mechanical instead of guessed.
+- **Capitals are not built yet.** The WIP shell is parked at `specs/wip/KL C9 Warblood Rampage mk1.design`
+  (44% fill, 4 fit errors, all armour/reactors stripped out for a clean re-fill; weapons, 8 shields,
+  flak, cannon lattice and engines are placed and correct). The C9Warblood (1,124c, 11,280) layout was started and discarded
+  unfinished (68% fill, 274 fit errors - its head rows are 8-10 wide, not the 12 assumed).
+  FekLhr (6,600), QehRal (14,781) and Negh'Var (23,781) have no design at all. Method and the
+  `/tmp/val.py` fit+power validator work; the remaining cost is the per-hull cell map.
+- Skill gained a **race themes** section: a theme per race, written down before building; Klingon =
+  disruptors first, then photon torpedoes, plasma as the knife-fight gun, missiles for standoff,
+  fast/light hulls, cramped crew, ShortRange unless the loadout is torpedoes and long beams.
+
+## 2026-11-30 (research model: rungs, not eras)
+
+- **Why the walk's first rung was wrong: `<RootNode>0</RootNode>`.** The game's `IsRootNode` is
+  `RootNode != 0`, but era-scan reads the element's presence, so 8 mod techs (incl.
+  `AntiMatterWeaponry`, 3,450 cost, 2,071-dps projector) came out free: 56 techs at reach 0
+  instead of 15. Second wrong axis: `UnlockedMod/<Type>` (1,694 of 1,899 entries) is the per-race
+  module gate and era-scan drops it, so its costs meant "someone can unlock this". Designs that
+  mount one of those 8 techs are still billed too low in `docs/stsa-data.json` (era-scan is a
+  separate project and was not patched) - price those with `tech-line.py`.
+- **New tools**, sharing one model (root int, race gate on Type/ShipType, module role flags,
+  `ActualCost`): `tools/tech-line.py` (`--switches`, `--races`, `--race X`, `--fruit REACH --role R`)
+  and `tools/tech-walk.py` rewritten on it (149 steps, 28 hulls, 264 modules for Klingon).
+- **Price curve** with `ChangeResearchCostBasedOnSize: true`, threshold 3,000: cost x (1+cost/3000)
+  under it, x2 over. 600 -> 720, 4,780 -> 9,560, 23,781 -> 47,560. Roots are x101 in
+  `TechEntry.TechCost` (force-researched at start); 11 multi-level techs at 1.4^level.
+- **Switches as shipped:** `EnableShipTechLineFocusing: false` + `DisableShipPicker: true`, so the
+  AI always uses `UseShipTechProgression` = cheapest researchable ship's missing techs, with a
+  hull shortcut when `TechCost/MaxResearchPotential <= TotalPopBillion`. `UseDestroyers: false`,
+  `EnableECM: false`, `LowPriorityCostMultiplier` 1 on all 312 techs. 312 techs = 259 tree / 33
+  secret / 15 free-for-Klingon / 5 hidden. Free-at-start is trait-gated (`Militaristic`), not
+  race-named - 8 races start with a corvette at 0, 15 reach a frigate at 380.
+- **Klingon rungs** (reach / real points): 0 / 0 corvette D12Brel 48c; 380 / 420 frigate
+  D10Riskadh 170c + Kvek 158c; 600 / 720 corvettes L24KomoVal 130c, D11OneWing 70c; 1,280 /
+  1,820 Vorcha 358c + SuQJagh 280c; 1,600 / 2,450 Kvort 258c + Raptor; 2,600 / 4,850 VoDleh 280c
+  + D4Predator 108c; 4,780 / 9,560 Kron 758c, BirdOfDeath 725c, D7Ktinga 262c; 6,600 / 13,200
+  FekLhr 438c; 11,280 / 22,560 C9Warblood; 14,781 / 29,560 QehRal; 23,781 / 47,560 NeghVar.
+- **Station batteries are not ship guns.** `Kli_orbital_defence_torpedo` (480 reach, 18,621 dps)
+  and `Kli_station_hevey_torpedo_mk1` (5,380, 81,144 dps) are `Station/Platform` only; the yard's
+  `ModuleSelectScrollList` hides them from a frigate. A frigate rung's best real gun is
+  `auto_turets_mk1` (600 dps) or `Kling_PhotonTorpedoMk1` (1,594 dps, 560 reach).
+- Skill rewritten: era cap removed, the research section now carries the switches, the rung table
+  and the line/alternatives rules. Roadmap left open: build one design per rung ascending.
+
+## 2026-11-30 (Klingon line, built from scratch)
+
+- Four new Klingon designs on hulls no existing Klingon design uses, matched to the mod's own
+  ships by role and research bill (3 races each), 48 flights at 90 s on one install (6.9/s):
+  `KL D4 Predator mk1` (D4Predator corvette, disruptor beam Mk1 + MRM, bill 6,800, 545 STL),
+  `KL B'rel mk1` (D12Brel, 2 purple plasma, bill 1,160, 1,057 STL), `KL D7 K'tinga mk1`
+  (D7Ktinga frigate, 2 photon Mk1 + 4 disruptor cannon, bill 6,250, 537 STL, 288k hp),
+  `KL K'vort mk1` (Kvort frigate, 4 blue plasma, bill 2,710, 588 STL, 225k hp).
+- **The engine cell is the speed limit, not the engine.** `CapEngines` (3x3) fit only 1-2 per
+  frigate because the hull's E block is 56-58 cells; `CombatEngine_2x1` (22,400 thrust a cell,
+  mass 6) fits 19 and gives 800+ thrust/mass before armour mass drags it back. Steel armour at
+  mass 6/cell is what halves the final speed; `Kli_Organic_cristal_Small` (mass 3, 16,280 hp) gave
+  807-929 STL and 1.9M hp but is unbalanced - not used.
+- Results (verdicts, then damage): K'vort 8-4, 1.59M dealt / 778k taken; B'rel 8-4, 295k / 102k;
+  D7 0-6, 630k / 1.78M; D4 Predator 0-8, 136k / 508k. The two 0-damage matchups (B'rel v
+  Dominator mk4, K'vort v Chimera MK2A) are not losses on merit: both ships drop to
+  `AwaitingOrders` at 10-15 s and fly apart, and the arena still names a winner.
+- **The arena names a winner without a kill.** All 38 decided flights of this batch ended with both
+  ships at health > 0, so "destroyed" is the harness's standoff call, not destruction. Quote damage
+  and traded health from the duel JSON, not the win/loss column.
+- Short-range guns vs kiting AI: the K'vort closed 10,472 -> 3,242 range at 588 STL and the fight
+  broke off before it reached 900. Plasma needs a target that comes to it (it went 4-0 against
+  Kulrathi-Talon and Centaur, 0-4 against the missile frigate Chimera).
+
+## 2026-11-30 (early)
+
+- **Klingon plasma works once the ship carries ammunition.** The two plasma ships from the
+  tech walk (`KL 001`/`KL 002`) had `OrdnanceMax 0`, and `PlasmaThrower_Blue` costs 0.4 ordnance
+  a shot - so they fired nothing even at range 12, and were 198 STL on 50,800 thrust / 256 mass.
+  Five new D12 B'rel designs in `designs/` (`KL Plasma Bird mk1`-`mk4`, `KL D4 Missile Bird mk1`)
+  were packed with `stsa-pack.py` and flown, 36 flights, 90 s, 4 installs (7.9/s). mk1 = 5x
+  `CombatEngine_2x1` (224,000 thrust / 216 mass = **1,037 STL**, 1.389 rad/s), 2x blue thrower,
+  8x `OrdnanceLockerSmall` (336 ordnance = 21 s of fire).
+- Results: mk1 21 kills / 4 deaths / 356k damage. 4-0 v the cannon corvette, 4-0 v the old
+  plasma ship (0 damage taken), 4-0 v the missile boat, 2-2 v `D12Brel mk2` - both losses were
+  its 350-hp plasma mounts being shot off by photon torpedoes before it could fire. Blue
+  thrower (900 range, 3,600 dps) beat Red (1,400 / 1,800) 3-0; Purple (1,300 / 2,800) took it
+  1-2. Speed is not the winning variable: the one-engine twin (237 STL) went 1-2 but out-damaged
+  mk1 slightly. Missiles entered the Klingon tree for the first time (`MRM mk1` + rockets,
+  388 paper dps): 4-0 v cannons, 0-4 v torpedoes.
+- Re-run of `tools/klingon-clusters.py` with the new designs: plasma 6 ships (was 2), missiles 2
+  (was 0), beams 16, cannons 17, torpedoes 50. `specs/` and `docs/klingon.html` were **not**
+  regenerated - this round was a design-only change, so the published page still shows the old
+  0-damage plasma run.
+
 `~/Code/STSA-Ship` — ship work for the Star Trek: Shattered Alliance StarDrive
 mod, kept separate from the vanilla tree. Branch `main`, remote
 `crunchygremlin/STSA-Ship` (private, pushed).
+
+## 2026-11-29 (night)
+
+- **Klingon weapon groups, and the fight between them.** `tools/klingon-clusters.py` sorts the
+  85 armed Klingon designs into the weapon family that does most of their paper damage: torpedoes
+  50 (37 fighting), cannons 17, beams 16, plasma 2, missiles 0. Beams exist only on battleship,
+  capital and one fighter hull; cannons only on corvettes; no Klingon design mounts a missile.
+- The tournament pairs groups **only on hulls they share** (BirdOfDeath, C9Warblood, D11OneWing,
+  D12Brel), four flights per match, 90 s: 6 matches, 24 fights. Beams won both heavy matches on
+  damage (2.08M v 0.74M, 7.20M v 2.29M) but killed nothing in 90 s; torpedoes killed 8 ships - all
+  corvettes - in ~21 s at 1,120 research; cannons and torpedoes drew 46k each on the D11 hull;
+  plasma dealt 0 damage in 4 fights and died in all 4 because its gun reaches 900 against 4,000+.
+  The heavy-hitting beam is `Klingon_kenetic_disrupter` (3,180 dps, 10,800 range, 8.39M of the
+  beams group's damage) - 68,324 hits of ~120 v torpedoes' 34-208 hits of 3,300-11,500.
+- **Champion: beams** (undefeated). Caveat on every result: these are hybrid loadouts, and the
+  torpedo-classified capitals did 1.90M of their 3.16M with a beam they carry.
+- Page: `docs/klingon.html`, built by `tools/build-cluster-page.py` from
+  `specs/klingon-clusters.json` + `specs/arena-clusters.txt`; linked from the status page CTA and
+  the README. `klingon-clusters.py` is idempotent - a bare re-run re-scores the arena files listed
+  in `plan['sources']`, so the JSON is never analysis without the fights.
+
+## 2026-11-29 (late)
+
+- **The STSA arena works, and the rig hits the rate target.** Four installs, mod loaded from each
+  prefix's `ActiveMod`: 256 flights of 30 s in 15.7 s = **16.3 flights/s** (7.9/s on two). Spec is
+  one line per flight `Attacker|Defender|tag[|wing]`; the arena refuses a map with fewer than 2
+  flights and fails a chunk where no pair exchanged damage. `tools/arena-parallel.sh` now strips
+  comment lines before splitting - it used to count the `#` header as a flight and leave a 1-line
+  chunk that the arena rejected.
+- `tools/tech-walk.py` walks the tree as **budgets**: 142 steps, each the next cheapest ship tech in
+  any category (reach cost), taking every category to that total. 854 modules and 309 hulls come
+  online across them; only 14 steps unlock a Klingon hull (KTar + D12Brel at 0, D10Riskadh/Kvek at
+  380, JoHwl 420, then 600, 870, 1280, 1600, 2600, 3600, 4780, 6600, 11280, 14781, 23781).
+- `tools/step-matrix.py` turns a step into designs: new hull x new weapon x stance (Artillery,
+  ShortRange), Klingon attacking, defender race rotated per step. 23 designs built for steps 1-9.
+  Steps 2, 4, 6, 9 fight; **step 1 still exchanges no damage** - the tier-0 guns (~810 range) on a
+  48-cell hull under the packer's power scheme.
+- **Engine power is the design trap.** Stock `D12 B'rel mk1`: 8x Engine + 4x WarpEngine = 101,600
+  thrust, 300 store, powered by two `PowerConduit`s along row 6. `stsa-pack.py` lays no conduits and
+  lights mounts with 1x1 plants; the E block has too few adjacent hull cells, so most engines come
+  out `WARN unpowered` and the ship does 60 speed instead of 342 (one powered engine = 12,700
+  thrust). Four engines is the ceiling that way. Also: a module that does not fit is silently
+  skipped, so a design can fly with `Weapons: []` and log a clean timeout.
+- Only mod designs spawn: vanilla names resolve but fail with `Failed to find ship template`, and an
+  unknown name aborts the whole map.
 
 ## 2026-11-29
 
