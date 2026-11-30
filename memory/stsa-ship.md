@@ -1,5 +1,26 @@
 # STSA-Ship
 
+## 2026-11-30 (after-action report: rung vs bill, and what the C9 really fought)
+
+- `tools/aar.py` is the after-flight report. It reads the duel JSONs, keeps the
+  newest run of each tag, groups our designs by rung, and prints one row per
+  opponent: role, rung, `excl` (node costs for techs we need that it does not),
+  flights, W-D-L (last-sample health, +-5% draw), PD kills (`MissileKills`) and mean
+  final health. Hangar kills/captures are **not logged** by the harness, so the
+  column prints `-/-/n` (launches only). Skill section 7 documents the format.
+- **The "seven times the research" line was a units error.** `81,540` was era-scan's
+  bill for the stock `C9Warblood mk1`; tech-line's rung is 12,150 (ours 11,280) and
+  its bill 147,540 (ours 119,330). The C9's only losses are to a near-peer, and at
+  rung 1.6x+ (BirdOfDeath mk4 18,750, Kulrathi-Protector 23,781, C9Warblood mk2
+  28,350) it went 2-0 each. Skill section 6 is corrected.
+- The specs' "same bill" opponents are era-scan bills, not rungs: Leviathan mk2
+  rung 1,850, Romulan-Rom-Hveik 2,210, dominion LIGHT CRUISER 3,210, and the
+  Kulrathi/Ralyeh Prototypes 1,280 (3 techs, mostly dead modules). The C9's 2-0s
+  there are floor tests. `Klingon-S-5 'TuluH mk3` is a **station**, and it beat the
+  Fek'Lhr 2-0.
+- Latest records as measured by the report: Fek'Lhr 6W 2D 6L, C9 12W 0D 2L,
+  Qeh'Ral 9W 1D 0L, Negh'Var 3W 8D 1L (the skill's Qeh'Ral row said 8W 2D 0L).
+
 ## 2026-11-30 (four capitals recompiled and re-flown clean)
 
 - After the `shiplayout.py` fixes, all four layouts were recompiled (0 errors) and
@@ -59,6 +80,13 @@
   path), and `BOARD=1` already prints the 2 s / 30 s gates by itself. A spec line's
   4th column (wing) overrides `STARDRIVE_COMBAT_WING`; the parallel rig sets no wing,
   so a batch without one is hull-only.
+- `specs/feature-request-boarding-gate-log.md` is the submit-ready upstream issue
+  (TeamStarDrive/StarDrive): log the refusing gate in `AssaultShipCombat.cs` behind the
+  existing `VerboseLogging`/`[Conditional("DEBUG")]` `Log.Info`, ~15 lines, no behaviour
+  change. The ask is the game-side line, not the harness knob - the harness
+  (`UnitTests/Ships/CombatDataCollectionTests.cs`, `STARDRIVE_COMBAT_BOARD`) does not
+  exist on `origin/main` (the fork is 49 commits ahead of it), so the issue has to be
+  the game-side line.
 
 ## 2026-11-30 (layout compiler, arcs, and the torpedo wall that lost)
 

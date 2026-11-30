@@ -507,6 +507,15 @@ that is where a stock capital's hit pool comes from.
 against the rung it was built for and an opponent picked at the same bill:
 `python3 tools/design-bill.py designs/*.design`.
 
+**A rung is not a bill.** The rung is one node's reach; the bill is every node in
+`TechsNeeded`, each priced once. They are different numbers and both matter: the
+stock `C9Warblood mk1` is rung 12,150 against our C9's 11,280, but bill 147,540
+against our 119,330. A tag like `c9-stockC9-81540` is an era-scan bill, not a rung -
+never subtract it from one. The specs' "same bill" comments are era-scan numbers
+too: `Leviathan mk2` bills 9,810 there but its rung is 1,850 in the duel's
+`TechsNeeded` (nine of its modules are dead), so a win over it is a floor test, not
+a peer win. Section 7 reads the two numbers side by side.
+
 **Comparing weapon lines without confounding it.** `tools/klingon-clusters.py` is the
 worked example: group a race's weapon modules by `era-scan.family`, sort every design
 into the family that does most of its paper damage, then pair the groups **only on
@@ -673,13 +682,52 @@ research is the expected result, not a failure.
 |---|---|---|---|
 | `KL Fek'Lhr Bloodwing mk1` | 6,600 | 0.56M | 6W 2D 6L |
 | `KL C9 Warblood Rampage mk1` | 11,280 | 6.1-8.1M | 12W 0D 2L |
-| `KL Qeh'Ral Iron Talon mk1` | 14,781 | 6.5-8.7M | 8W 2D 0L |
+| `KL Qeh'Ral Iron Talon mk1` | 14,781 | 6.5-8.7M | 9W 1D 0L |
 | `KL Negh'Var Warbringer mk1` | 23,781 | 23.1M | 3W 8D 1L |
 
-The only designs that beat the C9 are the mod's own C9Warblood mk1 (81,540 - seven
-times the research) at 2-0. Everything the C9 fights at 8-12x its bill it beats.
+The only design that beats the C9 is the mod's own `C9Warblood mk1` at 2-0: rung
+12,150 against 11,280 (870 deeper), bill 147,540 against 119,330. It is a near-peer
+in line position, not a seven-times-reach ship - the old `81,540` figure was an
+era-scan bill. Everything the C9 met at 1.6x its rung or more (BirdOfDeath mk4
+18,750, Kulrathi-Protector 23,781, C9Warblood mk2 28,350) it beat 2-0.
 
-## 7. Where the work stands (2026-11-29) (2026-11-29)
+## 7. After-action report
+
+`tools/aar.py` turns a batch of duel JSONs into the report a design review needs. It
+reads every `combat-data/duel-*.json`, keeps only the newest run of each tag (a rerun
+reuses tags, so a replay would otherwise count twice), scores each flight on the last
+sample's `HealthPercent` (+-5% = draw), and groups our designs by rung:
+
+```bash
+python3 tools/aar.py --tag fek-,c9-,qeh-,neg-      # the four capitals
+python3 tools/aar.py --tag c9- --band 0.3 --json   # wider groups, raw rows
+python3 tools/aar.py --since 2026-11-30T05:40      # one sitting
+```
+
+Each design block carries the duel-derived role and hull, then four cost numbers:
+`rung` (deepest tech), `hull` (the tech in the bill that names the hull), `modules`
+(rung - hull rung), and `bill` (the closure total). Then one row per opponent: its
+rung, `excl` (node costs for techs we need that it does not), flights, W-D-L, PD
+kills, and mean final health for both sides.
+
+How to read it:
+
+- **`excl` is the fair-fight test**, not the rung. A small `excl` with a comparable
+  rung is a peer; tens of thousands of exclusive tech means the two ships took
+  different branches of the tree, so the result says less about the design.
+- **`modules +0` is normal and good**: every module's tech already sits inside the
+  hull's rung, so the design costs the line nothing extra. A positive number is
+  research spent above the hull, and it has to be bought before the next rung.
+- **`PD` is `MissileKills`** - intercepted projectiles and fighters. Zero PD kills
+  against a torpedo or carrier opponent is a design gap, not a quiet fight.
+- **Hangar kills and captures are not in the log.** The harness records launches,
+  fighter damage and hits only, so the column prints `-/-/n`. Never read that as
+  zero kills; read the `Carriers` block for damage dealt and taken.
+- **The report does not re-price dead modules.** `TechsNeeded` is what the game says
+  the ship needs, so a design with a dead module reads slightly cheaper here than in
+  `design-bill.py`, which is the tool that flags it.
+
+## 8. Where the work stands (2026-11-29)
 
 2,099 mod designs; 121 broken (104 unbuildable for their own race, 17 over their
 hull's cells), 158 on another race's hull, 34 hulls with no unlocking tech, 9 dead
