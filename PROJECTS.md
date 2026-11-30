@@ -1,22 +1,31 @@
 # Projects
 
-Generated 2026-11-29 08:36 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-29 16:08 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-11-29 | 0 | 0 | 2026-11-29 12:22 stardrives/stardrive1/game/StarDrive.runtimeconfig.json |
-| `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 04:09 carriers.html |
+| `~/Code/STSA-Ship` | main | 2026-11-29 | 0 | 6 | 2026-11-29 16:08 tools/step-matrix.py |
+| `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 16:04 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
-| `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-22 21:48 playtest/telemetry/playtest_telemetry.json |
+| `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 14 | 608 | 2026-11-29 07:32 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 13 | 611 | 2026-11-29 16:04 combat-data/skills/llm-ship-construction/SKILL.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
 
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
+
+### ~/Code/STSA-Ship
+
+- 2026-11-29 16:08  tools/step-matrix.py
+- 2026-11-29 16:07  tools/tech-walk.py
+- 2026-11-29 16:07  specs/tech-walk.json
+- 2026-11-29 16:07  specs/matrix
+- 2026-11-29 16:04  tools/arena-parallel.sh
+- 2026-11-29 14:37  tools/arena-content.py
 
 ### ~/Code/era-explorer
 
@@ -79,7 +88,10 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-11-29 07:32  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-11-29 14:38  UnitTests/StarDriveTestContext.cs
+- 2026-11-29 14:14  game/board-diag.txt
+- 2026-11-29 08:50  game/Content/ShipDesigns/Prototypes/LLM Kestrel TA1 SR.design
+- 2026-11-29 08:50  game/Content/ShipDesigns/Prototypes/LLM Kestrel TA1 Flak SR.design
 - 2026-11-29 06:56  game/Content/ShipDesigns/Prototypes/LLM Kestrel TA1.design
 - 2026-11-29 06:15  game/StarDrive
 - 2026-11-29 03:12  UnitTests/Ships/CombatDataCollectionTests.cs
@@ -95,7 +107,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-28 22:11  Ship_Game/Ships/CombatTelemetry.cs
 - 2026-11-28 22:08  Ship_Game/Ships/Components/LoyaltyChanges.cs
 - 2026-11-28 18:50  Ship_Game/Ships/Ship_Events.cs
-- 2026-11-28 16:44  UnitTests/StarDriveTestContext.cs
 - 2026-11-28 07:12  game/Content/ShipDesigns/Prototypes/LLM KIN R6 Dual.design
 - 2026-11-28 07:12  game/Content/ShipDesigns/Prototypes/LLM KIN R5 Cruiser.design
 - 2026-11-28 05:27  game/Content/ShipDesigns/Prototypes/LLM S Heavy P.design

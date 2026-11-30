@@ -4,6 +4,44 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 
 ## 2026-11-29
 
+- "Salvage ships can't be boarded" was the wrong reading (2026-11-29, issue #566). `CanBeBoardedBy`
+  (`Ship_Troop.cs:32`) only restricts the design literally named `Salvage Platform`, and only to pirates.
+  The real block is `AssaultShipCombat.cs:29`: `!IsFaction && Target.ShipData.Role <= RoleName.drone`,
+  which returns before any launch. `RoleName` interleaves design roles with hull classes, so `station` 4,
+  `troopShip` 10, `support` 11, `bomber` 12 and `carrier` 13 all sort *below* `drone` 17 and can never be
+  auto-boarded, while corvette 18 and up can. Re-scored the TA1 survey telemetry (`sdrun-ta5`, 100 flights):
+  every target at or below drone took **0 `TroopAssaultBay` launches**, every target above it launched
+  (Venom 27, Yamamoto 33, Dodaving 89, Apollo 112). So `Ralyeh`/`DeathScythe`/`RazorLeaf`/`Quark`/
+  `Crimson Night`/the station were never delivery failures - the carrier never fired a shuttle at them.
+  `Yamamoto` (capital) is the one genuine delivery failure: 33 launches, 0 landings. Manual orders are not
+  gated (`ShipMoveCommands.cs:68/:239` check only `CanBeBoardedBy`/`MayNotBoard`), so only the AI path is
+  broken. Corrected the skill (boarding chain item 3 and the survey bullets) and posted the analysis to
+  https://github.com/TeamStarDrive/StarDrive/issues/566#issuecomment-7264996544.
+
+- Flak turret flown (2026-11-29): it is a **range anchor, not a damage gun**. `UpdateWeaponRanges` sizes
+  `WeaponsMinRange` from `ActiveWeapons` (`DamageAmount > 0.1`, not true PD), and `ShortRange` = min x 0.9,
+  so TA1 - whose `ArmoredTurret` UID is listed but **not placed**, leaving only 4 `MicroTorpedo` at 14,000 -
+  parked at 12,600 under `ShortRange`, exactly its `Artillery` range. The 0-damage `EmpCannon` never counted.
+  Swapping the two `EMPTurret2x2` for two `FlakTurret` (191 damage, 4,500, same 2x2 cells, one knob) drops
+  the park to 4,050 and the troop ship finally arrives: 240 flights, 4 opponents x 20, both seats, 600 s
+  (`arena-ta1-flak.txt`, `sdrun-ta1flak`) - Artillery 20/80 captures (Venom only, median L 4.32), ShortRange
+  with EMP 20/80 (L 1.13), flak 30/80 with **`Apollo mk1-b` 10/20** (all 10 in the player seat; 0/20 for both
+  EMP arms) and 114 landings vs 59/56; flak fired 4,321 shots, 812 k absorbed. `DeathScythe mk2` and `Ralyeh`
+  stay 0 in all three arms, so the shuttle-attrition wall is untouched. `FlakTurret3x3` is not researchable
+  (its `UnlockedMod` is commented out in `KineticWeapons.xml` - the rare-tech census misread it) and no 3x3
+  `O` block is free on the hull. Designs `LLM Kestrel TA1 SR` / `... Flak SR`; skill row M55, §7c.
+
+- Boarding-defence corpus scan + TA1 survey: of 1,315 non-prototype designs 566 (43 %) carry troops; Apollo's
+  2 troops + 30 mechanical = 50 points, which 574 designs exceed, 307 over 100. Ten opponents x 10 flights each
+  (`sdrun-ta5`): only `Venom mk1` (0 troops, 10 mech) fell 10/10; `Dodaving` 1/10, Apollo 0/10, all seven armed
+  hulls 0/10 and 65/100 flights ended with TA1 destroyed. `DeathScythe mk2` (same 10-point package as Venom) was
+  landed on **0 times** in 10 flights - it orbits at 2,700 while TA1 holds `Artillery` at 12,600, so the shuttles
+  never dock. Delivery is the wall, not the garrison; 5 `RazorLeaf` flights ended with the target at warp.
+- `LLM Kestrel TA1` = CV20 with the 4 `FighterBay` (48 cells) removed and 8 `MarineBarracks2x2` added: 16 marines,
+  4 troop bays, role `troopShip`, gate clean. Measured 600 s, both seats: `mk3-d` 40/40 (CV20 13/30), `mk4-a`
+  29/30 (CV19 0/8), `Apollo mk1-b` 0/30. Marine count is the lever - a 6-bay/12-marine variant fell to 16/20 on
+  `mk3-d`. Apollo's 2 troops + 30 defence need ~8 simultaneous landings, and shuttle attrition keeps the wave
+  at 4-6. The two `EMPTurret2x2` never fire (5,500 range vs 12,600 hold) and `EmpTorpedo` has no ship module.
 - With a stun, the boarding load is **four marines, not one** (2026-11-29, simulation validated against the
   measured wall): `mechanicalDefenseChance` is the only term EMP changes, 50 -> 20 per point. Dice model
   (10-Strength marines, 45, pool 50, level 0, 5 s rounds, 40k trials) reproduces the arena at 50 % - 4 marines
