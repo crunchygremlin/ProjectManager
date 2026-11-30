@@ -1,5 +1,53 @@
 # STSA-Ship
 
+## 2026-11-30 (four capitals recompiled and re-flown clean)
+
+- After the `shiplayout.py` fixes, all four layouts were recompiled (0 errors) and
+  re-flown: 50 flights, 14 Fek'Lhr / 14 C9 / 10 Qeh'Ral / 12 Negh'Var, both directions,
+  90 s cap, against the bill-matched opponents in `specs/{feklhr,c9-warblood,qehral,neghvar}.txt`.
+  Every flight PASSed at ~2.0 flights/s; 0 unpowered modules on all four ships and every
+  `Weapons` list non-empty.
+- Records unchanged: Fek'Lhr 6W 2D 6L, C9 12W 0D 2L (both losses to the mod's own
+  `C9Warblood mk1` at 81,540, seven times its research), Qeh'Ral 9W 1D 0L,
+  Negh'Var 3W 8D 1L. Score on the last sample's `HealthPercent`, +-5% = draw.
+- **The Negh'Var is a stationary platform.** 1,282 modules, 9.69M mass vs 4.82M
+  thrust => `MaxSTLSpeed 0.497`, `TurnRadsPerSec 0.0006`; it still wins standoffs
+  because 10-25k opens inside its tubes. Qeh'Ral 632 STL, C9 505, Fek'Lhr 453.
+  Armour filler is mass - check `MaxSTLSpeed` in the duel's ship block.
+- C9 still bills 11,280 with `DEAD: AdvAmplifier` in its legend: it powers and fires
+  in the arena, but no tech unlocks it, so the real yard cannot build this design yet.
+  Swap it before calling the C9 flyable in-game.
+- Designs must be copied into each install's `game/Mods/Star Trek/ShipDesigns/klingons/`
+  (and `game/Content/ShipDesigns/klingons/`) before flying; the rig reads the install,
+  not `designs/`. Duels land in `stardrives/stardrive{1..4}/combat-data/duel-*.json`.
+
+## 2026-11-30 (four Klingon rungs built and flown; armour is the hull)
+
+- Built by layout -> `tools/shiplayout.py` -> design -> flight, all at their rung and
+  0 errors: `KL Fek'Lhr Bloodwing mk1` (6,600), `KL C9 Warblood Rampage mk1`
+  (11,280, rev3), `KL Qeh'Ral Iron Talon mk1` (14,781), `KL Negh'Var Warbringer mk1`
+  (23,781, rev3). Layouts in `specs/layouts/`, specs `specs/{feklhr,qehral,neghvar}.txt`.
+- The armour filler is the hit pool, not the hull: `Kli_Organic_cristal_Small` is
+  16,280 hp/cell at rung 9,150 (vs 1,791 for the default laminate at 450), and
+  `Kli_ablative_armor_Small` is 32,560 at 19,720. The C9 went 1.1-1.5M -> 6.1-8.1M
+  hull points and 8-6 -> 12-0-2 with the same weapons; the Negh'Var reaches 23.1M.
+  Use `Fill:` in the layout header. Fek'Lhr cannot: at a 6,600 hull every better
+  plate is priced above it.
+- Arcs decide dps: over 36 capital flights a 180-degree 3x7 tube fired 7-9x a fight,
+  a 60-degree beam 3x, and 7,000-range turrets/360-cannon essentially never. Capital
+  batteries are photon tubes first; beams are bow-run flavour.
+- `Winner`/`EndReason` in the duel JSON contradict the samples (98.9% vs 83.7%
+  reported as "defender destroyed"). Score on the last sample's `HealthPercent`;
+  margin inside +-5% is a draw. 90 s cap => the top rung mostly draws.
+- `tools/design-bill.py --cost UID...` prints a hull's or module's rung.
+  `tools/shiplayout.py --runs HULL` prints the hull rows as x-runs (the design view)
+  and now resolves a hull file by its `HullName` tag (`Negh'Var Class revised.hull`
+  is `Klingon/Kling_NeghVar`).
+- Records on final health: Fek'Lhr 6W 2D 6L, C9 12W 0D 2L, Qeh'Ral 8W 2D 0L,
+  Negh'Var 3W 8D 1L. Only the mod's C9Warblood mk1 (81,540) beats the C9.
+- Trap: editing `tools/shiplayout.py` with in-place replace corrupted it once
+  (a duplicated f-string); `python3 -m py_compile` is the cheap check after edits.
+
 ## 2026-11-30 (instrumentation knobs written down)
 
 - `specs/instrumentation-knobs.md` lists every knob the headless rig and the layout

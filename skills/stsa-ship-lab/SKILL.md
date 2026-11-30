@@ -604,7 +604,82 @@ than the install's `.sync-baseline`, so a fresh install exports nothing). Commit
   radius is sensor range. Read it before arguing about a layout; do not copy its
   vanilla tech clusters or its no-era-cap rule.
 
-## 6. Where the work stands (2026-11-29)
+## 6. Building a capital: what the flights taught (2026-11-30)
+
+Four Klingon rungs were flown end to end - Fek'Lhr 6,600, C9 11,280, Qeh'Ral
+14,781, Negh'Var 23,781 - fourteen to twelve flights each against same-bill
+designs, both directions. Four rules came out of it, each measured rather than
+argued.
+
+### Armour is the hull, and the filler decides it
+
+`HealthMax` on the armour module, not the hull, is what a ship's hit pool is
+made of. Klingon `O`-restricted 1x1 plate, by rung:
+
+| UID | hp/cell | rung |
+|---|---|---|
+| `Kli_PlaSteelArmorSmall` | 1,791 | 450 |
+| `Kli_Crystal_Armor_Small` | 5,372 | 8,550 |
+| `Kli_Organic_cristal_Small` | 16,280 | 9,150 |
+| `Kli_ablative_armor_Small` | 32,560 | 19,720 |
+
+The dearest is not always the toughest: organic crystal (9,150, +55% beam and
+explosive resist) beats crystal plate (8,550) three times over. Pick the best
+`hp/cell` whose rung is **under the hull's own cost** and the design's bill does
+not move: the C9 at 11,280 went from 1.1-1.5M hull points to 6.1-8.1M, and its
+record from 8-6 to 12-0-2, with no change to its weapons. Write it as
+`Fill: <armour> NuclearReactorSmall Engine` in the layout header.
+
+The Fek'Lhr is the counter-example: at a 6,600 hull every better plate is priced
+above it, so it keeps the laminate and fields 0.56M points against opponents
+holding 2.8-5.5M. Its six losses are all hull mass, not gunnery.
+
+The price of that hit pool is mass. A 100%-filled capital is almost all plate: the
+Negh'Var at 1,282 modules weighs 9.69M against 4.82M thrust, so its duel block
+reads `MaxSTLSpeed 0.50` and `TurnRadsPerSec 0.0006` - it cannot close, turn or
+disengage, and fights only because 10-25k opens inside its tubes. The Qeh'Ral
+keeps 632 STL, the C9 505, the Fek'Lhr 453. Read `MaxSTLSpeed` in the duel's ship
+block before trusting a capital to fight to a plan that needs it to move.
+
+### Only the wide arcs bear
+
+Across 36 capital flights, a 180-degree 3x7 tube fired 7-9 times a fight; a
+60-degree beam fired 3; a 360-degree 4x4 disruptor cannon fired constantly for
+331 damage a shot, and 7,000-range turrets fired not at all. These fights open at
+10-25k, so a mount shorter than 10,000 never engages and a 60-degree mount rarely
+bears.
+
+Rank batteries by *shots landed per fight x damage per shot*, never by paper dps:
+a heavy photon tube is worth ~4x a kinetic disruptor and ~46x a 360 cannon for the
+same cells. Beams belong on the bow-run ships (Fek'Lhr, C9) as flavour and
+close-range filler; a capital's main battery is 180-degree tubes.
+
+### Score the flight on health, not on `Winner`
+
+The duel JSON's `EndReason` and `Winner` contradict its own samples: a flight that
+ends with our ship at 98.9% health and the enemy at 83.7% is reported as
+`defender destroyed`, winner the enemy. `HealthPercent` in the *last sample* is the
+one trustworthy number - compare the two sides' final fractions and treat a margin
+inside +-5% as a draw. (The per-ship `HealthPercent` block elsewhere in the file is
+always 100; that trap is older.)
+
+With a 90 s cap, the top rung mostly draws: both armour walls sit at 100/100 when
+neither can break the other in time. A draw against a ship holding twice the
+research is the expected result, not a failure.
+
+### Where the line landed
+
+| design | rung | hull points | record |
+|---|---|---|---|
+| `KL Fek'Lhr Bloodwing mk1` | 6,600 | 0.56M | 6W 2D 6L |
+| `KL C9 Warblood Rampage mk1` | 11,280 | 6.1-8.1M | 12W 0D 2L |
+| `KL Qeh'Ral Iron Talon mk1` | 14,781 | 6.5-8.7M | 8W 2D 0L |
+| `KL Negh'Var Warbringer mk1` | 23,781 | 23.1M | 3W 8D 1L |
+
+The only designs that beat the C9 are the mod's own C9Warblood mk1 (81,540 - seven
+times the research) at 2-0. Everything the C9 fights at 8-12x its bill it beats.
+
+## 7. Where the work stands (2026-11-29) (2026-11-29)
 
 2,099 mod designs; 121 broken (104 unbuildable for their own race, 17 over their
 hull's cells), 158 on another race's hull, 34 hulls with no unlocking tech, 9 dead
