@@ -1,10 +1,10 @@
 # Projects
 
-Generated 2026-11-30 00:02 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-30 01:18 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-11-29 | 0 | 40 | 2026-11-30 00:02 tools/aar.py |
+| `~/Code/STSA-Ship` | main | 2026-11-29 | 2 | 44 | 2026-11-30 01:17 tools/build-roster-page.py |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 16:04 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
@@ -20,46 +20,56 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
-- 2026-11-30 00:02  tools/aar.py
-- 2026-11-30 00:02  specs/c9-warblood.txt
-- 2026-11-29 23:21  specs/feature-request-boarding-gate-log.md
-- 2026-11-29 22:34  tools/build-roster-page.py
-- 2026-11-29 22:34  docs/klingon-line.html
-- 2026-11-29 22:26  docs/designs
-- 2026-11-29 21:52  designs/KL Qeh'Ral Iron Talon mk1.design
-- 2026-11-29 21:52  designs/KL Negh'Var Warbringer mk1.design
-- 2026-11-29 21:52  designs/KL Fek'Lhr Bloodwing mk1.design
-- 2026-11-29 21:52  designs/KL C9 Warblood Rampage mk1.design
-- 2026-11-29 21:44  specs/instrumentation-knobs.md
-- 2026-11-29 21:43  tools/shiplayout.py
-- 2026-11-29 21:42  specs/layouts
-- 2026-11-29 21:40  specs/qehral.txt
-- 2026-11-29 21:40  specs/neghvar.txt
-- 2026-11-29 21:40  specs/feklhr.txt
+- 2026-11-30 01:17  tools/build-roster-page.py
+- 2026-11-30 01:17  specs/rung-line.txt
+- 2026-11-30 01:17  specs/qehral.txt
+- 2026-11-30 01:17  specs/neghvar.txt
+- 2026-11-30 01:17  specs/layouts
+- 2026-11-30 01:17  specs/instrumentation-knobs.md
+- 2026-11-30 01:17  specs/feklhr.txt
+- 2026-11-30 01:17  specs/e4-ships.md
+- 2026-11-30 01:17  specs/c9-warblood.txt
+- 2026-11-30 01:17  docs/klingon-line.html
+- 2026-11-30 01:17  designs/e4
+- 2026-11-30 01:15  tools/line-groups.py
+- 2026-11-30 01:14  tools/aar.py
+- 2026-11-30 01:14  docs/designs
+- 2026-11-30 01:14  designs/LLM-SuQ'Jagh Blaze mk1.design
+- 2026-11-30 01:14  designs/LLM-Riskadh Sabre mk1.design
+- 2026-11-30 01:14  designs/LLM-Qeh'Ral Iron Talon mk1.design
+- 2026-11-30 01:14  designs/LLM-Qeh'Ral Ironclad mk1.design
+- 2026-11-30 01:14  designs/LLM-Plasma Bird mk4.design
+- 2026-11-30 01:14  designs/LLM-Plasma Bird mk3.design
+- 2026-11-30 01:14  designs/LLM-Plasma Bird mk2.design
+- 2026-11-30 01:14  designs/LLM-Plasma Bird mk1.design
+- 2026-11-30 01:14  designs/LLM-Negh'Var Warbringer mk1.design
+- 2026-11-30 01:14  designs/LLM-K'vort mk1.design
+- 2026-11-30 01:14  designs/LLM-Kron Warhammer mk1.design
+- 2026-11-30 01:14  designs/LLM-Komo Val Torch mk1.design
+- 2026-11-30 01:14  designs/LLM-Fek'Lhr Bloodwing mk1.design
+- 2026-11-30 01:14  designs/LLM-D7 K'tinga mk1.design
+- 2026-11-30 01:14  designs/LLM-D7 Hammer mk1.design
+- 2026-11-30 01:14  designs/LLM-D7 Anvil mk1.design
+- 2026-11-30 01:14  designs/LLM-D4 Predator mk1.design
+- 2026-11-30 01:14  designs/LLM-D4 Missile Bird mk1.design
+- 2026-11-30 01:14  designs/LLM-C9 Warblood Rampage mk1.design
+- 2026-11-30 01:14  designs/LLM-B'rel mk1.design
+- 2026-11-30 01:14  designs/LLM-B'rel Ember mk1.design
+- 2026-11-30 01:12  tools/shiplayout.py
+- 2026-11-30 01:12  specs/feature-request-combat-logging.md
+- 2026-11-30 01:11  tools/step-matrix.py
+- 2026-11-30 01:11  tools/klingon-clusters.py
 - 2026-11-29 21:34  tools/design-bill.py
 - 2026-11-29 20:45  tools/armoury.py
-- 2026-11-29 20:26  designs/KL B'rel Ember mk1.design
-- 2026-11-29 20:24  designs/KL Kron Warhammer mk1.design
-- 2026-11-29 20:19  designs/KL D7 Hammer mk1.design
-- 2026-11-29 19:02  designs/KL SuQ'Jagh Blaze mk1.design
-- 2026-11-29 19:02  designs/KL Riskadh Sabre mk1.design
-- 2026-11-29 18:54  specs/rung-line.txt
-- 2026-11-29 18:49  designs/KL Komo Val Torch mk1.design
 - 2026-11-29 18:09  tools/tech-walk.py
 - 2026-11-29 18:09  tools/tech-line.py
 - 2026-11-29 18:09  specs/tech-walk.json
-- 2026-11-29 17:46  designs/KL K'vort mk1.design
-- 2026-11-29 17:46  designs/KL D7 K'tinga mk1.design
-- 2026-11-29 17:44  designs/KL D4 Predator mk1.design
-- 2026-11-29 17:44  designs/KL B'rel mk1.design
-- 2026-11-29 17:38  designs/KL Plasma Bird mk4.design
-- 2026-11-29 17:38  designs/KL Plasma Bird mk3.design
-- 2026-11-29 17:38  designs/KL Plasma Bird mk2.design
-- 2026-11-29 17:38  designs/KL Plasma Bird mk1.design
-- 2026-11-29 17:38  designs/KL D4 Missile Bird mk1.design
-- 2026-11-29 16:10  tools/step-matrix.py
 - 2026-11-29 16:07  specs/matrix
 - 2026-11-29 14:37  tools/arena-content.py
+- (deleted, unstaged)  designs/Vultres Class mk1.design
+- (deleted, unstaged)  designs/Qeh'Ral Class carrier mk1.design
+- (deleted, unstaged)  designs/Demolisher Class mk1.design
+- (deleted, unstaged)  designs/Brinock mk1.design
 
 ### ~/Code/era-explorer
 

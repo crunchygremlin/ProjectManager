@@ -362,7 +362,7 @@ and compiled; nothing counts cells in the author's head, which is what made a 1,
 capital impossible to draw and every refit a re-transcription.
 
 ```
-Name: KL C9 Warblood Rampage mk1
+Name: LLM-C9 Warblood Rampage mk1
 Hull: Klingon/Kling_C9Warblood
 Role: battleship
 Style: Klingon
@@ -379,6 +379,12 @@ c 23 8
 K 6-9 28-33
 E 3-4 25-54
 ```
+
+**Every design an agent builds is named `LLM-...`** - the file name and the `Name:`
+field. The prefix is how a design is told apart from the mod's own ships in a log, a
+spec and a report; the old race tag (`KL ...`) is gone, and the E4 survey batch lives
+in `designs/e4/` so `designs/*.design` stays the line. Logs written before the rule
+say `KL ...`; `aar.py`, `line-groups.py` and the roster page all still read those.
 
 - `<letter> <x0>-<x1> <y0>-<y1>`, `y=0` at the bow, `x` right; spans are inclusive and
   a lone number is a 1-cell span. A block is one module or a **tiled run**: a span that
@@ -680,10 +686,10 @@ research is the expected result, not a failure.
 
 | design | rung | hull points | record |
 |---|---|---|---|
-| `KL Fek'Lhr Bloodwing mk1` | 6,600 | 0.56M | 6W 2D 6L |
-| `KL C9 Warblood Rampage mk1` | 11,280 | 6.1-8.1M | 12W 0D 2L |
-| `KL Qeh'Ral Iron Talon mk1` | 14,781 | 6.5-8.7M | 9W 1D 0L |
-| `KL Negh'Var Warbringer mk1` | 23,781 | 23.1M | 3W 8D 1L |
+| `LLM-Fek'Lhr Bloodwing mk1` | 6,600 | 0.56M | 6W 2D 6L |
+| `LLM-C9 Warblood Rampage mk1` | 11,280 | 6.1-8.1M | 12W 0D 2L |
+| `LLM-Qeh'Ral Iron Talon mk1` | 14,781 | 6.5-8.7M | 9W 1D 0L |
+| `LLM-Negh'Var Warbringer mk1` | 23,781 | 23.1M | 3W 8D 1L |
 
 The only design that beats the C9 is the mod's own `C9Warblood mk1` at 2-0: rung
 12,150 against 11,280 (870 deeper), bill 147,540 against 119,330. It is a near-peer
@@ -693,22 +699,39 @@ era-scan bill. Everything the C9 met at 1.6x its rung or more (BirdOfDeath mk4
 
 ## 7. After-action report
 
-`tools/aar.py` turns a batch of duel JSONs into the report a design review needs. It
-reads every `combat-data/duel-*.json`, keeps only the newest run of each tag (a rerun
-reuses tags, so a replay would otherwise count twice), scores each flight on the last
-sample's `HealthPercent` (+-5% = draw), and groups our designs by rung:
+`tools/aar.py` turns a batch of duel JSONs into the report a design review needs: the
+flown ships as the line's research groups, then their matchups. It reads every
+`combat-data/duel-*.json`, keeps only the newest run of each tag (a rerun reuses tags,
+so a replay would otherwise count twice), scores each flight on the last sample's
+`HealthPercent` (+-5% = draw), and prices each design against `designs/LLM-*.design`
+with the same `Ladder` `line-groups.py` uses.
 
 ```bash
 python3 tools/aar.py --tag fek-,c9-,qeh-,neg-      # the four capitals
-python3 tools/aar.py --tag c9- --band 0.3 --json   # wider groups, raw rows
+python3 tools/aar.py --tag c9- --json              # raw rows
 python3 tools/aar.py --since 2026-11-30T05:40      # one sitting
 ```
 
-Each design block carries the duel-derived role and hull, then four cost numbers:
-`rung` (deepest tech), `hull` (the tech in the bill that names the hull), `modules`
-(rung - hull rung), and `bill` (the closure total). Then one row per opponent: its
-rung, `excl` (node costs for techs we need that it does not), flights, W-D-L, PD
-kills, and mean final health for both sides.
+```
+┌────────────────┬───┬──────────────────────────────────┬─────────┬──────────┬─────────┬───────────┬────┬────────┐
+│ group          │ n │ designs                          │ new mod │ new hull │ new all │ record    │ PD │ hangar │
+├────────────────┼───┼──────────────────────────────────┼─────────┼──────────┼─────────┼───────────┼────┼────────┤
+│ G13 BLOODWING  │ 1 │ LLM-Fek'Lhr Bloodwing mk1 [CC]   │   6,480 │    4,000 │  10,480 │ 6W 2D 6L  │ 42 │ -/-/0  │
+│ G14 TALON      │ 1 │ LLM-Qeh'Ral Iron Talon mk1 [BB]  │  17,820 │        0 │  17,820 │ 9W 1D 0L  │ 98 │ -/-/0  │
+└────────────────┴───┴──────────────────────────────────┴─────────┴──────────┴─────────┴───────────┴────┴────────┘
+
+2 design(s) in 2 of the line's 19 groups; marginals are the line's, not the flown subset's.
+```
+
+The group is the design's module-only closure key, labelled G0..G16 exactly as the
+line is. `new mod`, `new hull` and `new all` are that group's marginals on the **line**
+(nodes in no earlier group), not on the flown subset, so the numbers match
+`line-groups.py` and quote what the ladder actually pays at that step.
+
+Under the table each design keeps its matchup detail: the duel-derived role and hull,
+then `rung`, `hull` (the tech in the bill that names the hull), `modules` (rung - hull
+rung) and `bill` (the closure total), then one row per opponent - its role, rung,
+`excl`, flights, W-D-L, PD kills and mean final health for both sides.
 
 How to read it:
 
@@ -739,3 +762,60 @@ freighter, colony, construction or supply at any era, and stops at E3. Roles a
 cluster has never built at all are listed in `docs/roster.md`; the raw answer to any
 "what exists / what is missing" question is `docs/stsa-data.json`, which is
 generated. Regenerate rather than quote from here once content changes.
+
+## 9. Reporting a line as research-cost groups
+
+Danny reads a line as research-cost groups and refers to them by label, so report
+a line in that shape and keep the labels stable across sessions.
+
+`python3 tools/line-groups.py` prints it: one row per group plus its node row,
+sorted by the design's module-only research closure, with a label.
+
+```
+group            n  new mod new hull  new all  designs | nodes
+G10 KVORT        2        0     1600     1600  LLM-K'vort mk1 [FF] | LLM-Plasma Bird mk1 [PC]
+                                               -
+G10b ANVIL       1     5560        0     5560  LLM-D7 Anvil mk1 [CA]
+                                               Energy_Shielding:350, PhotonTorpedo_Mk2:1060, ...
+```
+
+`designs/*.design` is the line; `designs/e4/` is the separate era-4 survey batch and
+is not part of it. Every name in the report carries its `LLM-` prefix.
+
+- **The key is the design's own closure, not a running total.** Sum the
+  cheapest-parent chain of every module tech the design mounts (`chain()` in
+  `tech-line.py`; free/secret nodes cost 0). The hull's chain is priced in its own
+  column, so a refit of a hull already on the line adds no hull row, and a design
+  carrying nothing new still gets a row with 0 and 0.
+- **Marginal is "in no earlier group".** `new mod` and `new hull` are what the
+  ladder must actually buy to reach that group, and the marginals add up to the
+  line total. Quote the marginal, not the key, when asking what a step costs.
+- **Labels are permanent.** G0 BARE 0, G1 SABRE 1,080, G2 TORCH 1,420, G3 K'TINGA
+  1,520, G4 BIRD 1,700, G5 BLAZE 2,970, G6 PURPLE 3,440, G7 MISSILE 4,010, G8
+  PREDATOR 4,200, G9 BLUE 5,920, G10 KVORT 6,320, G10b ANVIL 8,350, G11 HAMMER
+  11,210, G12 KRON 18,850, G13 BLOODWING 21,310, G13b IRONCLAD 25,870, G14 TALON
+  43,690, G15 RAMPAGE 50,110, G16 WARBRINGER 54,260. A design inserted mid-ladder
+  takes the label of the group it follows plus `b`; nothing above it is renumbered.
+- **Explain each step by its driving nodes and their value**, not by the total:
+  name the two or three nodes that are most of the marginal and what they buy per
+  point (dps per research point, hp per cell, range, arc).
+- **A step can only be cut where no later design needs the node.** Cutting a node a
+  later design still mounts does not remove it from the line - it moves it forward
+  and raises the next group, which is the one thing this report must not do. So the
+  late groups are mostly untouchable node by node, and an intermediate design is the
+  honest way to break a big step: it buys part of the next group's marginal on a hull
+  already unlocked, and the next group's marginal falls by exactly that amount.
+
+### The two intermediates, added 2026-11-30
+
+Both reuse a hull already on the line, so neither adds a hull node.
+
+| design | label | key | new mod | hull | what it takes / leaves |
+|---|---|---|---|---|---|
+| `LLM-D7 Anvil mk1` | G10b | 8,350 | 5,560 | D7 4,780 (paid) | takes Mk2 photon torpedoes, 10KW heavy shields, frigate shealds; leaves the 4,480-reach bomb tube and the 11,250-dps heavy photon to the Hammer |
+| `LLM-Qeh'Ral Ironclad mk1` | G13b | 25,870 | 9,100 | Qeh'Ral 14,781 (paid) | takes the canopy shield and organic bioplate; leaves prototype armour, the Mk2 heavy photon and the Mk2 tri-tube (17,820) to the Iron Talon |
+
+The Hammer's marginal falls 8,420 -> 2,860 and the Talon's 26,920 -> 17,820; the line
+total is unchanged at 118,291, now over 19 groups. Both compile 0 errors (Anvil 100%
+fill, 12.6k dps; Ironclad 99%, 36.1k dps) and bill at their design rung - **neither
+has been flown**, so their records are unknown.

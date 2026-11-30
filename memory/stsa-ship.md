@@ -1,5 +1,48 @@
 # STSA-Ship
 
+## 2026-11-30 (LLM- naming rule; the after-action report is the ladder)
+
+- **Every design an agent builds is named `LLM-...`** - the file name and the `Name=`
+  field. The 21 line designs and the four E4 ships were renamed from `KL ...`; layouts,
+  the five flight specs, `specs/e4-ships.md`, `docs/designs/` and the roster page moved
+  with them. The E4 batch lives in `designs/e4/`, so `designs/*.design` is the line.
+  Logs written under `KL ...` still count as ours (`LLM-`, `LLM `, `KL ` prefixes).
+- A second session renamed the same files mid-edit and left the five specs with both
+  directions of each pair concatenated on one line; repaired by splitting on the
+  repeated opponent. All 108 flight lines are 3-field and every `LLM-` name resolves.
+- `tools/line-groups.py` exposes the pricing as a `Ladder` (`chain`, `cost`, `row`,
+  `groups`, `marginals`) that `tools/aar.py` imports, so a flown ship's group and
+  marginal are the line's. Both print line records and a `dead-end` column: research a
+  group buys that no later group needs. Line unchanged: 21 designs / 19 groups / 118,291.
+- `aar.py` default output is the ladder table - group, ships, designs, new mod, new
+  hull, new all, dead-end, record, PD, hangar - then the per-opponent detail. `--band`
+  is gone; `--ours` defaults to `LLM-,LLM,KL`. Four capitals: 6W2D6L / 9W1D0L /
+  12W0D2L / 3W8D1L, PD 42/98/81/56, all `modules +0`.
+- Not done: the installs' `ShipDesigns` still hold the `KL` files; a flight with the
+  new specs needs the `LLM-` designs copied in first.
+
+## 2026-11-30 (two intermediates added: G10b Anvil, G13b Ironclad)
+
+- The Klingon line is now **19 groups / 21 designs**. `KL D7 Anvil mk1` (D7 hull, key
+  8,350, 5,560 new module nodes: Mk2 photon torpedo, 10KW heavy shields, frigate
+  shealds) sits between KVORT 6,320 and HAMMER 11,210 and cuts the Hammer's marginal
+  8,420 -> 2,860 (the 4,480-reach heavy photon tube alone).
+- `KL Qeh'Ral Ironclad mk1` (Qeh'Ral hull, key 25,870, 9,100 new nodes: canopy shield,
+  platform armour, organic bioplate) sits between BLOODWING 21,310 and TALON 43,690;
+  the Iron Talon's marginal 26,920 -> 17,820 (prototype armour, Mk2 heavy photon, Mk2
+  tri-tube). Both reuse a hull already on the line, so no new hull nodes and the line
+  total stays 118,291.
+- `tools/line-groups.py` is the committed grouping report, labels G0..G16 including
+  G10b/G13b; skill section 9 records the format (key = module-only closure, marginal =
+  nodes in no earlier group, labels permanent, cut-only-where-nothing-later-needs-it).
+  `docs/klingon-line.html` regenerated (21 ships, 257 flights).
+- **Neither intermediate has been flown** - compiled 0 errors and billed, nothing more.
+  The Ironclad fills with `Kli_Organic_Bioplates_Small` (12,210 hp/cell), which carries
+  the same platform/station role flag as the crystal plate the Talon and Negh'Var use.
+- Layout trap on the D7: `Kling_PhotonTorpedoMk2` (2x5) needs all-outer cells and the
+  D7's O bands are thin - only x4-5 y14-18, x14-15 y14-18 and x16-17 y18-22 hold a tube,
+  and the neck cannot power a second 2x5 flak, so the Anvil carries one.
+
 ## 2026-11-30 (after-action report: rung vs bill, and what the C9 really fought)
 
 - `tools/aar.py` is the after-flight report. It reads the duel JSONs, keeps the
@@ -80,13 +123,27 @@
   path), and `BOARD=1` already prints the 2 s / 30 s gates by itself. A spec line's
   4th column (wing) overrides `STARDRIVE_COMBAT_WING`; the parallel rig sets no wing,
   so a batch without one is hull-only.
-- `specs/feature-request-boarding-gate-log.md` is the submit-ready upstream issue
-  (TeamStarDrive/StarDrive): log the refusing gate in `AssaultShipCombat.cs` behind the
-  existing `VerboseLogging`/`[Conditional("DEBUG")]` `Log.Info`, ~15 lines, no behaviour
-  change. The ask is the game-side line, not the harness knob - the harness
-  (`UnitTests/Ships/CombatDataCollectionTests.cs`, `STARDRIVE_COMBAT_BOARD`) does not
-  exist on `origin/main` (the fork is 49 commits ahead of it), so the issue has to be
-  the game-side line.
+- `specs/feature-request-combat-logging.md` is the submit-ready upstream issue
+  (TeamStarDrive/StarDrive): log every combat outcome behind `GlobalStats.VerboseLogging`
+  - `SHIPDIED` (`Ship.Die`), `MODULEDIED` with grid cell and critical flag
+  (`ShipModule.Die`), missile interception, carrier launch, boarding, troop landing on
+  hull and planet, planet capture, and the refusing gate in `AssaultShipCombat.cs` (7
+  early exits). ~9 lines per event type, no behaviour change.
+- The switch matters: `Log.Info` is `[Conditional("DEBUG")]`, so it is compiled out of
+  a release build and can never reach a player's log (`Log.cs:616`; `VerboseLogging`
+  forced on under a debugger at `:143` and in DEBUG at `GlobalStats.cs:397-399`). The
+  ask is `Log.WarningVerbose` (`:637`, gated on the persisted option at
+  `GlobalStats.cs:394`).
+  Both death lines need the killer weapon cached at hit time - the projectile is
+  stripped of its weapon before the target dies, and a sourceless blast clears
+  `LastDamagedBy` while leaving the cached weapon alone.
+- Submitted 2026-11-30 as TeamStarDrive/StarDrive#568, title
+  `[ENHANCEMENT] Add verbose logging for combat outcomes`. `gh` is `crunchygremlin`,
+  which can open issues but not label them (`AddLabelsToLabelable` forbidden - no
+  triage rights), so the `[ENHANCEMENT]` title prefix is the only category marker.
+- The harness (`UnitTests/Ships/CombatDataCollectionTests.cs`, `STARDRIVE_COMBAT_BOARD`)
+  does not exist on `origin/main` (fork 49 commits ahead), so the ask is game-side only;
+  the earlier boarding-only draft was folded in and deleted.
 
 ## 2026-11-30 (layout compiler, arcs, and the torpedo wall that lost)
 
