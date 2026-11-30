@@ -1,10 +1,10 @@
 # Projects
 
-Generated 2026-11-29 21:36 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-29 21:45 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-11-29 | 0 | 29 | 2026-11-29 21:35 tools/shiplayout.py |
+| `~/Code/STSA-Ship` | main | 2026-11-29 | 0 | 36 | 2026-11-29 21:45 specs/layouts/KL Qeh'Ral Iron Talon mk1.layout |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 16:04 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
@@ -20,12 +20,19 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
-- 2026-11-29 21:35  tools/shiplayout.py
+- 2026-11-29 21:45  designs/KL Negh'Var Warbringer mk1.design
+- 2026-11-29 21:45  designs/KL C9 Warblood Rampage mk1.design
+- 2026-11-29 21:44  specs/instrumentation-knobs.md
+- 2026-11-29 21:43  tools/shiplayout.py
+- 2026-11-29 21:42  specs/layouts
+- 2026-11-29 21:40  specs/qehral.txt
+- 2026-11-29 21:40  specs/neghvar.txt
+- 2026-11-29 21:40  specs/feklhr.txt
+- 2026-11-29 21:38  designs/KL Qeh'Ral Iron Talon mk1.design
+- 2026-11-29 21:38  designs/KL Fek'Lhr Bloodwing mk1.design
 - 2026-11-29 21:34  tools/design-bill.py
-- 2026-11-29 21:33  designs/KL C9 Warblood Rampage mk1.design
 - 2026-11-29 21:32  tools/_dbgplumb.py
 - 2026-11-29 20:54  specs/c9-warblood.txt
-- 2026-11-29 20:47  specs/layouts
 - 2026-11-29 20:45  tools/armoury.py
 - 2026-11-29 20:26  designs/KL B'rel Ember mk1.design
 - 2026-11-29 20:24  designs/KL Kron Warhammer mk1.design

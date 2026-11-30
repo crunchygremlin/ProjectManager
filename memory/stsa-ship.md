@@ -1,5 +1,17 @@
 # STSA-Ship
 
+## 2026-11-30 (instrumentation knobs written down)
+
+- `specs/instrumentation-knobs.md` lists every knob the headless rig and the layout
+  compiler expose - harness env, `arena-parallel.sh` positionals, `.layout`
+  directives, and the read-side query tools - with the default and what each one
+  allows. Checked against source, not the comments.
+- Two knob defects found while writing it: `STARDRIVE_COMBAT_BOARD=2` is **inert**
+  (`ForcedBoarding` is `== "1"`, and the gate print is called from inside the forced
+  path), and `BOARD=1` already prints the 2 s / 30 s gates by itself. A spec line's
+  4th column (wing) overrides `STARDRIVE_COMBAT_WING`; the parallel rig sets no wing,
+  so a batch without one is hull-only.
+
 ## 2026-11-30 (layout compiler, arcs, and the torpedo wall that lost)
 
 - `STSA-Ship/tools/shiplayout.py` is the new build path: a `.layout` file lists blocks
@@ -18,7 +30,25 @@
   it is what `design-bill.py` prints in its `DEAD:` column for the C9 layout. Compile,
   then bill, then fly.
 - The C9 layout now compiles clean: 725 placements, 1122/1124 fill, 4.03M thrust, 6
-  kinetic disruptors, 4 PD, 2 heavy photon + 4 tri-torpedo, 8 shields + canopy.
+  kinetic disruptors, 4 PD, 2 heavy photon + 4 tri-torpedo, 8 shields + canopy. The
+  other three capitals compile too: Qeh'Ral 790/1180 (99%), Fek'Lhr 276/438 (100%),
+  Negh'Var 1246/1664 (100%), all 0 errors.
+- **Tested on the largest hulls.** Scaffold + cockpit/sensor/tiled 2x1 engine run: 0
+  errors in 0.13-0.18 s on `Draylok/Aferka` (106x110, 4,978 cells), `Vulfen/Type XVI`
+  (64x133), `Behemoth`/`Borg_Cube` (4,096), `Queen01` (108x109), `Protector`, `Scarlet`,
+  `Eldritch`, `Fed_StarBase`, `Negh'Var`, `Qeh'Ral`, `Fek'Lhr`. All 352 hulls' scaffolds
+  equal `--map` and every scaffold `Hull:` resolves back to its own grid.
+- **Four bugs that test shook out.** (1) Hulls are addressed by the `HullName` tag, not
+  the file name - `ShipDesign.Hull = hull.HullName` and `ResourceManager.HullsDict` key
+  on it - and 71 of 352 hulls are filed under another name (`Negh'Var Class revised.hull`
+  is `Klingon/Kling_NeghVar`); two tags even collide with another hull's path
+  (`Misc/Station` is `Shipyard.hull`'s tag, `Remnant/Remnant Mothership` is
+  `Remnant Custom Carrier.hull`'s), so the lookup is tag-first. (2) A compile with errors
+  used to write anyway - a 117-error Aferka design landed next to a good one - now it
+  prints `not written` unless `--force`. (3) A module on an empty hull cell said "outside
+  hull"; it now says "is an empty hull cell". (4) `c -2 8` said "not a number or lo-hi";
+  now "is negative". Scaffold names are sanitised (one VisibleName is `Orion
+  Syndicate/Torotha`, which would make a directory and an unmatched `.design` name).
 - Missing `XSize`/`YSize` means 1x1: `Engine`, `OrdnanceLockerSmall` and `WarpEngine_1x1`
   carry no size tags, which is why the older reader never found them.
 - `Restrictions=IO` means "outer or inner", not "both". `NuclearReactorSmall` is `I`, so

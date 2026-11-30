@@ -321,6 +321,13 @@ python3 tools/step-matrix.py --walk specs/tech-walk.json --steps 1-9   # designs
 bash tools/arena-parallel.sh specs/matrix/step-001.txt 32 60 4         # 4 installs
 ```
 
+Every knob the rig exposes - the harness env (`STARDRIVE_TEST_MOD`, `_SECONDS`,
+`_ARENA`, `_LITE`, `_WING`, ...), the four `arena-parallel.sh` positionals, the
+`.layout` directives and the read-side flags - is listed with its default and what it
+allows in `specs/instrumentation-knobs.md`. Two of them are traps: `STARDRIVE_COMBAT_BOARD=2`
+is inert (only `1` does anything, and `1` already prints the boarding gates), and a
+flight with no wing in the spec's 4th column never launches a hangar.
+
 Both tools build their own view (`/tmp/stsa-view`: pristine `/mnt/fire/StarDrive`
 Content plus the install's Mods) unless `--repo` names a different one. They share
 one model: `RootNode` read as an int, the race gate on `UnlockedMod`/`UnlockedHull`,
@@ -393,8 +400,13 @@ python3 tools/shiplayout.py --map Klingon/Kling_C9Warblood                  # 50
 python3 tools/shiplayout.py --fits Klingon/Kling_C9Warblood EnergyPDHeavy   # legal origins
 python3 tools/shiplayout.py specs/layouts/foo.layout --dry                  # compile, write nothing
 python3 tools/shiplayout.py specs/layouts/foo.layout                        # -> designs/<Name>.design
+python3 tools/shiplayout.py specs/layouts/foo.layout --force                # write despite errors
 python3 tools/design-bill.py designs/foo.design                             # rung, dead modules
 ```
+
+A layout with errors is **not written** (`not written: 4 error(s)`), so a broken
+compile cannot replace the good design at that path or sit in `designs/` looking
+finished; `--force` is for inspecting a half-built hull.
 
 `--new HULL` writes the starter: header from the `.hull`, the filler legend, and the
 hull's **cell map as comment rows** (`O` outer, `I` inner, `B` either, `E` engine, `.`
@@ -402,6 +414,24 @@ empty), which is the map laid out the way the compiler reads it. `--map` prints 
 same grid on demand and `--fits` prints every legal origin for one module as a `%`
 overlay plus a per-row x list - use it instead of guessing which cells a 4x6 beam can
 occupy.
+
+**`Hull:` is the `HullName` tag, not the file name.** The game sets
+`ShipDesign.Hull = hull.HullName` and indexes hulls by that key, and 71 of the mod's
+352 hulls are filed under another name: `Hulls/Klingon/Negh'Var Class revised.hull` is
+`HullName=Klingon/Kling_NeghVar`. Two tags also collide with another hull's path
+(`Remnant/Remnant Mothership` is the tag of `Remnant Custom Carrier.hull`), so the tag
+wins where the two disagree; `--new` prints the file it resolved as a `# file:` comment
+and writes the tag on the `Hull:` line. Sweeping all 352: every scaffold's map equals
+`--map`, and every `Hull:` value resolves back to its own grid.
+
+**Tested on the largest hulls (2026-11-29).** `Draylok/Aferka` 106x110 / 4,978 cells,
+`Vulfen/Type XVI` 64x133, `Remnant/Behemoth` and `FreeBorg/Borg_Cube` 4,096,
+`Opteris/Queen01` 108x109, `Kulrathi/Protector`, `Remnant/RemnantPortal`,
+`Terran/Scarlet`, `Pollops/Eldritch`, `Terran/Fed_StarBase`, `Negh'Var` and `Qeh'Ral`:
+cockpit + sensor + a tiled 2x1 engine run compiles with 0 errors in 0.13-0.18 s, fill
+96-100%. The four live capitals (`C9`, `Qeh'Ral`, `Fek'Lhr`, `Negh'Var`) also compile
+0 errors. A scaffold's default filler alone fills 81-100% and drops the unlit engine
+stubs, so an empty scaffold is not a design.
 
 What the compiler does, so the author does not have to:
 
@@ -424,6 +454,32 @@ What it does **not** do: price the design, check the module is unlocked by any t
 derive the role. `AdvAmplifier` mounts and compiles and is **dead** (nothing in the
 content unlocks it); `design-bill.py` reports it in a `DEAD:` column. So compile, then
 bill, then read the role section above - the compiler writes the `Role` you gave it.
+
+### When a compile or a flight floods
+
+Zero errors is the only pass. `unpowered`, `overlaps`, `does not fit`, `unfilled`
+non-zero, or a duel whose ship logged `Weapons: []` / `Thrust 0` is a **failed**
+run, whatever the exit code said.
+
+Thresholds, so a bad round cannot be discovered four rounds later:
+
+- **>20 errors in one compile is a representation fault, not typos.** It means the
+  grid or a module's size is being read wrongly, and more hand-editing makes it
+  worse (the C9 went 68% -> 44% fill that way). Do not patch cells; re-read
+  `--map` rows as 50-char character grids (`O O i I I E . C c`), confirm every
+  span against `--fits`, and recompile from the layout.
+- **Two attempts, same fault, is the cap.** If the second compile returns as many
+  or more errors than the first, stop and report the `BLOCKED / CAUSE / LEFT /
+  CHOICE` block from `~/Code/AGENTS.md` in that message, with the first ~10 error
+  lines verbatim and the affected rows of `--map`. Then wait for the call.
+- **An attempt is one change.** Batch edits inside it, but never start a second
+  speculative pass on top of an unread error list.
+- **A partial hull is reported as partial.** "68% fill, 274 fit errors" is a
+  report; "the capital is basically built" is not. Say the fill %, the error
+  count, and which blocks are finally placed.
+- **A flight that ran is not a flight that worked.** Quote damage dealt/taken from
+  the duel JSON and the ship's `Weapons`, `Powered` and `MaxSTLSpeed`, or say the
+  flight proves nothing.
 
 A span that is a multiple of a module's size is legal even when it does not divide the
 hull neatly; the C9 nacelles are `E 3-4 43-54` and `E 44-45 43-46` + `E 45-46 47-54`
