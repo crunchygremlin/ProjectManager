@@ -1069,7 +1069,7 @@ table row and one block, and nothing above it is renumbered.
   line total. Quote the marginal, not the key, when asking what a step costs.
 - **Labels are permanent.** G0 BARE 0, G0a SHIELD 350, G0b ARMOUR 450, G0c FLAK 520,
   G0d STING 710, G1 SABRE 1,080, G1a TROOP 1,100, G2 TORCH 1,420, G3 K'TINGA 1,520,
-  G4 BIRD 1,700, G4b ROOK 2,620, G5 BLAZE 2,970, G6 PURPLE 3,440, G7 MISSILE 4,010,
+  G4 BIRD 1,700, G5 BLAZE 2,970, G6 PURPLE 3,440, G7 MISSILE 4,010,
   G8 PREDATOR 4,200, G8b HARRIER 5,630, G9 BLUE 5,920, G10 KVORT 6,320,
   G10a SENTINEL 8,190, G10b ANVIL 8,350, G10c AEGIS 10,760, G11 HAMMER 11,210,
   G11a HIVE 13,180, G11b WARDEN 16,360, G12 KRON 18,850, G13 BLOODWING 21,310,
@@ -1139,12 +1139,18 @@ and buys nodes a later group needs, so the line total stays 118,291 over 26 grou
 | design | group | key | new mod | what it buys / leaves |
 |---|---|---|---|---|
 | `LLM-D12 Sting mk1` | G0d | 710 | 710 | Mk1 photon tube + Mk1 cannons; leaves warp, engines and missiles to G1 |
-| `LLM-SuQ'Jagh Rook mk1` | G4b | 2,620 | 820 | MissileTurret; the missile rung then costs 2,000 instead of 2,820 |
 | `LLM-D7 Harrier mk1` | G8b | 5,630 | 4,920 | Advanced_Torpedos + Mk2 photons; the Bloodwing's step falls to 4,000 |
 | `LLM-D7 Sentinel mk1` | G10a | 8,190 | 1,500 | Heavy_Shields; the Anvil's step falls to 2,650 |
 | `LLM-D7 Aegis mk1` | G10c | 10,760 | 8,600 | CanopyShields + Armored_Shield; the Ironclad's step falls to 3,600 |
 | `LLM-Kron Warden mk1` | G11b | 16,360 | 6,450 | kinetic disruptor + tri-tube + heavy photon; the Kron's step falls to 0 |
 | `LLM-Qeh'Ral Vanguard mk1` | G13c | 31,730 | 5,860 | Mk2 heavy photon; the Talon's step falls to 11,960 |
+
+`LLM-SuQ'Jagh Rook mk1` was **cut on 2026-12-01** - the one detour-plus-gilded design,
+1,071 build on an 820 dead-end node. The node did not leave the line: `MissileTurret` is
+in the Missile Bird's own chain, so the missile rung now pays its own 2,820. That day also
+made the two hull-payers complete (K'tinga 814 -> 2,752, eighteen photon tubes; the Ironclad
+was already armed) and brought Sentinel and Rampage back to House; `specs/line-variance.md`
+section 7.1 has the numbers and the one trim that was refused.
 
 Flown 2026-11-30 against the group before and after, both directions
 (`specs/gaps.txt`, tags `gap-`): Rook 1W 1L, Harrier 0W 2D, Sentinel 1W 1L,

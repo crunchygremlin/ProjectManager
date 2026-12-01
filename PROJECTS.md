@@ -1,112 +1,22 @@
 # Projects
 
-Generated 2026-12-01 01:06 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 01:15 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-01 | 5 | 78 | 2026-12-01 00:59 specs/line-variance.md |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 00:59 specs/line-variance.md |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 3 | 0 | 2026-11-30 23:40 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 612 | 2026-12-01 01:06 combat-data/BOMBER-SCENARIOS.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 613 | 2026-12-01 01:14 game/Content/ShipDesigns/Human/Military/Sweeper mk4-f.design |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
 
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
-
-### ~/Code/STSA-Ship
-
-- 2026-12-01 00:59  specs/line-variance.md
-- 2026-12-01 00:57  specs/layouts/LLM-D7 K'tinga mk1.layout
-- 2026-12-01 00:57  specs/klingon-line-groups.md
-- 2026-12-01 00:57  designs/LLM-D7 K'tinga mk1.design
-- 2026-12-01 00:55  tools/line-groups.py
-- 2026-12-01 00:55  specs/layouts/LLM-D7 Sentinel mk1.layout
-- 2026-12-01 00:55  specs/layouts/LLM-C9 Warblood Rampage mk1.layout
-- 2026-12-01 00:55  designs/LLM-D7 Sentinel mk1.design
-- 2026-12-01 00:55  designs/LLM-C9 Warblood Rampage mk1.design
-- 2026-11-30 22:11  specs/federation-line-plan.md
-- 2026-11-30 19:47  docs/klingon-line.html
-- 2026-11-30 19:47  docs/designs
-- 2026-11-30 19:45  specs/wip
-- 2026-11-30 19:45  specs/layouts/LLM-Fek'Lhr Bloodwing mk2.layout
-- 2026-11-30 19:45  specs/bloodwing2.txt
-- 2026-11-30 19:45  designs/LLM-Fek'Lhr Bloodwing mk2.design
-- 2026-11-30 19:01  specs/support-def.txt
-- 2026-11-30 19:01  specs/layouts/LLM-C9 Hive mk1.layout
-- 2026-11-30 19:01  designs/LLM-C9 Hive mk1.design
-- 2026-11-30 18:59  specs/layouts/LLM-D10Riskadh Legion mk1.layout
-- 2026-11-30 18:59  designs/LLM-D12 Rampart mk1.design
-- 2026-11-30 18:59  designs/LLM-D12 Flak mk1.design
-- 2026-11-30 18:59  designs/LLM-D10Riskadh Legion mk1.design
-- 2026-11-30 18:58  specs/layouts/LLM-D12 Rampart mk1.layout
-- 2026-11-30 18:58  specs/layouts/LLM-D12 Flak mk1.layout
-- 2026-11-30 18:58  specs/layouts/LLM-D12 Buckler mk1.layout
-- 2026-11-30 18:58  designs/LLM-D12 Buckler mk1.design
-- 2026-11-30 01:23  specs/layouts/LLM-D12 Sting mk1.layout
-- 2026-11-30 01:23  designs/LLM-D12 Sting mk1.design
-- 2026-11-30 01:22  tools/aar.py
-- 2026-11-30 01:22  specs/gaps.txt
-- 2026-11-30 01:21  specs/layouts/LLM-D7 Harrier mk1.layout
-- 2026-11-30 01:21  specs/layouts/LLM-D7 Aegis mk1.layout
-- 2026-11-30 01:21  designs/LLM-D7 Harrier mk1.design
-- 2026-11-30 01:21  designs/LLM-D7 Aegis mk1.design
-- 2026-11-30 01:20  designs/LLM-Qeh'Ral Vanguard mk1.design
-- 2026-11-30 01:20  designs/LLM-Kron Warden mk1.design
-- 2026-11-30 01:19  specs/layouts/LLM-Kron Warden mk1.layout
-- 2026-11-30 01:18  specs/layouts/LLM-Qeh'Ral Vanguard mk1.layout
-- 2026-11-30 01:17  tools/build-roster-page.py
-- 2026-11-30 01:17  specs/rung-line.txt
-- 2026-11-30 01:17  specs/qehral.txt
-- 2026-11-30 01:17  specs/neghvar.txt
-- 2026-11-30 01:17  specs/instrumentation-knobs.md
-- 2026-11-30 01:17  specs/feklhr.txt
-- 2026-11-30 01:17  specs/e4-ships.md
-- 2026-11-30 01:17  specs/c9-warblood.txt
-- 2026-11-30 01:17  designs/e4
-- 2026-11-30 01:14  specs/layouts/LLM-Qeh'Ral Iron Talon mk1.layout
-- 2026-11-30 01:14  specs/layouts/LLM-Qeh'Ral Ironclad mk1.layout
-- 2026-11-30 01:14  specs/layouts/LLM-Negh'Var Warbringer mk1.layout
-- 2026-11-30 01:14  specs/layouts/LLM-Fek'Lhr Bloodwing mk1.layout
-- 2026-11-30 01:14  specs/layouts/LLM-D7 Anvil mk1.layout
-- 2026-11-30 01:14  designs/LLM-SuQ'Jagh Blaze mk1.design
-- 2026-11-30 01:14  designs/LLM-Riskadh Sabre mk1.design
-- 2026-11-30 01:14  designs/LLM-Qeh'Ral Iron Talon mk1.design
-- 2026-11-30 01:14  designs/LLM-Qeh'Ral Ironclad mk1.design
-- 2026-11-30 01:14  designs/LLM-Plasma Bird mk4.design
-- 2026-11-30 01:14  designs/LLM-Plasma Bird mk3.design
-- 2026-11-30 01:14  designs/LLM-Plasma Bird mk2.design
-- 2026-11-30 01:14  designs/LLM-Plasma Bird mk1.design
-- 2026-11-30 01:14  designs/LLM-Negh'Var Warbringer mk1.design
-- 2026-11-30 01:14  designs/LLM-K'vort mk1.design
-- 2026-11-30 01:14  designs/LLM-Kron Warhammer mk1.design
-- 2026-11-30 01:14  designs/LLM-Komo Val Torch mk1.design
-- 2026-11-30 01:14  designs/LLM-Fek'Lhr Bloodwing mk1.design
-- 2026-11-30 01:14  designs/LLM-D7 Hammer mk1.design
-- 2026-11-30 01:14  designs/LLM-D7 Anvil mk1.design
-- 2026-11-30 01:14  designs/LLM-D4 Predator mk1.design
-- 2026-11-30 01:14  designs/LLM-D4 Missile Bird mk1.design
-- 2026-11-30 01:14  designs/LLM-B'rel mk1.design
-- 2026-11-30 01:14  designs/LLM-B'rel Ember mk1.design
-- 2026-11-30 01:12  tools/shiplayout.py
-- 2026-11-30 01:12  specs/feature-request-combat-logging.md
-- 2026-11-30 01:11  tools/step-matrix.py
-- 2026-11-30 01:11  tools/klingon-clusters.py
-- 2026-11-29 21:34  tools/design-bill.py
-- 2026-11-29 20:45  tools/armoury.py
-- 2026-11-29 18:09  tools/tech-walk.py
-- 2026-11-29 18:09  tools/tech-line.py
-- 2026-11-29 18:09  specs/tech-walk.json
-- 2026-11-29 16:07  specs/matrix
-- 2026-11-29 14:37  tools/arena-content.py
-- (deleted, unstaged)  designs/Vultres Class mk1.design
-- (deleted, unstaged)  designs/Qeh'Ral Class carrier mk1.design
-- (deleted, unstaged)  designs/Demolisher Class mk1.design
-- (deleted, unstaged)  designs/Brinock mk1.design
 
 ### ~/Code/stardrive-ship-lab
 
@@ -175,6 +85,7 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-12-01 01:14  game/Content/ShipDesigns/Human/Military/Sweeper mk4-f.design
 - 2026-12-01 01:05  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-11-30 23:39  combat-data/skills/llm-ship-construction/SKILL.md
 - 2026-11-30 22:44  Ship_Game/Universe/SolarBodies/PlanetTypes.cs

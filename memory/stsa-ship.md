@@ -1,5 +1,31 @@
 # STSA-Ship
 
+## 2026-12-01 (retune applied: Rook cut, hull-payers complete, Sentinel/Rampage House)
+
+- **Rook cut.** `LLM-SuQ'Jagh Rook mk1` deleted (design + layout). Its 820 `MissileTurret`
+  did not leave the line - the node is in the Missile Bird's own chain, so G7 rose
+  2,000 -> 2,820 and the total stayed **130,691 over 33 groups / 35 designs**. What left
+  is a 1,071-credit cruiser at rung 4b, the line's one detour-plus-gilded design.
+- **K'tinga rebuilt as a complete D7 - the real hull-payer defect.** It built 814 on a
+  rung paying 4,400 for the hull, with 6 guns on 262 cells. Now 18 `Kling_PhotonTorpedoMk1`
+  + 4 `Kling_DisruptorCannonMk1`, 100% fill, 0 errors, **2,752 build (0.57 House)**. New
+  `specs/layouts/LLM-D7 K'tinga mk1.layout` (it had none). Plate stays **steel**: laminate
+  would pull `Advanced Materials` into the closure, moving the key 1,520 -> 1,970 and
+  sorting the D7 rung after the Bird. Six `BosonTransmiter` relays (radius 4) carry power
+  up the neck; keeping them keeps `WirelessPower` in the group as the Bird's bridge.
+- **Ironclad needed nothing.** It already mounts 6 Mk1 heavy photons + 4 tri-tubes + 3 PD
+  (13 weapons in the log, 5.2M hp, 1,180/1,188 cells). The audit's "no gun" was wrong,
+  and `0W 2D 0L` is two 60 s standoffs, not an unarmed ship. 0.58 was already House.
+- **Sentinel 1,625 -> 1,003 (0.67 House)**: one 10KW cell and one tri-tube. **Rampage
+  7,726 -> 7,410 (0.99 House)**: deleted the two `AdvAmplifier`, a DEAD module (nothing in
+  the content unlocks it) worth 384 of build and nothing else.
+- **Vanguard refused the trim to ~5,500.** The Ironclad - same hull, canopy and bioplate -
+  already builds 7,899, so a 5,500 Vanguard would be the weaker ship at the deeper rung.
+  Its 1.35 is the shared-node artifact (0.25 against its own 31,730); Talon stays the
+  line's one Gilded rung.
+- Line build 79,155 over 130,691 research (0.59). None of the changed ships has flown
+  since the retune.
+
 ## 2026-12-01 (bomber rungs built; the line labelled Lean/House/Gilded)
 
 - **The line has bombers now - two rungs, zero new research.** `LLM-B'rel Bomber mk1`
