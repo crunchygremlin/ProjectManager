@@ -27,8 +27,20 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
   gone in 600 s) while buildings lose only ~15 % HP. Landing: 30 troops → 23 tiles, 300→185 HP from
   `TotalInvadeInjure` 5, all dead, 1 defender lost. One bomber still wipes a 2 B outpost in 300 s.
 - Game-code change: `AssaultBombers` null-guards `Universe.Notifications` (same headless NRE class
-  as `WipeOutColony`). Still no RNG seed seam and no empire AI (launch pads buy nothing).
-  Details in `combat-data/BOMBER-SCENARIOS.md` §11.
+  as `WipeOutColony`). Details in `combat-data/BOMBER-SCENARIOS.md` §11.
+- **Seed seam landed**: `Random` is now settable on `SolarSystemBody`, `Empire`, `UniverseState`,
+  `PlanetTypes`; spec `seed=` (default `STARDRIVE_PLANET_SEED` 12345 + scenario index) seeds
+  UState=seed, Enemy=+1, Player=+2, Planets=+3, planet=seed. Two runs of `planet-seed-check.txt`
+  are identical in every bomb event and all 301 per-second samples (206/0 bombs).
+- **Planetary launchers** need three things: a corvette/frigate design in `ShipsWeCanBuild`
+  (`CorvetteLaunchPad` 6 corvettes, `FrigateLaunchPad` 4 frigates), `Owner.Money > 100` plus
+  `ChargeCreditsHomeDefense`, and hangar ships (`CurrentNumDefenseShips`, refilled 1/pad per calm
+  turn by `UpdateHomeDefenseHangars`, stopped once dangerous forces are present). Harness loads
+  Eletron Mk1 + Ling mk1 and `AddBuildableShip`s them, adds `money=`/`dock=` (packed defaults 4000
+  credits, full hangar), and reports `dockedShips`/`maxDefenseShips`/`defenderShipsPeak`.
+- Same packed planet and seed 12350: no ships 91 bombs, 2 docked + 1200 credits 62 bombs, 10 ships
+  23 bombs (-75 %). One Acolyte delivers nothing against 10 ships; `def-packed-noshield` drops from
+  654 to 84 bombs. Details in `combat-data/BOMBER-SCENARIOS.md` §12.
 
 ## 2026-11-30
 

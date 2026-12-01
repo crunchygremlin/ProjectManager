@@ -1,6 +1,6 @@
 # Projects
 
-Generated 2026-11-30 22:31 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-30 22:50 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
@@ -10,7 +10,7 @@ Generated 2026-11-30 22:31 by `projects.sh`. Refresh after a session: `~/Code/pr
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 19 | 612 | 2026-11-30 22:30 combat-data/BOMBER-SCENARIOS.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 612 | 2026-11-30 22:50 combat-data/BOMBER-SCENARIOS.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -151,9 +151,13 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-11-30 22:48  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-11-30 22:44  Ship_Game/Universe/SolarBodies/PlanetTypes.cs
+- 2026-11-30 22:44  game/StarDrive
+- 2026-11-30 22:41  Ship_Game/Universe/UniverseState.cs
+- 2026-11-30 22:41  Ship_Game/Universe/SolarBodies/SolarSystemBody.cs
+- 2026-11-30 22:41  Ship_Game/Empire.cs
 - 2026-11-30 22:24  Ship_Game/Commands/Goals/AssaultBombers.cs
-- 2026-11-30 22:24  game/StarDrive
-- 2026-11-30 22:19  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-11-30 21:26  Ship_Game/Universe/SolarBodies/GeodeticManager.cs
 - 2026-11-30 21:26  Ship_Game/Ships/CombatTelemetry.cs
 - 2026-11-30 21:23  Ship_Game/Universe/SolarBodies/Planet/Planet.cs
@@ -175,7 +179,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-28 23:25  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV5.design
 - 2026-11-28 23:24  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV4.design
 - 2026-11-28 22:12  Ship_Game/Troops/Troop.cs
-- 2026-11-28 22:11  Ship_Game/Universe/SolarBodies/SolarSystemBody.cs
 - 2026-11-28 22:08  Ship_Game/Ships/Components/LoyaltyChanges.cs
 - 2026-11-28 18:50  Ship_Game/Ships/Ship_Events.cs
 - 2026-11-28 07:12  game/Content/ShipDesigns/Prototypes/LLM KIN R6 Dual.design
