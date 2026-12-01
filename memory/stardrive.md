@@ -64,9 +64,18 @@ warships. §16.9.
   but first bomb still 30.7 s, troops still all die, population still 0, no capture — and the colony
   dies ~58 s *sooner* (last bomb 199.7 vs 257.5 s) because every bomber keeps firing. Escort buys one
   hull and no planet outcome; one of four Hades is lost to planet weapons.
+- **Where the 30.7 s goes (§16.11):** bomber samples now carry `speed`/`velocityMax`/`distance`.
+  T4 `Sweeper mk4-a` ceiling **172.7**, flies ~165, first bomb 30.67 s; T3 ceiling **174.4**, first bomb
+  36.6 s — same speed, 5.9 s apart, so thrust/turn/insertion is in it too. Bombs fly at 1 350 u/s, so
+  only 2–3 s of the clock is the bomb; ~25 s is STL closing ~6 400 units (plus one ~1 750-unit warp
+  micro-jump at t≈3). The terminal approach is clamped at `OrbitalSpeedLimit = 300`
+  (`OrbitPlan.cs`, `precisionSpeed = min(300, 0.95 × VelocityMax)`), orbit radius is
+  `min(planet.Radius × 2 + ship.Radius, 7 500)`. Cruise 300 ⇒ first bomb ≈20 s, inside the 25 s lead;
+  above ~316 is wasted. Thrust/turn matters as much as top speed: T4 bleeds to ~145 for ten seconds
+  rounding onto the orbit, and no drop happens until `Orbit.InOrbit`.
 - **Harness:** added `holdorbitals=1` (mirrors `PlanetDefensesStand`) plus `landingBlocked` /
-  `orbitalsAtLanding` result fields, and `escort=` plus `escortsEnd`/`escortsHpEnd`/`defenderShipsEnd`.
-  Details in `combat-data/BOMBER-SCENARIOS.md` §16.
+  `orbitalsAtLanding` result fields, `escort=` plus `escortsEnd`/`escortsHpEnd`/`defenderShipsEnd`, and
+  `speed`/`velocityMax`/`distance` on every bomber sample. Details in `combat-data/BOMBER-SCENARIOS.md` §16.
 
 ## 2026-12-01 (UTC) — how the AI buys bombers, and bombers + troops by tech tier
 
