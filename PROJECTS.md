@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-11-30 20:54 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-30 21:09 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
 | `~/Code/STSA-Ship` | main | 2026-11-29 | 2 | 61 | 2026-11-30 19:49 tools/line-groups.py |
-| `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 2 | 0 | 2026-11-30 20:54 skill/SKILL.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 0 | 0 | 2026-11-30 20:54 skill/SKILL.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 14 | 611 | 2026-11-30 20:54 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 14 | 611 | 2026-11-30 21:09 combat-data/BOMBER-SCENARIOS.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -87,11 +87,6 @@ probably archaeology - commit it, move it, or delete it.
 - (deleted, unstaged)  designs/Qeh'Ral Class carrier mk1.design
 - (deleted, unstaged)  designs/Demolisher Class mk1.design
 - (deleted, unstaged)  designs/Brinock mk1.design
-
-### ~/Code/stardrive-ship-lab
-
-- 2026-11-30 20:54  skill/SKILL.md
-- 2026-11-30 20:54  skill.html
 
 ### ~/Code/era-explorer
 

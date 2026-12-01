@@ -2,6 +2,25 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-11-30
+
+- Bomber/planet test plan written to `combat-data/BOMBER-SCENARIOS.md` (untracked, plan only, no
+  flights). Read from the code: a bomb costs 2 ordnance and 4 s, removes **exactly 1 planetary
+  shield point and nothing else** while the shield is up (`GeodeticManager.DamageColonyShields`),
+  then 1 hard damage to one tile/building with hit chance `clamp(50+5*level-Defense,10,95)`; a bay
+  holds 4 ordnance, lockers 130/22, so a magazine is `(ordnance-1)/2` bombs (Neutron Bomber Mk2:
+  168, Acolyte bomber: 908, Nature Culling mk2-a: 11). Planet shields recharge 1/s under threat,
+  else 20 %/s capped 5 %/s max; a 600 shield needs 600 bombs.
+- The AI's `BombTimeNeeded` shield term is `ShieldStrengthMax / 50` = 50 shield per bay-minute,
+  but a bay delivers 15 bombs/min = 15 shield: **3.3x optimistic**, with no ordnance or rearm leg.
+- Fleet bombing accounting uses `DesignRole == bomber` while the order to bomb uses `HasBombs`, so
+  the many troop-ship-role hulls with 3-12 bomb bays (Moonlight Veil, Heavy Dropship, Hiver/Sceptre
+  Invader, Cocoon, ManOfWar, Wild Hunt) bombard but never count toward `BombSecsAvailable`.
+  `PlanetDefensesStand` also ignores ground buildings, and `>` on the ordnance check wastes 2.
+- Harness: the arena has no planet (`SpawnArena` is ship-vs-ship), so the plan proposes a `planet`
+  verb + preset scenarios (bare/shield/garrison/defended/full) and a bomb-level JSON. S0 covered by
+  existing patterns (`TestOrbitalBomb`, `InvasionPlanningTests`, `InvasionNeedsByLevelTests`).
+
 ## 2026-11-29
 
 - "Salvage ships can't be boarded" was the wrong reading (2026-11-29, issue #566). `CanBeBoardedBy`
