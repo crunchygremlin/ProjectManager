@@ -2,6 +2,42 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-01 (UTC) — the fleet task's planet assault: sequence, gates, knob map
+
+- **Path.** `Fleet.UpdateAI` → `EvaluateTask` (`Fleet.cs:785`) → `DoAssaultPlanet` (:1050) steps 0–8:
+gather/rally/projector (0–3) → assemble (4) → `EngageCombatToPlanet` + `WentIn` (5) →
+`OrbitWhileTroopsLand`/`RearShipsToCombat` + `StatusOfPlanetAssault` (6) → 7 loops to 6 while troops
+go in → 8 retarget (`TryGetNewTargetPlanet` + `GetMoreTroops`) or end. `AssaultPlanet`, `StrikeForce`
+and `ReclaimPlanet` share every step and differ only in retarget scope; `GlassPlanet` (:1940) takes
+no troops and ends when no hull keeps `Bomb60SecStatus` ≥ Poor; `DefendClaim` invades with
+`targetBeingBombed:false`; `Exploration` calls the same status with bombing forced off.
+- **The lead is a clock, not a condition:** `BombingLeadTurns = 5` → `TroopsFollowBombersAt = StarDate +
+0.5`; star date +0.1/turn and `TurnTimer = 5 s` → **25 s** (+2.5 s grace). Shield/buildings/garrison are
+never consulted. `TroopsHoldBack = bombing && BombersStillLead || PlanetDefensesStand`; the second
+term is absolute — one live orbital station or homed defender and troops never land, and bombs cannot
+kill either.
+- **Landing math:** `GetFreeTiles` = tiles with no combat building, <2 troops, none of ours (so each
+combat building deletes a landing slot); `troopsToSend = free - troopsLanding`, carriers first, whole
+`TroopCount` per ship; `landingSpotsNeeded = theirs/ours` clamped 1–10 **only when not bombing**, so
+bombing makes any single tile enough. `TroopsLanded` = any of our troops alive; `WaveNeverLanded`
+(`TroopsSent && !Landed`) blacklists the planet via `PlanetsThatRepelledAWave` and ends the task.
+75 % of troop ships must be in the well unless troops are down. Demand is level-scaled
+(`groundStr × resistance × level`): ~2 900 troop strength for `packed`, unreachable. Player-only
+5-turn war warm-up gate (`InvasionBlockedNotEnoughWarmup`). Bombers keep `Bombard` with a priority
+order and are excluded from orbit/rear reassignments.
+- **Validated with fleet timing** (`combat-data/doc/f1..f7.txt`, §16): first bomb lands at **30.7 s**
+(T4) / **36.6 s** (T3), so **zero bombs fall inside the 25 s lead**. T3+16 troops at 25 s is identical to
+troops alone (23 defenders at 172 vs 170 hp). T4 at 25/60/120 s all lose the wave (shield 1900/1565/797);
+only at 240 s, after the garrison itself was bombed to 0, do 12/12 troops survive — with pop 0, so no
+capture. One orbital (`holdorbitals=1`) blocks landings for the entire run and the world is glassed
+instead (2 365 bombs, 8 combat buildings left). Bombing window is ~200 s either way: T3 hulls die by
+143 s, T4 stops at 257 s when the colony dies (survivors sit at full 164/164 magazines).
+- **Design levers that are ours:** time-to-first-bomb (run-in speed/range) to fit leverage inside 25 s;
+bomb surface share >5 % so the planner buys it; bays × ordnance for `BombsGoodFor60Secs`; troop bays for
+`PlanetAssaultStrength`; hard-vs-pop damage to keep buildings dying before the population does.
+- **Harness:** added `holdorbitals=1` (mirrors `PlanetDefensesStand`) plus `landingBlocked` /
+`orbitalsAtLanding` result fields. Details in `combat-data/BOMBER-SCENARIOS.md` §16.
+
 ## 2026-12-01 (UTC) — how the AI buys bombers, and bombers + troops by tech tier
 
 - **Build path.** `FleetBuildRatios.yaml` gives a ratio by best hull tier (`Bombers` 2–3 fighters,

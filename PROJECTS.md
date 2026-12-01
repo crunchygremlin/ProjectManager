@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-01 00:03 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 00:23 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-11-29 | 2 | 63 | 2026-11-30 22:11 specs/federation-line-plan.md |
+| `~/Code/STSA-Ship` | main | 2026-11-29 | 2 | 66 | 2026-12-01 00:23 designs/LLM-D7 Bomber mk1.design |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 3 | 0 | 2026-11-30 23:40 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 612 | 2026-12-01 00:03 combat-data/BOMBER-SCENARIOS.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 612 | 2026-12-01 00:23 combat-data/BOMBER-SCENARIOS.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -20,13 +20,16 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
+- 2026-12-01 00:23  designs/LLM-D7 Bomber mk1.design
+- 2026-12-01 00:23  designs/LLM-B'rel Bomber mk1.design
+- 2026-12-01 00:17  specs/layouts
+- 2026-12-01 00:07  specs/line-variance.md
 - 2026-11-30 22:11  specs/federation-line-plan.md
 - 2026-11-30 21:17  specs/klingon-line-groups.md
 - 2026-11-30 21:16  tools/line-groups.py
 - 2026-11-30 19:47  docs/klingon-line.html
 - 2026-11-30 19:47  docs/designs
 - 2026-11-30 19:45  specs/wip
-- 2026-11-30 19:45  specs/layouts
 - 2026-11-30 19:45  specs/bloodwing2.txt
 - 2026-11-30 19:45  designs/LLM-Fek'Lhr Bloodwing mk2.design
 - 2026-11-30 19:01  specs/support-def.txt
@@ -157,7 +160,7 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-01 00:00  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-12-01 00:16  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-11-30 23:39  combat-data/skills/llm-ship-construction/SKILL.md
 - 2026-11-30 22:44  Ship_Game/Universe/SolarBodies/PlanetTypes.cs
 - 2026-11-30 22:44  game/StarDrive
