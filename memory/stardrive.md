@@ -41,6 +41,11 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 - Same packed planet and seed 12350: no ships 91 bombs, 2 docked + 1200 credits 62 bombs, 10 ships
   23 bombs (-75 %). One Acolyte delivers nothing against 10 ships; `def-packed-noshield` drops from
   654 to 84 bombs. Details in `combat-data/BOMBER-SCENARIOS.md` §12.
+- Seed determinism is per-universe: a 2-3 line spec reproduces exactly (every bomb event and
+  sample), but the 15-line spec drifts in 3 late flights because all lines share the one Enemy
+  empire (money/AI goals/construction) and earlier scenarios' planets and ships keep simulating.
+  Those lines run standalone (`planet-drift-check.txt`, explicit `seed=`) reproduce exactly. A
+  fresh universe per line is the missing piece for multi-line exactness.
 
 ## 2026-11-30
 
