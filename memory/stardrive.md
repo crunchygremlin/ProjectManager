@@ -58,8 +58,15 @@ many bombs it carries: it stays a `Warship` in Screen/Center/flank and `StartBom
 after which it keeps its guns but loses all fleet movement, cluster and orbit orders. A bomber is
 therefore never escorted: the hull must survive on its own or arrive with the fleet's orbiting
 warships. §16.9.
+- **Escort flight (§16.10):** harness knob `escort=<designs>` spawns warships and gives them the
+  fleet's own `OrderToOrbit(planet, Aggressive)`. 8×T4 no escort vs same + 4×`Hades mk4`, seed 41600,
+  12 troops at 25 s: defence ships 27→0 by 60 s, bombers 7/8 min hp 0.43 → 8/8 min hp 0.85 (avg 1.00),
+  but first bomb still 30.7 s, troops still all die, population still 0, no capture — and the colony
+  dies ~58 s *sooner* (last bomb 199.7 vs 257.5 s) because every bomber keeps firing. Escort buys one
+  hull and no planet outcome; one of four Hades is lost to planet weapons.
 - **Harness:** added `holdorbitals=1` (mirrors `PlanetDefensesStand`) plus `landingBlocked` /
-  `orbitalsAtLanding` result fields. Details in `combat-data/BOMBER-SCENARIOS.md` §16.
+  `orbitalsAtLanding` result fields, and `escort=` plus `escortsEnd`/`escortsHpEnd`/`defenderShipsEnd`.
+  Details in `combat-data/BOMBER-SCENARIOS.md` §16.
 
 ## 2026-12-01 (UTC) — how the AI buys bombers, and bombers + troops by tech tier
 
