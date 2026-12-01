@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-11-30 01:18 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-30 20:54 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-11-29 | 2 | 44 | 2026-11-30 01:17 tools/build-roster-page.py |
-| `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 0 | 0 | 2026-11-29 16:04 state.html |
+| `~/Code/STSA-Ship` | main | 2026-11-29 | 2 | 61 | 2026-11-30 19:49 tools/line-groups.py |
+| `~/Code/stardrive-ship-lab` | main | 2026-11-29 | 2 | 0 | 2026-11-30 20:54 skill/SKILL.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 13 | 611 | 2026-11-29 16:04 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 14 | 611 | 2026-11-30 20:54 combat-data/skills/llm-ship-construction/SKILL.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -20,20 +20,37 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
+- 2026-11-30 19:49  tools/line-groups.py
+- 2026-11-30 19:47  docs/klingon-line.html
+- 2026-11-30 19:47  docs/designs
+- 2026-11-30 19:45  specs/wip
+- 2026-11-30 19:45  specs/layouts
+- 2026-11-30 19:45  specs/bloodwing2.txt
+- 2026-11-30 19:45  designs/LLM-Fek'Lhr Bloodwing mk2.design
+- 2026-11-30 19:01  specs/support-def.txt
+- 2026-11-30 19:01  designs/LLM-C9 Hive mk1.design
+- 2026-11-30 18:59  designs/LLM-D12 Rampart mk1.design
+- 2026-11-30 18:59  designs/LLM-D12 Flak mk1.design
+- 2026-11-30 18:59  designs/LLM-D10Riskadh Legion mk1.design
+- 2026-11-30 18:58  designs/LLM-D12 Buckler mk1.design
+- 2026-11-30 01:23  designs/LLM-D12 Sting mk1.design
+- 2026-11-30 01:22  tools/aar.py
+- 2026-11-30 01:22  specs/gaps.txt
+- 2026-11-30 01:21  designs/LLM-SuQ'Jagh Rook mk1.design
+- 2026-11-30 01:21  designs/LLM-D7 Harrier mk1.design
+- 2026-11-30 01:21  designs/LLM-D7 Aegis mk1.design
+- 2026-11-30 01:20  designs/LLM-Qeh'Ral Vanguard mk1.design
+- 2026-11-30 01:20  designs/LLM-Kron Warden mk1.design
+- 2026-11-30 01:20  designs/LLM-D7 Sentinel mk1.design
 - 2026-11-30 01:17  tools/build-roster-page.py
 - 2026-11-30 01:17  specs/rung-line.txt
 - 2026-11-30 01:17  specs/qehral.txt
 - 2026-11-30 01:17  specs/neghvar.txt
-- 2026-11-30 01:17  specs/layouts
 - 2026-11-30 01:17  specs/instrumentation-knobs.md
 - 2026-11-30 01:17  specs/feklhr.txt
 - 2026-11-30 01:17  specs/e4-ships.md
 - 2026-11-30 01:17  specs/c9-warblood.txt
-- 2026-11-30 01:17  docs/klingon-line.html
 - 2026-11-30 01:17  designs/e4
-- 2026-11-30 01:15  tools/line-groups.py
-- 2026-11-30 01:14  tools/aar.py
-- 2026-11-30 01:14  docs/designs
 - 2026-11-30 01:14  designs/LLM-SuQ'Jagh Blaze mk1.design
 - 2026-11-30 01:14  designs/LLM-Riskadh Sabre mk1.design
 - 2026-11-30 01:14  designs/LLM-Qeh'Ral Iron Talon mk1.design
@@ -70,6 +87,11 @@ probably archaeology - commit it, move it, or delete it.
 - (deleted, unstaged)  designs/Qeh'Ral Class carrier mk1.design
 - (deleted, unstaged)  designs/Demolisher Class mk1.design
 - (deleted, unstaged)  designs/Brinock mk1.design
+
+### ~/Code/stardrive-ship-lab
+
+- 2026-11-30 20:54  skill/SKILL.md
+- 2026-11-30 20:54  skill.html
 
 ### ~/Code/era-explorer
 
@@ -132,6 +154,7 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-11-30 20:54  combat-data/skills/llm-ship-construction/SKILL.md
 - 2026-11-29 14:38  UnitTests/StarDriveTestContext.cs
 - 2026-11-29 14:14  game/board-diag.txt
 - 2026-11-29 08:50  game/Content/ShipDesigns/Prototypes/LLM Kestrel TA1 SR.design
