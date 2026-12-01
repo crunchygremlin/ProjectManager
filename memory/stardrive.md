@@ -2,6 +2,30 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-01 (UTC) — bomber doctrine: waves vs line bombers
+
+- Six single-universe flights (`combat-data/planet-doctrine{,2,3}.txt`, `combat-data/doc/<tag>.txt`,
+  seed 41600, launchers off) compared cheap 2-bay hulls against armoured 8-bay hulls at equal bay
+  count on the `packed` planet. No arm broke the 1 900 shield and every attacker died by 360 s;
+  the numbers are about *delivery*, not about taking the planet.
+- Module economics: a bomb bay is 4 credits / 4 cells / 4 ordnance, an `OrdnanceLockerSmall` is
+  1 credit / 1 cell / 22 ordnance, a large locker 3 / 4 / 130, and a 1x1 plate is 3 credits /
+  1 791 hp. **The bay is expensive and the magazine is nearly free.** `DropBombsAtGoal` fires only
+  while `Ordnance > 2` (strict), so a bay with its own 4 ordnance fires **one bomb**; one small
+  locker takes it to 12, one large locker takes four bays to 67 each.
+- Measured (32 bays either way): 16x `Maggot Bomber mk1-a` (1 216 cr, 576-bomb magazine) delivered
+  **254**; 4x `Neutron Bomber Mk2` (3 244 cr, 672) delivered **652**. Bombs per credit 0.21 vs
+  0.20: the two schools tie per credit. 8 Maggots delivered **4** — the wave has a saturation
+  threshold below which light hulls are free kills (8 died by t=120 s, 16 put 254 on the shield).
+  With System Defence Torpedo + Cloud Peak kept, the 4 Neutrons delivered **0** (two dead in 60 s,
+  the rest flee with full magazines) while the Maggot wave was unchanged at 254.
+- Doctrine: ammo is cheap (never a bare bay), armour buys accuracy and uptime (`SelectTargetTile`
+  hits at `(85+level) x HealthPercent`; below ~40 % the ship flees), cheap hulls are a saturation
+  weapon not a cost saving, and armoured hulls are magazine converters that need the long-range
+  buildings already gone. The two schools are a sequence, not a choice. Best value on paper is the
+  unflown 6-bay/130-cell `Fang Bomber mk1` (0.73 bombs/credit). Details in
+  `combat-data/BOMBER-SCENARIOS.md` §13.
+
 ## 2026-12-01 (UTC) — defenders
 
 - Read the garrison rules for the planet harness. **Military buildings are unique per planet**
