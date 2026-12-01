@@ -1,6 +1,6 @@
 # Projects
 
-Generated 2026-12-01 00:34 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 00:53 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
@@ -10,7 +10,7 @@ Generated 2026-12-01 00:34 by `projects.sh`. Refresh after a session: `~/Code/pr
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 612 | 2026-12-01 00:23 combat-data/BOMBER-SCENARIOS.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 612 | 2026-12-01 00:53 combat-data/BOMBER-SCENARIOS.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight

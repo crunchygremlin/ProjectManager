@@ -35,8 +35,31 @@ instead (2 365 bombs, 8 combat buildings left). Bombing window is ~200 s either 
 - **Design levers that are ours:** time-to-first-bomb (run-in speed/range) to fit leverage inside 25 s;
 bomb surface share >5 % so the planner buys it; bays × ordnance for `BombsGoodFor60Secs`; troop bays for
 `PlanetAssaultStrength`; hard-vs-pop damage to keep buildings dying before the population does.
+- **Escort is positional, never assigned.** `SortIntoFlanks` (`Fleet.cs:405`) sends every `RoleType !=
+Warship` to `RearShips`, so bombers (`WarSupport`), carriers (`WarSupport`) and troop ships (`Troop`)
+are all rear; only Screen/Center/Left/Right hold warships. Step 5 `EngageCombatToPlanet` (:2736)
+orders those four and leaves the rear alone; `EscortingToPlanet` (:2722) is the only order the rear
+ever gets — `Wait`/hold — and only on retarget and in `DoClaimDefense`; step 3 (:1105) retaliates with
+the whole fleet only once a rear ship is already targeted in the system; step 6 `OrbitWhileTroopsLand`
+(:2756) puts every non-bomber, non-landing warship in orbit — that shared well is the cover.
+`RearShipsToCombat` (:2771) pushes only non-bomber, non-troop rear ships to the front; `ShipsOffMission`
+uses `AllButRearShips` so rear laggards never hold the fleet. Sole literal `DoEscort`: `SendAtGroup`
+(:2407) pairs leftover warships to rear ships, only in Hard+ cluster splits.
+- **Bomb-bay knobs.** `StartBombing` (:2787) filters `HasBombs && supply >= Critical`, not role, so a
+warship with a bomb bay is pulled into `Bombard` with a priority order — and `CanBeSentAtGroup`
+excludes `Bombard`, so it loses cluster, escort and orbit duty and bombs alone. Bombing *is* orbiting:
+`DoBombard` (`ShipAI.DoAction.cs:1160`) calls `Orbit.Orbit` then `DropBombsAtGoal(goal, InOrbit)`
+(`ShipAI.Combat.cs:990`), which only drops when `InOrbit`; no role is consulted, just bomb-bay cooldown
+and `Ordinance > required`. Below 5 % bomb surface
+it is not `RoleName.bomber` (`RoleData.cs:68`), so it orbits and is treated as a fighting ship while
+still able to bombard on a manual order. That classification also sits inside the `HullRole >=
+freighter` branch (`RoleData.cs:57`), so a destroyer/cruiser/capital is never `RoleName.bomber` however
+many bombs it carries: it stays a `Warship` in Screen/Center/flank and `StartBombing` still takes it,
+after which it keeps its guns but loses all fleet movement, cluster and orbit orders. A bomber is
+therefore never escorted: the hull must survive on its own or arrive with the fleet's orbiting
+warships. §16.9.
 - **Harness:** added `holdorbitals=1` (mirrors `PlanetDefensesStand`) plus `landingBlocked` /
-`orbitalsAtLanding` result fields. Details in `combat-data/BOMBER-SCENARIOS.md` §16.
+  `orbitalsAtLanding` result fields. Details in `combat-data/BOMBER-SCENARIOS.md` §16.
 
 ## 2026-12-01 (UTC) — how the AI buys bombers, and bombers + troops by tech tier
 
