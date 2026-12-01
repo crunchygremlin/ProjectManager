@@ -73,9 +73,25 @@ warships. §16.9.
   `min(planet.Radius × 2 + ship.Radius, 7 500)`. Cruise 300 ⇒ first bomb ≈20 s, inside the 25 s lead;
   above ~316 is wasted. Thrust/turn matters as much as top speed: T4 bleeds to ~145 for ten seconds
   rounding onto the orbit, and no drop happens until `Orbit.InOrbit`.
+- **Fast bomber (§16.12):** `Sweeper mk4-f` = `mk4-a` with one `WarpEngine_3x3` swapped for a second
+  `CapEngines` (one grid cell, same 122 modules). Check `stl` 172.7 → **246.1**, `ftl` 42 122 → 21 446,
+  same 87 % power shortfall; in flight cruise ~234. First bomb **30.67 → 22.68 s**, 7 bombs before 25 s
+  (was 0), 452 vs 341 bombs in 60 s. Troops unchanged: 12/12 land at 25 s, all dead by 50 s, shield
+  only 1 894 at the lead. Speed scales the run-in; ~300 (the clamp) predicts ~20 s.
+- **Fleet approach (§16.13):** step 5 sends warships to
+  `AO.OffsetTowards(avg, TargetPlanet.Radius)` via `EngageCombatToPlanet`, which addresses Screen/Center/
+  Left/Right only — `RearShips` (bombers, carriers, troops) get nothing, and `EscortingToPlanet` tells
+  them `Wait`. `StartBombing` fires at step 6 when *any* ship is inside the well, so bombers start their
+  run from the last fleet gather point (up to `system.Radius × 2`). Formation movement warps to
+  `FormationWarpExitDistance = 7 500` short of the slot, then `MakeFinalApproach` to `GetFinalPos(ship)`
+  (`RelativeFleetOffset` slot); `SetOrdersRadius(…, 5000)` is an engage radius, not a move. Measured
+  same T4 at spawn 6 000 / 9 300 / 12 000 / 30 000 → first bomb **4.72 / 30.67 / 34.8 / 35.4 s**: run-in
+  saturates past the warp band, collapses only inside the well. The fleet's inside-the-well order exists
+  and is withheld from bombers; our lever is terminal speed and arriving with the warships.
 - **Harness:** added `holdorbitals=1` (mirrors `PlanetDefensesStand`) plus `landingBlocked` /
-  `orbitalsAtLanding` result fields, `escort=` plus `escortsEnd`/`escortsHpEnd`/`defenderShipsEnd`, and
-  `speed`/`velocityMax`/`distance` on every bomber sample. Details in `combat-data/BOMBER-SCENARIOS.md` §16.
+  `orbitalsAtLanding` result fields, `escort=` plus `escortsEnd`/`escortsHpEnd`/`defenderShipsEnd`,
+  `speed`/`velocityMax`/`distance` on every bomber sample, and `spawnat=` (attacker start distance).
+  Details in `combat-data/BOMBER-SCENARIOS.md` §16.
 
 ## 2026-12-01 (UTC) — how the AI buys bombers, and bombers + troops by tech tier
 
