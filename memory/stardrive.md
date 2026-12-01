@@ -20,6 +20,22 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 - Harness: the arena has no planet (`SpawnArena` is ship-vs-ship), so the plan proposes a `planet`
   verb + preset scenarios (bare/shield/garrison/defended/full) and a bomb-level JSON. S0 covered by
   existing patterns (`TestOrbitalBomb`, `InvasionPlanningTests`, `InvasionNeedsByLevelTests`).
+- **`planet` verb is live**: `UnitTests/Planets/PlanetScenarioTests.cs` + `RunPlanet` in
+  `_runner/Program.cs`; `./run.sh planet <spec>`, one JSON per line of
+  `combat-data/planet-scenarios.txt`, presets bare/shield/shield+fort/garrison/defended/full with
+  `level=/shield=/troops=/orbitals=/pop=/buildings=` overrides. Five flights, 2 700 s sim, 33 s
+  wall, `PASS planet`. Telemetry added: `BombImpactEvent` (bomb, tile, source, aimed, building,
+  shieldAfter, buildingHpBefore/After), per-second planet/bomber samples, per-bomb events.
+- First-flight findings: under threat shield recharge is 1 per **5 s** (TurnTimer), so one Neutron
+  Mk2 (2 bombs/s) strips ~145 of 600 then stalls against regen; four strip 600 and 35 more bombs
+  kill the Planetary Shield. One magazine glasses 3/4 of a 4.5 B colony. A defended planet flaks a
+  lone Acolyte to 49 % hull by t≈182 s — it flees, parks in Orbit at ~40 % for 400 s with 1 199
+  ordnance, never rearms, shield back to 1600. `Bomb60SecStatus` counts bays not lockers (reports
+  Critical with a full magazine). Game-code change outside telemetry: `WipeOutColony` now uses
+  `Universe.Notifications?.` (null in headless runs).
+- Harness limits: no RNG seed seam (`SolarSystemBody.Random` is `readonly ThreadSafeRandom`), so
+  identical specs vary by run (shield-4 ended 0 or 97; full-1 fired 252 or 305); empire AI is not
+  simulated, so these are a floor. Details in `combat-data/BOMBER-SCENARIOS.md` §10.
 
 ## 2026-11-29
 
