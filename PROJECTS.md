@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-11-30 23:28 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 00:03 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
 | `~/Code/STSA-Ship` | main | 2026-11-29 | 2 | 63 | 2026-11-30 22:11 specs/federation-line-plan.md |
-| `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 0 | 0 | 2026-11-30 20:54 skill/SKILL.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 3 | 0 | 2026-11-30 23:40 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 612 | 2026-11-30 23:28 combat-data/BOMBER-SCENARIOS.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 612 | 2026-12-01 00:03 combat-data/BOMBER-SCENARIOS.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -90,6 +90,12 @@ probably archaeology - commit it, move it, or delete it.
 - (deleted, unstaged)  designs/Demolisher Class mk1.design
 - (deleted, unstaged)  designs/Brinock mk1.design
 
+### ~/Code/stardrive-ship-lab
+
+- 2026-11-30 23:40  skill/SKILL.md
+- 2026-11-30 23:40  skill.html
+- 2026-11-30 23:40  index.html
+
 ### ~/Code/era-explorer
 
 - 2026-11-29 05:01  era-scan.py
@@ -151,7 +157,8 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-11-30 22:48  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-12-01 00:00  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-11-30 23:39  combat-data/skills/llm-ship-construction/SKILL.md
 - 2026-11-30 22:44  Ship_Game/Universe/SolarBodies/PlanetTypes.cs
 - 2026-11-30 22:44  game/StarDrive
 - 2026-11-30 22:41  Ship_Game/Universe/UniverseState.cs
@@ -164,7 +171,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-30 21:19  UnitTests/SDUnitTests.csproj
 - 2026-11-30 21:19  Ship_Game/Bomb.cs
 - 2026-11-30 21:17  Ship_Game/AI/ShipAI/ShipAI.Combat.cs
-- 2026-11-30 20:54  combat-data/skills/llm-ship-construction/SKILL.md
 - 2026-11-29 14:38  UnitTests/StarDriveTestContext.cs
 - 2026-11-29 14:14  game/board-diag.txt
 - 2026-11-29 08:50  game/Content/ShipDesigns/Prototypes/LLM Kestrel TA1 SR.design

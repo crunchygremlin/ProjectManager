@@ -2,6 +2,69 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-01 (UTC) — how the AI buys bombers, and bombers + troops by tech tier
+
+- **Build path.** `FleetBuildRatios.yaml` gives a ratio by best hull tier (`Bombers` 2–3 fighters,
+  1–2 corvettes/frigates/capitals, 1–3 cruisers/battleships; set to 0 if `!CanBuildBombers`) →
+  `EmpireAI.RoleBuildInfo` turns it into a **maintenance budget** (`PerUnitMaintenanceMax x capacity
+  x wantedMin`), not a hull count → `GetAShip` → `ShipBuilder.PickFromCandidates(role)` takes the
+  **strongest design whose `Role == RoleName.bomber`** inside the difficulty strength band, random
+  among near-equals. A bomber is therefore bought as an upkeep share and picked by strength, never by
+  bombs per credit.
+- **Being a bomber is a 5 % rule:** `RoleData.GetDesignRole` returns `RoleName.bomber` only when
+  Bomb modules cover **>5 % of hull surface area** on a hull role `>= freighter`. Below that it can
+  still be ordered to bombard (`HasBombs`) but the fleet and planner ignore it — the “non-planetary
+  bomber” trap from §3. `BombsGoodFor60Secs` = **bomb bays x ordnance band** (Critical 1/10, Poor
+  1/5, Average/Good 1/2, Excellent/Max 1); that is what a fleet counts, and `GetBombers` adds hulls
+  until `TaskBombTimeNeeded` is covered **or** `fleetCount x MinBombers` (1–3) hulls are added.
+- **The task's bombing budget:** `BombTimeNeeded = ground strength x level / 20 + shield / 50`
+  (packed = 70 s) but an assault floors it at **3 minutes = 180 s**; glassing asks
+  `strength x level / 5 + ceil(pop) x 2` (134 s for packed). Our 8 Sweepers rated 7 bays x 8 = **56
+  bomb-seconds**, so the requisition maths itself would ask ~26 hulls (3.2 fleets).
+- **Troops are a substitute for bombers, not a companion.** `CoverMissingBombingWithTroops` converts
+  each missing bomb-second into **+10 troop strength** (a vanilla invader troop measured exactly 10),
+  so a troop-heavy fleet is legal for an assault; for `GlassPlanet` the shortfall is a hard
+  `NotEnoughBomberStrength`. The landing gate (`Fleet.OrderShipsToInvade`) needs **0 free tiles only
+  while the planet is being bombed**, else 1–10 spots; `BombersStillLead` gives bombers a 0.5
+  star-date lead before troops follow.
+- **Capture is a building check:** `TroopManager.Forces` counts defending troops **plus every
+  attackable building**, so a planet with surviving combat buildings is not captured even when all
+  defenders die; and a glassed colony (`pop 0`) loses its owner, so there is nothing left to capture.
+  Ground combat does not destroy combat buildings (30 extra minutes, count unchanged).
+- **Flights c1–c8** (one scenario per universe, seed 41600, 8 hulls, 12 troops landed at t=300 under
+  live bombers; `combat-data/doc/c*.txt`): T1 `Hellmaker mk1-a` 120 bombs and pop 0 on `outpost` but
+  **0 bombs** on `packed` (long-range defences). T2 341 and T3 663 bombs, **all absorbed, 0 aimed
+  hits**, shield dips then returns to 1 900. T4 `Sweeper mk4-a` **2 453 bombs, shield to 0 at minute
+  4, 405 aimed, 23 defenders dead, 8/8 hulls alive**; T3 lost 7 of 8. The difference is plate
+  (`Crystal Armor` + `ArmoredShield4x4`), not bays — and T4's **0 ordnance lockers never mattered**.
+  Troops alone: 16 landed, 0 survived, 23 defenders untouched. Troops landing while the shield held
+  changed nothing (c4 == c6 exactly).
+- **Doctrine:** glassers do not conquer. The assault wants buildings down and the colony alive, so
+  bombers must stop short — the 3-minute assault budget is the game's own stop rule. Armour is
+  uptime against the shield-recharge race; a bomb below the recharge rate is a no-op. Details in
+  `combat-data/BOMBER-SCENARIOS.md` §14 (planner concept) and §15 (flights).
+- **Harness:** new `landat=` (land troops mid-run, under live bombers) and `invadeseconds=`; warning
+  notifications disabled (`Volcano.TryActivate` NREs headless through `Universe.Screen`). **Pinned
+  for later:** the fleet task's planet-assault sequence (`Fleet.EvaluateTask` steps 1–8,
+  `StatusOfPlanetAssault`, re-landing and `WaveNeverLanded`) — how a real fleet times bombers and
+  troops is still unread.
+
+## 2026-12-01 (UTC) — the planetary-defence tech gate
+
+- `TotalInvadeInjure` is the sum of the military buildings' `InvadeInjurePoints` and is applied in
+  full to every landing troop, so "build troop ships now?" is a tech-score question, not a taste
+  question. Defence ladder read from `game/Content` today: `Military` 150 (reach 150, no injury),
+  `PlanetaryDefenseI` 500 (650, +1), `II` 1 000 (1 650, +2, cumulative 3), `III` 2 200 (3 850, +2,
+  cumulative 5), launch pads `CorvetteSquadron` 550 / `FrigateSquadron` 800. Attacker side:
+  `FigateEngines` 220 (360) lands bomb bays, `ShipboardAssault` 600 (1 100) lands
+  `TroopAssaultBay` + `MarineBarracks2x2`, `SustainedWarefare` 750 (1 850) the 6x3 barracks.
+- Rule of thumb: defence reach < 650 → plain troop ships; 650–1 650 → two to three times the
+  garrison; ≥ 1 650 → bombers first (bays gate 1 290 points earlier than that); ≥ 3 850 → waves,
+  not transports. These are a reading, not a constant: re-read `Buildings/Military/*.xml` and
+  `Technology/Socio-logistics/PlanetaryDefense*.xml` and recompute reach from `<RootNode>` on every
+  mod change. Written up mod-agnostically in
+  `combat-data/skills/llm-ship-construction/SKILL.md` (published by `build-site.py` to the lab site).
+
 ## 2026-12-01 (UTC) — bomber doctrine: waves vs line bombers
 
 - Six single-universe flights (`combat-data/planet-doctrine{,2,3}.txt`, `combat-data/doc/<tag>.txt`,
