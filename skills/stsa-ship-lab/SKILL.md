@@ -1156,6 +1156,14 @@ Flown 2026-11-30 against the group before and after, both directions
 (`specs/gaps.txt`, tags `gap-`): Rook 1W 1L, Harrier 0W 2D, Sentinel 1W 1L,
 Warden 1W 1D, Vanguard 0W 2D, Aegis 0W 2L, Sting 0W 2L.
 
+**Flown again 2026-12-01, after the retune** (`specs/retune.txt`, tags `rt-`, 16 flights,
+90 s, both directions, two installs): K'tinga **6W 0L** (was 1W 5L), Sentinel **0W 4L**
+(was 1W 1L), Rampage **2W 4L** - Rom-Hveik both ways at 100%, the stock C9 both ways,
+the Talon by five points each way. The Sentinel's lean is the one retune that made a ship
+worse: on 262 cells the 622 credits of hull points were what fought, so reverting it is
+the open question on that rung. A batch's record is not comparable with the older
+figures - different opponents, so quote the batch.
+
 Two of them lose to their cheaper neighbour, and that is the finding, not a bug to
 paper over: a canopy shield on a 262-cell frigate is not worth 5,500 research
 without the guns to go with it (Aegis, to the 8,350 Anvil), and a single-tube

@@ -1,5 +1,26 @@
 # STSA-Ship
 
+## 2026-12-01 (retune flown; lines page + downloadable Klingon pack published)
+
+- **The three retuned ships flew, 16 flights, 2 installs, 90 s, both directions**
+  (`specs/retune.txt`, tags `rt-`): **K'tinga 6W 0L** (was 1W 5L, 98-100% health in all
+  six), **Sentinel 0W 4L** (was 1W 1L - the lean made it worse; the 622 credits of hull
+  points were what fought on 262 cells, so reverting is the open question), **Rampage
+  2W 4L** (Rom-Hveik both ways at 100%, stock C9 both ways, Talon by 5 points each way).
+  A batch record is not comparable with older figures - different opponents.
+- **New page `docs/lines.html`** (`tools/build-lines-page.py`): the preliminary per-race
+  state - Klingon line (33 groups, 35 designs, 130,691, records), StarFleet's 15 planned
+  steps (75,291, nothing built), and the era-4 fillers for Cardassia/Dominion/vulcan
+  (built, never flown). Linked from `index.html` nav and the README.
+- **Downloadable pack** `docs/packs/stsa-klingon-line.zip` (36 designs: 35 line + the
+  era-4 Qeh'Ral carrier) built by `tools/build-pack.sh` from `specs/pack-readme.md`, which
+  documents installing them and replacing the mod's own 146-design Klingon roster (keep
+  the civil defaults, move the combat files out of `ShipDesigns/`, how to undo).
+- Roster page regenerated: 35 ships, 326 flights (only flights newer than each design
+  count, so the three recompiled ships dropped their old records); the stale
+  `AdvAmplifier` caveat is gone, and the K'tinga/Sentinel/Rampage notes now describe the
+  retuned ships.
+
 ## 2026-12-01 (retune applied: Rook cut, hull-payers complete, Sentinel/Rampage House)
 
 - **Rook cut.** `LLM-SuQ'Jagh Rook mk1` deleted (design + layout). Its 820 `MissileTurret`

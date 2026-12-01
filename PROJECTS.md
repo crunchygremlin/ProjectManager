@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-01 01:15 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 01:21 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 00:59 specs/line-variance.md |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 01:21 specs/line-variance.md |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 3 | 0 | 2026-11-30 23:40 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 613 | 2026-12-01 01:14 game/Content/ShipDesigns/Human/Military/Sweeper mk4-f.design |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 613 | 2026-12-01 01:19 game/blackbox.old.log |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -85,8 +85,8 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-12-01 01:17  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-01 01:14  game/Content/ShipDesigns/Human/Military/Sweeper mk4-f.design
-- 2026-12-01 01:05  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-11-30 23:39  combat-data/skills/llm-ship-construction/SKILL.md
 - 2026-11-30 22:44  Ship_Game/Universe/SolarBodies/PlanetTypes.cs
 - 2026-11-30 22:44  game/StarDrive
