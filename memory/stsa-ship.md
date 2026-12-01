@@ -1,5 +1,34 @@
 # STSA-Ship
 
+## 2026-12-01 (the two losers evolved into winners; StarFleet's first four rungs built)
+
+- **Sentinel 0W 4L -> 2W 2L, and it is a different ship.** The lean carried one tri-tube;
+  against the Anvil it fired **two shots and dealt zero damage**. Rebuilt with four tri-tube
+  bays, two 3x3 10KW cells and **three cockpits** (a Bridge would cost
+  `FrigateConstruction` 380 and push the group key 8,190 -> 8,570, past the Anvil's 8,350).
+  Build 1,604. It now beats the K'vort 2-0 at 100% health and loses only to the Anvil above
+  it. `specs/evolve.txt`, tags `evo-`.
+- **Rampage 2W 3L -> 2W 2D 0L, and the cause was command, not guns.** Both C9 flights had
+  every weapon silent from t~20 s at 97% health: the single 500-hp cockpit was a kill and
+  90 of 106 1x1 reactors died, so the surviving guns lost their local power. A `Bridge`
+  (2,700 hp, +6 accuracy, 380 research) + a second cockpit took the disruptors from 24
+  shots to 90-115. Closing to `ShortRange` brought the four 7,000-range autoturrets into
+  the fight for the first time (144-320 shots, 271-611K). It now **beats the Talon
+  (14,781) 2-0** and **draws the stock C9 twice** (both 90 s timeouts, inside 5 points).
+  Group key moved 50,110 -> 50,490 from the Bridge.
+- **The C9 rung's real hole is the power core.** Best 1x1 plant is 57 flow / 200 hp; the
+  stock C9 buys `warpcore_3x3` (5,190 flow) and has ~17,000 flow against our ~6,900.
+  `AntiMatter` (2,500) unlocks `small_antimatter_reactor` (110 flow, 1,200 hp) and is the
+  one node to price if that rung is revisited.
+- **StarFleet's first four steps are built and flown** (`designs/fed/`,
+  `specs/layouts/LLM-Oberth*`/`LLM-Miranda*`, `specs/fed-first.txt` tags `fed-`): Cutter
+  210 (216 build) split with the free B'rel and lost to the 350 Buckler; Sabre 560 (1,466)
+  **beat the Klingon Flak and Sting 2-0 both ways at 100% health**; Bulwark 660 (1,503) and
+  Flak 660 (1,595) each beat the Sabre 2-0. `design-bill.py` needs `--race StarFleet` or
+  every Fed module reads DEAD and rung 0.
+- Pages regenerated (`lines.html` now carries the evolved records and the Fed built/planned
+  split, `klingon-line.html` 35 ships/338 flights) and the pack rebuilt.
+
 ## 2026-12-01 (retune flown; lines page + downloadable Klingon pack published)
 
 - **The three retuned ships flew, 16 flights, 2 installs, 90 s, both directions**

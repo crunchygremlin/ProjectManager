@@ -1,10 +1,10 @@
 # Projects
 
-Generated 2026-12-01 01:23 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 02:34 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 01:21 specs/line-variance.md |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 16 | 7 | 2026-12-01 02:34 tools/line-groups.py |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 3 | 0 | 2026-11-30 23:40 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
@@ -17,6 +17,32 @@ Generated 2026-12-01 01:23 by `projects.sh`. Refresh after a session: `~/Code/pr
 
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
+
+### ~/Code/STSA-Ship
+
+- 2026-12-01 02:34  tools/line-groups.py
+- 2026-12-01 02:34  specs/klingon-line-groups.md
+- 2026-12-01 02:34  docs/packs/stsa-klingon-line.zip
+- 2026-12-01 02:34  docs/packs/stsa-klingon-line-2026-12-01.zip
+- 2026-12-01 02:34  docs/lines.html
+- 2026-12-01 02:34  docs/klingon-line.html
+- 2026-12-01 02:33  specs/line-variance.md
+- 2026-12-01 02:33  specs/federation-line-plan.md
+- 2026-12-01 02:32  tools/build-roster-page.py
+- 2026-12-01 02:32  tools/build-lines-page.py
+- 2026-12-01 02:30  specs/fed-first.txt
+- 2026-12-01 02:30  designs/fed
+- 2026-12-01 02:29  specs/layouts/LLM-Miranda Sabre mk1.layout
+- 2026-12-01 02:29  specs/layouts/LLM-Miranda Flak mk1.layout
+- 2026-12-01 02:29  specs/layouts/LLM-Miranda Bulwark mk1.layout
+- 2026-12-01 02:28  specs/layouts/LLM-Oberth Cutter mk1.layout
+- 2026-12-01 02:26  specs/layouts/LLM-C9 Warblood Rampage mk1.layout
+- 2026-12-01 02:26  docs/designs/LLM-C9 Warblood Rampage mk1.design
+- 2026-12-01 02:26  designs/LLM-C9 Warblood Rampage mk1.design
+- 2026-12-01 02:25  specs/layouts/LLM-D7 Sentinel mk1.layout
+- 2026-12-01 02:25  specs/evolve.txt
+- 2026-12-01 02:25  docs/designs/LLM-D7 Sentinel mk1.design
+- 2026-12-01 02:25  designs/LLM-D7 Sentinel mk1.design
 
 ### ~/Code/stardrive-ship-lab
 

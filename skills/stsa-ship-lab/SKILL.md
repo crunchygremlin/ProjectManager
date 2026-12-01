@@ -444,6 +444,14 @@ and is thin on purpose. Stance: `ShortRange` while the battery is 45° photons, 
 closes once and volleys, it does not attack-run. The full line, its six hulls and every
 step's cost are at `specs/federation-line-plan.md`.
 
+**StarFleet's first four rungs exist (2026-12-01)**: `LLM-Oberth Cutter mk1` (rung 210),
+`LLM-Miranda Sabre mk1` (560), `LLM-Miranda Bulwark mk1` and `LLM-Miranda Flak mk1` (both
+660), in `designs/fed/` and `specs/layouts/`. Price them with
+`design-bill.py --race StarFleet` - on the default `--race Klingon` every Fed module reads
+DEAD and every rung 0. The Sabre beat the Klingon Flak (520) and Sting (710) 2-0 both ways
+at 100% health; the Bulwark and Flak each took the Sabre 2-0; the Cutter split with the
+free B'rel and lost to the 350 Buckler.
+
 The other clusters still need their themes written before their lines are built: C1
 Cordrazine, C2 Corsair, C3 Cardassia, C4 Dominion, C5 FreeBorg, C7 Orion, C8 Remnant, C9
 Romulan, C11 vulcan.
@@ -965,6 +973,32 @@ The only design that beats the C9 is the mod's own `C9Warblood mk1` at 2-0: rung
 in line position, not a seven-times-reach ship - the old `81,540` figure was an
 era-scan bill. Everything the C9 met at 1.6x its rung or more (BirdOfDeath mk4
 18,750, Kulrathi-Protector 23,781, C9Warblood mk2 28,350) it beat 2-0.
+
+### The command module is a single point of failure, and power is local
+
+The C9's two losses to the stock ship on 2026-12-01 were not gunnery losses. The duel
+report shows **every weapon silent from t~20 s** while the ship still held 97% health:
+the single 500-hp `Cockpit` is one of the kills, and `HasCommand` off disables the
+engines; 90 of the 106 1x1 `NuclearReactorSmall` plants died in the same volleys, and
+because power is radius-local the surviving guns lost their plants even though the hull
+still had 16 of them. Two rules follow:
+
+- **A capital gets a `Bridge` (2x2, 2,700 hp, `TargetAccuracy` 6) and a spare `Cockpit`.**
+  Bridge is unlocked by `FrigateConstruction` (380), so it is one node, reusable by every
+  later capital; a 1x1 cockpit is 500 hp and accuracy 2. A frigate can stay on cockpits
+  when the 380 would reorder its group: on the Sentinel a Bridge pushed the key from
+  8,190 to 8,570, past the Anvil's 8,350, so it carries three cockpits instead.
+- **"Redundant" 1x1 plants are not redundant.** `NuclearReactorSmall` is 57 flow and 200
+  hp per cell; `warpcore_3x3` is 5,190 flow in 9 cells at 4,600 research. A line built on
+  the hull chain alone reaches ~6,900 flow where the stock C9 has ~17,000, and 6 beams at
+  `BeamPowerCostPerSecond` 700 is 4,200 of it. If a capital goes silent under fire, read
+  the victim module list for reactor deaths before touching the battery.
+
+**And check that every gun can actually bear.** The Rampage's four `auto_turets_mk4` are
+7,000-range; an `Artillery` ship holds 12,600, so they had never fired a shot in any flight.
+Changing the same design to `ShortRange` took it from 2 losses to 2 wins against the Talon
+and 2 draws against the stock C9, with no change to research or build. Stance is a combat
+knob, not a label.
 
 ## 7. After-action report
 
