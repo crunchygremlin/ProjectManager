@@ -1,6 +1,267 @@
 # STSA-Ship
 
+## 2026-12-01 (bomber rungs built; the line labelled Lean/House/Gilded)
+
+- **The line has bombers now - two rungs, zero new research.** `LLM-B'rel Bomber mk1`
+  (G1b, key 1,220, marginal 410, build 167) and `LLM-D7 Bomber mk1` (G3b, key 1,640,
+  marginal **0**, build 561). Line is **34 groups / 36 designs, still 130,691**
+  (`specs/klingon-line-groups.md` regenerated). G2's marginal fell 1,010 -> 600 because
+  the bomber rung now pays `Ace Training`; G1's dead end fell 360 -> 140 because the bay
+  spends `FigateEngines`.
+- **The 410 is a hull constraint, not a bomb cost.** Bays are 360 (`FigateEngines`,
+  paid at G1). The extra 410 is `Ace Training`, the gate on `CombatEngine_2x1` - the only
+  engine that draws no power, and so the only one that fills the B'rel's aft row: a plant
+  cannot sit on an E mount, and every 1x1 `Engine` on y8 is dropped as an unlit stub.
+- **Bomber build gate is power.** A `PowerSolar` (O, 1x1) lights one strip and a
+  `NuclearReactorMed` must sit on `I`, so two 2x2 bays stacked without a plant between
+  them go dark. The D7 rake is four pairs with a solar between each; the B'rel is three
+  bays, one of them on its own solar. Both compile 100% fill, 0 errors.
+- **`tools/build-bill.py` is new**: build bill per design (module `Cost` sum, before
+  Naval Tradition) beside the rung's research marginal, with the posture. Whole line
+  79,226 build over 130,691 research (0.59).
+- **The labels found drift: six rungs read Gilded, the rule allows one.** Real ones:
+  Rook 1.31 (and its 820 `MissileTurret` is a dead end - the forbidden detour+gilded
+  combination; cut it), Sentinel 1.08, Vanguard 1.35, Talon 1.71, Rampage 1.03. Torch
+  1.35 is an artifact (0.80 against its own 1,010 once the bomber pre-pays Ace Training).
+  Keep Talon as the showcase; bring Vanguard to ~5,900 and Rampage to ~7,270; lean
+  Sentinel to ~800 (Aegis does the same job at 779 on 8,600).
+- **Two hull-payers are not complete ships**: G3 K'tinga pays the 4,400 D7 hull and
+  builds 814 with only a filler cannon (1W 0D 5L); G13b Ironclad pays 10,001 of Qeh'Ral
+  hull and builds 7,899 with no gun (0W 2D 0L). Dial A says the hull-payer must be a
+  complete ship: mount the Sting's photon/disruptor and the paid heavy photons.
+- Wrote it all into `specs/line-variance.md` section 7 and SKILL.md (bombers + the
+  shared-node caveat). Nothing flown yet - the two bombers have no records.
+
+## 2026-12-01 (the line's two dials: research variance and build cost)
+
+- **The knob is one dial with two independent readings, and the second is the racial
+  concept.** Written up at `STSA-Ship/specs/line-variance.md` and summarised in SKILL.md
+  section 1 ("Two dials: research variance and build cost"). Research bill = sticker techs;
+  build bill = `BaseCost` x `ProductionPace` x (1 + `ShipCostMod`), `BaseCost` being the
+  sum of mounted module `Cost` - hulls have no cost tag, so build cost is pure module
+  choice. The two do not move together, which is why one percentage cannot set both.
+- **Measured build bills for all 34 Klingon designs (module sum, before Naval Tradition
+  -20%): 78,498 total, against 130,691 research.** By band: G0-G2 3,336 / 5,450 = 0.61;
+  G3-G8b 4,993 / 18,390 = 0.27; G9-G11b 15,157 / 44,340 = 0.34; G12-G16 55,012 / 62,511
+  = **0.88**. The yard bill overtakes the lab bill at the top of the line, where capitals
+  are fielded. Extremes: Plasma Bird mk2 130 build on 2,880 research (0.05, a refit of
+  owned modules); Rook 1,071 on 820 (1.31, rich ship at a poor rung); Talon 8,703 on
+  5,100 (1.71); Warbringer 12,656 on 19,570 (0.65, 10,125 after the trait).
+- **The luxury is plate and engines, the concept is guns.** Build-bill split on our
+  capitals: Warbringer 54% plate / 19% power+engines / 25% weapons; Ironclad 38/29/29;
+  Hive 40% plate + 33% hangar; C9 Rampage 73% weapons. So posture is set by filler grade
+  and engine size first, by hardpoint count second.
+- **Postures, in theme words: Lean / House / Gilded** (under 0.5x, 0.5-1.0x, over 1.0x
+  the rung's research bill). Gilded is one showcase rung at the top, never a default; a
+  rung may never be research-detoured *and* build-gilded at once; and every rung keeps a
+  Lean variant, because with `DisableShipPicker` the AI fields the cheapest researchable
+  design - Lean is what it builds in numbers.
+- **The dial is the detune lever and it moves both ways**, which is why it is written in
+  story words rather than percentages: "too hard" = drop the stuck band one posture and
+  add a bridge design on the hull already owned; "too easy" = raise that band one posture
+  and add its second gun family. Never raise research cost to create difficulty - that
+  only lengthens the wait. Detune by posture, never by damage: a weaker ship is a cheaper
+  ship, not an unpowered or wrong-arc one.
+- **Dial A schedule by rung bill:** detour cap 50% of the rung's own bill and one node
+  under 2,000; 35% at 2,000-10,000; 25% and scheduled roles only at 10,000-30,000; zero
+  on the top two rungs. Detour = nodes no later design mounts (pure delay); bridge = nodes
+  the current or next design mounts, bought early on an owned hull (delay converted into
+  strength). Anti-jump: no rung over 2x the previous bill, and when the hull chain alone
+  breaks it the rung must be a complete ship on that hull.
+- **The Klingon line against the dials:** G2 1,010 -> G3 4,800 is the one real jump (D7
+  hull 4,400 before any gun); Rook 1,071 build at a 820 bill is the rich-ship-at-a-poor-
+  rung case; Talon 8,703 and Vanguard 7,887 are the Gilded pair, which makes G13b and G15
+  Lean; Hive costs 5,129 to build for one design on a 11,300 dead carrier branch; the
+  dead-end list (G1 360, G1a 600, G2 600, G4 530, G4b 820, G6 1,740, G8 2,000, G11a
+  11,300, G11b 2,150, G13b 2,501) *is* Dial A's bill, and G1's 360 is the bomb-bay gate
+  (`FigateEngines`), so the bomber rung is its zero-research fix. Bombers belong at G1-G3,
+  just above the combat ship of their rung in bill so the cheapest-bill picker does not
+  make them the default pick.
+
+## 2026-11-30 (design knobs: what we set, what the race sets)
+
+- **Ship production cost is empire-derived, not design-authored.** `ShipDesign.GetCost`
+  = sum of mounted module `Cost` x `ProductionPace` x (1 + `Traits.ShipCostMod`), with
+  platforms/stations x0.7; a `.design` can override the whole sum with `FixedCost=`
+  (only the Dyson Swarm Controller does). Trait values: Starfleet Standards **+25%**
+  (StarFleet), Naval Tradition -20% (Klingon, Dominion, Vulfen, Kulrathi, Draylok),
+  Forced Labour -25% (Cardassia), Drone Shipyards -30% (FreeBorg). Race data is the
+  mod's, not ours; the design-side lever is module choice and mass.
+- **The design set does the line focusing, because the switch is off.** With
+  `EnableShipTechLineFocusing: false` + `DisableShipPicker: true`, research runs
+  `UseShipTechProgression`: cheapest researchable design's non-hull techs, plus a hull
+  tech when a design has "only hull left" and the hull fits in `TotalPopBillion` turns;
+  designs more than one hull tech away are ignored. Ordering the design set (module
+  reuse, small bill steps, no single-use techs) is the only lever in play.
+- **Measured contrast (2026-11-30, throwaway `/tmp/technest.py`):** vanilla's 170
+  priceable Human designs are bought out of 68 techs with 16% of sticker spend off the
+  top ship's path. STSA's own Klingon folder is 95 designs of which only **22** are
+  priceable - 70 mount modules no Klingon tech unlocks (`Amplifier` x38,
+  `AdvAmplifier` x27, `CompositeAlloys*`, `Ceramic Armor*`, `Fighter_Shield`) and 3
+  use unlocked-nowhere hulls; those 22 touch 81 techs with 42% off the top ship's
+  path. Our 51 designs touch 68 techs with 53% off `KL Negh'Var Warbringer mk1`.
+- **Bombers are a free rung with expensive rules (2026-12-01):** `NuclearBombBay2x2` is gated
+  behind `FigateEngines` (360) with an empty `<Type>`, so every people gets bomb bays in era 1, and
+  the lockers come free with `SpaceWeapons`. Design discipline is the cost: a bare bay fires one
+  bomb (`Ordnance > 2` strict), 16 cheap 32-bay Maggots delivered 254 bombs vs 652 for 4 armoured
+  Neutron Mk2 (both ~0.20/credit), 8 Maggots only 4, and the armoured hull delivered 0 with
+  long-range buildings intact. Troop economics: on `packed`, 30 troops landed 23, injury took 115
+  of 300 HP, and the rest died killing one defender - bomb the garrison first. Our 51 Klingon
+  designs contain **no bomber-role ship** (22 corvette, 12 frigate, 6 capital, 6 cruiser, 3
+  battleship, 1 troopShip, 1 carrier).
+- **Off-path is a per-rung budget, not a line total (measured 2026-11-30 on our 51
+  Klingon designs, by bill):** rungs 1-25 spend 17,431 on new techs, 13,150 of it
+  off-flagship (75%); rungs 26-51 spend 106,871 with 32,400 off (30%); whole line
+  45,550/124,302 = 37%. Cumulative share peaks mid-line (13% at rung 5, 75% at rungs
+  25-26, 37% at the flagship) because the 16k-78k hull bills land late. Biggest single
+  detour is the carrier branch at rung 42 (Titans, Shuttlebay_5x9, BattleRaiders,
+  FighterTheory = 17,800) against neighbours of 21,601-32,621 - one rung's bill.
+  Six single-use techs total 18,400; `crusier_dock` 4,250 is an avoidable dead end.
+- **Line focusing on is a tie-breaker, not a rescue.** Flipping
+  `EnableShipTechLineFocusing` adds stickiness (`BestCombatShip` until buildable) and
+  `techRatio = researchDepth / techsResearched`, but at game start every design knows
+  the same few techs, so the ranking is by bill either way (same top six, and both
+  simulated modes reach the same ship for 75 techs / 119,790). The walk simulator is
+  approximate (no ±10% randomize, no weapon-tag weights), so read it as "no measured
+  difference", not "proven none".
+- Wrote both into SKILL.md section 1 ("Design knobs: what we set, what the race sets").
+
+## 2026-12-01 (StarFleet line planned, not built)
+
+- **Crew level is `Ship.Level` (0-10), and a bridge does not add to it.** Initial level
+  comes only from race data - `BonusFighterLevels` (fighter/corvette/drone),
+  `BaseShipLevel`, `RoleLevels[role-1]`, plus AI difficulty `ShipLevel` - and after that
+  only kills (`AddKill`, one equal-role kill ~ one level, scaled by `ExperienceMod`).
+  The level is worth a lot: aim is `(crew + Militaristic)^2 + TargetAccuracy` and error
+  is `max(baseError/(aim+5) - 16, 0)`, so a 2x6 photon (~1,140 base error) goes from an
+  error radius of ~87 at crew 0 to ~16 at crew 5 and 0 at crew 10; level 5 also unlocks
+  acceleration-predicting targeting. Turn +5%/level, repair +20%/level, tracking slots
+  `1 + TrackingPower + Level`.
+- **Command modules are fire control, not crew.** A powered one sets `HasCommand`
+  (without it engines are disabled); its `TargetAccuracy` defaults to `TargetTracking`,
+  so Cockpit 1x1 = +2, Bridge 2x2 = +6, CIC 4x4 = +10. Accuracy takes the max across
+  modules (no CIC stacking), tracking sums; the mod's `Astrometrics_3x3` is +18 tracking,
+  no accuracy. Bridge/CIC/Cockpit also repair 500/1,200/200 and count as a "bridge"
+  critical hit.
+- **Race crew-quality levers:** race XML `BaseShipLevel` (only Remnant 3),
+  `BonusFighterLevels`, `RoleLevels`, `ExperienceMod`; traits `Militaristic` (+1 aim,
+  not a level) and `Eagle Eyed` (`TargetingModifier 0.2`). Klingon/Cardassia/Romulan/
+  Vulfen have both, StarFleet neither. The only crew tech in the mod is `Ace Training`
+  (410): +2 fighter levels and +2 corvette/drone role levels, retroactive (+2 to owned
+  ships); a corvette built afterwards reads both, so it starts at +4. `ShipRoleLevels` and `Ship Experience Bonus` are understood by
+  `TechEntry` but unused, so a race-specific ace-pilot tech is a content addition.
+- **Federation line planned at `specs/federation-line-plan.md`: six hulls, fifteen
+  research steps, 75,291 total** (off 19,070 / def 22,880 / sup 2,960 / hull 30,381).
+  Plan only - no `.design` files, nothing flown (another rig run had the memory).
+  Hulls: Oberth 100 -> Miranda 480 -> Excelsior 1,380 -> Akira 4,880 -> Sovereign
+  11,380 -> Galaxy 23,881; Defiant, Intrepid, Constellation, Steamrunner and Nebula
+  skipped because a bigger hull sits at the same or lower reach.
+- **Findings that shape it:** `Fed_frigate_shealds` is FrigateModule-only (9,436
+  hp/cell but illegal on a capital); organic bioplates (18,810 hp/cell @4,260) beat
+  composite and crystal, and ablative ship plate (20,652 @19,330) is worse than
+  organic crystal (25,080 @9,360); 4x4 engines have zero legal origins below the
+  Sovereign and 3x3 none below the Akira; phasor beams are 15/45/90 degrees, so the
+  wide arcs come from the cannon family (90/180/360/180); the Galaxy hull chain is
+  19,001 through `Battleships_2` + `networked_Systems`.
+- The C10 theme is written into SKILL.md section 1, so the next session builds to it
+  instead of re-deriving it.
+- **Orion Syndicate is not playable.** Its race file is `<Faction>1</Faction>` plus
+  `IsPirateFaction=true` (as are Corsairs, Draugar, Remnant, Revoran and Unknown), so
+  `ResourceManager.LoadEmpires` files it under `MinorEmpires`; the race picker and the
+  opponent picker both iterate `MajorRaces` only. It has no `TraitSets` and borrows
+  `Human`'s diplomacy dialogs. In play it exists only as the pirate faction with the 13
+  ship slots named in its file (16: `PirateSlaver`, `PirateFighter`, `PirateFrigate`,
+  `PirateBase` and `PirateStation` in basic/improved/advanced, plus `PirateFlagShip`).
+- **Faction empires do not research at all - their progression is scripted.**
+  `Empire.Update` guards the whole research tick with `if (!IsFaction &&
+  !data.IsRebelFaction) Research.Update()`, and `EmpireAI.Update` runs the planners
+  (`RunResearchPlanner`, economy, expansion, diplomacy) only for non-factions. What a
+  faction gets instead: `Pirates.AdvanceInTech(level)` only bumps fuel cell / FTL drain /
+  salvage speed / `BaseShipLevel` (no techs), and `AdvanceInShips(level)` adds the named
+  improved `PirateFighter`/`Slaver`/`Frigate` at levels 5-7 and advanced at 8-10. The
+  ships themselves arrive through `Pirate*` goals (raid, base, station, flagship) - event
+  driven, never yard production. `FactionShipsWeCanBuild` also skips the tech gate
+  entirely: it adds every design whose `ShipStyle` matches `Traits.ShipType`. So an Orion
+  line would be a list of the 16 name slots, not a research ladder.
+- **No hull carries a description.** A `.hull` is `VisibleName`, `Role`, `Style`,
+  `Size` and slots - there is no text field to fill. Canon history therefore lives in
+  our docs: `specs/federation-line-plan.md` now has a "What canon says about these
+  names" section for the six plan hulls. The mod's `Role=` wins where canon disagrees
+  (Oberth is a science vessel, `corvette` here; Akira is a heavy cruiser, `battleship`).
+
+## 2026-12-01 (buys split three ways; G13a Bloodwing mk2; carriers capped by their wing)
+
+- **`line-groups.py` reports the module marginal in three baskets** - `buy off`,
+  `buy def`, `buy sup` - beside `new mod` (their sum) and the hull column. A node is
+  filed by the modules it unlocks, weighted by footprint, so `FighterTheory` is
+  support (a 12-cell bay) rather than offence (a 2-cell cannon), and PD weapons are
+  defence. Line totals: offence 44,100, defence 34,540, support 13,570 = 92,210.
+- **Every bought node carries the next group that mounts it** (`Heavy_Shields:1500>G10b`);
+  no arrow means dead end. It is the "is my pre-hull buy wasted" signal: the fix is
+  to move a later node forward, not to drop the module.
+- **G13a Bloodwing mk2 added at 25,310** (Fek'Lhr refit, `Advanced_Torpedos_mk2`
+  6,860): the `Cruisers_2` 4,000 hull dead end goes to 0 and the Talon's step falls
+  11,960 -> 5,100. Line still 130,691, now **32 groups / 34 designs**. Flown
+  1W 1D 0L - beats the mk1, draws the 25,870 Ironclad.
+- **Carrier upgrade measured and rejected.** `LLM-C9 Brood mk1` (C9 hull, Mk2
+  photons, crystal, cruiser wing) at key 46,030 with zero new research lost 0W 0D 4L
+  to the Talon and Rampage. The duel's `Carriers` block shows why: the 6x12
+  `crusier_dock`, `Shuttlebay_5x9` and `FighterBay` all launched the same
+  `D1 Raptor mk3` - 88k damage of ~10M, 727k taken. `MaximumHangarShipSize` and
+  `PermittedHangarRoles` are not what the launch resolves against. The wing *design*
+  does resolve (the spec's 4th column works for fighter-role craft), so a carrier
+  step needs a stronger Klingon wing design, not a bigger dock. Kept off-line in
+  `specs/wip/`.
+- Page rebuilt: 34 ships, 360 flights (`docs/klingon-line.html`).
+- **The line list is saved at `specs/klingon-line-groups.md`**, written by the new
+  `line-groups.py --md`: the 32-group table (three buys columns, dead-end, designs
+  and records) then one `### G...` block per group with its arrowed buys. Danny
+  wants it appended to as rungs are added, not reflowed.
+
+## 2026-11-30 (defensive increments and support vessels; 31 groups, 130,691)
+
+- **Three defensive steps now sit under the Sting: G0a Buckler 350
+  (`Energy_Shielding`, one 2x2 1KW cell), G0b Rampart 450 (laminate armour +
+  six free fighter shields), G0c Flak 520 (six `LaserCannon` interceptors).** All
+  three buy a node a later group already paid for (G10a, G2, G11b), so the total did
+  not move; the Sting was renumbered G0b -> **G0d** because a bottom insert cannot
+  sort in front of a letter already in use.
+- **Two support vessels added, and those are branches that do cost research:**
+  G1a Legion 1,100 (D10Riskadh troop transport, two assault bays + two barracks) and
+  G11a Hive 13,180 (C9 carrier: `crusier_dock` + four `FighterBay` +
+  `OrdnanceSupplyBay`). Total 118,291 -> **130,691 over 31 groups / 33 designs**
+  (module 92,210 + hull 38,481). Hive's fill is laminate on purpose: organic crystal
+  put its closure above 21,000 and in front of the line's own armour step.
+- **`line-groups.py` has two new columns**: `def sh/hp/pd` (shield power, armour hit
+  points, PD-tagged mounts, cells counted) and `supp cv/sup/trp` (hangar cells,
+  supply bays, troop bays/barracks). Placements are read from the `.design` lines and
+  the footprint is `w,h` with a comma, not `w x h` - parsing it as cells was the bug.
+- Flown both ways (`specs/support-def.txt`, tags `def-`, `sup-`): Buckler 2W 0D 0L,
+  Rampart 1W 0D 1L, Flak 0W 1D 1L, Legion 0W 0D 1L, Hive 0W 1D 0L vs the 4,780
+  Hammer with `hangar -/-/4` (the bays launch). The page is 33 ships / 355 flights.
+
 ## 2026-11-30 (LLM- naming rule; the after-action report is the ladder)
+
+- **The line is now 26 groups over 28 designs; total still 118,291.** Seven
+  intermediates added (`specs/layouts/`, `specs/gaps.txt`): G0b Sting 710 (D12Brel,
+  photon + cannon), G4b Rook 2,620 (SuQ'Jagh, MissileTurret), G8b Harrier 5,630
+  (D7, Advanced_Torpedos), G10a Sentinel 8,190 (D7, Heavy_Shields), G10c Aegis
+  10,760 (D7, canopy + armoured shield), G11b Warden 16,360 (Kron, kinetic
+  disruptor + tri + HPT1), G13c Vanguard 31,730 (Qeh'Ral, HPT Mk2). Each buys nodes
+  a later group needs, so nothing was added to the total.
+- **Records, flown both ways against the neighbouring groups** (tags `gap-`): Rook
+  1W 1L, Harrier 0W 2D, Sentinel 1W 1L, Warden 1W 1D, Vanguard 0W 2D, Aegis 0W 2L,
+  Sting 0W 2L. Aegis and Sting lose to their *cheaper* neighbour: a canopy on a
+  262-cell frigate is not worth 5,500 without guns, and one tube does not beat the
+  free B'rel. That is the honest shape of those two rungs, not a bug.
+- **`tools/line-groups.py` prints `ships` (was `n`), `dead-end` and win-draw-loss.**
+  dead-end = this group's marginal nodes that no later group uses, priced: G15
+  14,020 (autoturrets + Titans), G16 19,570 (Negh'Var hull + biomech armour), G13
+  4,000, G10 1,600. `--no-flights` skips the duel lookup; `aar.py` gained the same
+  dead-end column.
+- Gaps still wide, each one node family: G14->G15 6,420 (AutoTurretsMk3+Mk4),
+  G15->G16 4,150 (Negh'Var hull chain), G12->G13 2,460 (Fek'Lhr hull chain). Every
+  other gap is under 1,000 and is one or two techs.
 
 - **Every design an agent builds is named `LLM-...`** - the file name and the `Name=`
   field. The 21 line designs and the four E4 ships were renamed from `KL ...`; layouts,

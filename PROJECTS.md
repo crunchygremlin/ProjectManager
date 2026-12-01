@@ -1,10 +1,10 @@
 # Projects
 
-Generated 2026-12-01 00:23 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 00:34 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-11-29 | 2 | 66 | 2026-12-01 00:23 designs/LLM-D7 Bomber mk1.design |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 2 | 79 | 2026-12-01 00:34 specs/line-variance.md |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 3 | 0 | 2026-11-30 23:40 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
@@ -20,33 +20,40 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
-- 2026-12-01 00:23  designs/LLM-D7 Bomber mk1.design
-- 2026-12-01 00:23  designs/LLM-B'rel Bomber mk1.design
-- 2026-12-01 00:17  specs/layouts
-- 2026-12-01 00:07  specs/line-variance.md
 - 2026-11-30 22:11  specs/federation-line-plan.md
-- 2026-11-30 21:17  specs/klingon-line-groups.md
-- 2026-11-30 21:16  tools/line-groups.py
 - 2026-11-30 19:47  docs/klingon-line.html
 - 2026-11-30 19:47  docs/designs
 - 2026-11-30 19:45  specs/wip
+- 2026-11-30 19:45  specs/layouts/LLM-Fek'Lhr Bloodwing mk2.layout
 - 2026-11-30 19:45  specs/bloodwing2.txt
 - 2026-11-30 19:45  designs/LLM-Fek'Lhr Bloodwing mk2.design
 - 2026-11-30 19:01  specs/support-def.txt
+- 2026-11-30 19:01  specs/layouts/LLM-C9 Hive mk1.layout
 - 2026-11-30 19:01  designs/LLM-C9 Hive mk1.design
+- 2026-11-30 18:59  specs/layouts/LLM-D10Riskadh Legion mk1.layout
 - 2026-11-30 18:59  designs/LLM-D12 Rampart mk1.design
 - 2026-11-30 18:59  designs/LLM-D12 Flak mk1.design
 - 2026-11-30 18:59  designs/LLM-D10Riskadh Legion mk1.design
+- 2026-11-30 18:58  specs/layouts/LLM-D12 Rampart mk1.layout
+- 2026-11-30 18:58  specs/layouts/LLM-D12 Flak mk1.layout
+- 2026-11-30 18:58  specs/layouts/LLM-D12 Buckler mk1.layout
 - 2026-11-30 18:58  designs/LLM-D12 Buckler mk1.design
+- 2026-11-30 01:23  specs/layouts/LLM-D12 Sting mk1.layout
 - 2026-11-30 01:23  designs/LLM-D12 Sting mk1.design
 - 2026-11-30 01:22  tools/aar.py
 - 2026-11-30 01:22  specs/gaps.txt
+- 2026-11-30 01:21  specs/layouts/LLM-SuQ'Jagh Rook mk1.layout
+- 2026-11-30 01:21  specs/layouts/LLM-D7 Harrier mk1.layout
+- 2026-11-30 01:21  specs/layouts/LLM-D7 Aegis mk1.layout
 - 2026-11-30 01:21  designs/LLM-SuQ'Jagh Rook mk1.design
 - 2026-11-30 01:21  designs/LLM-D7 Harrier mk1.design
 - 2026-11-30 01:21  designs/LLM-D7 Aegis mk1.design
+- 2026-11-30 01:20  specs/layouts/LLM-D7 Sentinel mk1.layout
 - 2026-11-30 01:20  designs/LLM-Qeh'Ral Vanguard mk1.design
 - 2026-11-30 01:20  designs/LLM-Kron Warden mk1.design
 - 2026-11-30 01:20  designs/LLM-D7 Sentinel mk1.design
+- 2026-11-30 01:19  specs/layouts/LLM-Kron Warden mk1.layout
+- 2026-11-30 01:18  specs/layouts/LLM-Qeh'Ral Vanguard mk1.layout
 - 2026-11-30 01:17  tools/build-roster-page.py
 - 2026-11-30 01:17  specs/rung-line.txt
 - 2026-11-30 01:17  specs/qehral.txt
@@ -56,6 +63,12 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-30 01:17  specs/e4-ships.md
 - 2026-11-30 01:17  specs/c9-warblood.txt
 - 2026-11-30 01:17  designs/e4
+- 2026-11-30 01:14  specs/layouts/LLM-Qeh'Ral Iron Talon mk1.layout
+- 2026-11-30 01:14  specs/layouts/LLM-Qeh'Ral Ironclad mk1.layout
+- 2026-11-30 01:14  specs/layouts/LLM-Negh'Var Warbringer mk1.layout
+- 2026-11-30 01:14  specs/layouts/LLM-Fek'Lhr Bloodwing mk1.layout
+- 2026-11-30 01:14  specs/layouts/LLM-D7 Anvil mk1.layout
+- 2026-11-30 01:14  specs/layouts/LLM-C9 Warblood Rampage mk1.layout
 - 2026-11-30 01:14  designs/LLM-SuQ'Jagh Blaze mk1.design
 - 2026-11-30 01:14  designs/LLM-Riskadh Sabre mk1.design
 - 2026-11-30 01:14  designs/LLM-Qeh'Ral Iron Talon mk1.design
