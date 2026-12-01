@@ -993,6 +993,22 @@ still had 16 of them. Two rules follow:
   the hull chain alone reaches ~6,900 flow where the stock C9 has ~17,000, and 6 beams at
   `BeamPowerCostPerSecond` 700 is 4,200 of it. If a capital goes silent under fire, read
   the victim module list for reactor deaths before touching the battery.
+- **The filler plant is the power core, so price it before the hull is done.** One 1x1
+  swap moves the whole fit: `NuclearReactorSmall` 57 flow / 200 hp / radius 3,
+  `small_antimatter_reactor` 110 / 1,200 / radius 5 at `AntiMatter` (**3,950** through its
+  closure, not the 2,500 sticker), `Fusion Reactor` 2x2 410 / 1,400 / radius 4 at 450,
+  `AntiMatterReactor` 3x3 1,850 / 3,450 at the same 3,950, and `NuclearReactorMed` 2x2
+  280 / 800 / radius 2 which is **free**. Check the group key against its neighbour first:
+  on the Rampage the swap took the key 50,490 -> 54,440, which is 180 over the Warbringer's
+  54,260, so bill order now prints G15 after G16.
+
+**And check the hull can power what the loadout table asks for.** The Excelsior's nacelles
+are E at y20-26 and y35-40 with I only at y27-34, and a fission plant reaches 3.25 cells, so
+only the 2x2 origins at y24-25, y35-36 and y37-38 - three per column, six in all - can be
+lit. The plan's ten 2x2 engines were impossible; the thrust came from `CombatEngine_2x1`
+(44,800 each) in the two single rows still in reach. `shiplayout.py` says
+`no free cell within reach for ...` and refuses to write the design, which is the cheap
+version of this lesson.
 
 **And check that every gun can actually bear.** The Rampage's four `auto_turets_mk4` are
 7,000-range; an `Artillery` ship holds 12,600, so they had never fired a shot in any flight.

@@ -1,5 +1,37 @@
 # STSA-Ship
 
+## 2026-12-01 (published; C9 power core swapped; StarFleet G2 Halberd built and 6-0)
+
+- **Published**: `STSA-Ship` `787b9ee` and the hub `ea4cd09` are pushed; Pages serves the
+  evolved line, the Fed built/planned split and the 36-design pack.
+- **C9 power core: one 1x1 filler swap, `NuclearReactorSmall` -> `small_antimatter_reactor`**
+  (57 flow / 200 hp / radius 3 -> 110 / 300 store / 1,200 / radius 5). `AntiMatter` costs
+  **3,950 through its closure, not the 2,500 sticker**. Measured on the compiled design:
+  flow 6,875 -> 12,440, reactor hit pool 105,880 -> 210,880, build 7,520 -> 7,932, key
+  50,490 -> 54,440, rung stays 11,280. 4 flights `specs/c9-power.txt` tags `evo5-`: Talon
+  2-0 again (95/96 and 80/90), the stock C9 ahead on score one way (77%/61%) and killing the
+  command module the other. No flight ends with the guns dark any more (last-sample power
+  95k-163k). 54,440 is **180 over the Warbringer's 54,260**, so the bill-ordered table now
+  prints G15 after G16; labels are permanent, order is the bill's.
+- **Reactor options priced, cheapest first**: `NuclearReactorMed` 2x2 280 flow / 800 hp /
+  radius 2 is **free** (Energy); `Fusion Reactor` 2x2 410 / 1,400 / radius 4 is 450;
+  `small_antimatter_reactor` 1x1 110 / 1,200 / radius 5 and `AntiMatterReactor` 3x3 1,850 /
+  3,450 are both 3,950. Antimatter won on hp per cell, which was the actual failure mode.
+- **Excelsior Halberd (G2) built**: `designs/fed/`, rung 1,380, key 4,740, build 2,917,
+  427/450 cells (95% - the dark nacelle tips are unusable), **2.11 Gilded**. 18,308 dps, of
+  which 16,406 is six 1x3 photon tubes at 45 degrees. **6W 0D 0L** (`fed-halberd-`): destroyed
+  the D7 K'tinga (4,780) and its own Miranda Flak both ways, beat the SuQ'Jagh Blaze (1,280)
+  1W 1D - the draw is a 90 s timeout at 98% against the Blaze's 30%.
+- **Two Fed layout findings**: `Phasor_Beam_mk1` is **3 dps** (15 damage / 5 s, 15 degrees,
+  6,600 range), so the plan's four-beam loadout would have been 12 dps for 16 cells - two
+  are mounted as a deposit on the mk2/mk3. And the Excelsior nacelle is E at y20-26 and
+  y35-40 with I only at y27-34, so with a radius-3 plant only the 2x2 origins y24-25,
+  y35-36 and y37-38 are powerable: **six 2x2 engines is the ceiling**, not the ten the
+  loadout table asked for. Thrust came from 2x1 `CombatEngine_2x1` in y26/y37: 365,100 and
+  0.94M warp instead of 245k / 2.8M.
+- Line total is now **135,021 over 33 groups**; `docs/lines.html` (5 built / 10 planned Fed
+  steps), `docs/klingon-line.html` (35 ships, 340 flights) and the pack are regenerated.
+
 ## 2026-12-01 (the two losers evolved into winners; StarFleet's first four rungs built)
 
 - **Sentinel 0W 4L -> 2W 2L, and it is a different ship.** The lean carried one tri-tube;
