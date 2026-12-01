@@ -2,6 +2,34 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-01 (UTC) — defenders
+
+- Read the garrison rules for the planet harness. **Military buildings are unique per planet**
+  (`Building.Unique` default true, `OnBuildingComplete` refuses a second copy of the same `BID`),
+  so a legal planet has at most one Bunker / Gun Emplacement / Heavy Autocannon / Ion Cannon /
+  Military Outpost / Planetary Shield / Planet Fortification / Colony Shield / launch pad /
+  System Defence Torpedo / Cloud Peak. A tile holds **one troop per empire** (`IsTileFree`), and
+  combat buildings block troops, so 35 tiles minus 12 buildings = 23 defenders. Buildings need a
+  habitable tile (`CanPlaceBuildingHere`); the dummy planet rolls 9, `habitable=` overrides it
+  (Terran_29 rolls 50–80 % = 18–28 of 35).
+- Presets fixed to legal sets; new `outpost` (2 buildings, 2 troops), `battalion` (6 buildings,
+  18 troops, 20 habitable), `packed` (12 buildings incl. Torpedo/Cloud Peak/pads, 1900 shield,
+  28 habitable, 23 troops). `garrison`/`defended`/`full` no longer stack Gun Emplacements.
+- Harness: per-sample `buildingStates`/`troopStates` (only on change), `buildingHp`, `invadeInjure`,
+  `defenderShips`/`attackerShips`; new `habitable=`, `troop=`, `invade=`, `invadeSeconds=`;
+  landing probe lands Player troops via `Troop.TryLandTroop` and keeps simulating. 14 flights in
+  `combat-data/planet-defense-scenarios.txt`, `PASS planet`, 116 s wall (~7 400 sim-s).
+- Findings: **long-range buildings are the bomber killer** — packed minus Torpedo/Cloud Peak/pads:
+  8 bombers all survive 300 s, 1 307 bombs, shield 1900→646; packed with them: 8/8 dead by t≈132 s,
+  16 reach 405 shield then die, 32 break the shield at t≈84 s and wipe the 3.35 B colony at t≈87 s
+  with 29/32 still flying. Garrison **launches 18 of its 23 troops at the bombers** when the shield
+  crosses 25 % (`TryLaunchTroopsVsBombers`), and they die in space. Bombs kill troops (24 militia
+  gone in 600 s) while buildings lose only ~15 % HP. Landing: 30 troops → 23 tiles, 300→185 HP from
+  `TotalInvadeInjure` 5, all dead, 1 defender lost. One bomber still wipes a 2 B outpost in 300 s.
+- Game-code change: `AssaultBombers` null-guards `Universe.Notifications` (same headless NRE class
+  as `WipeOutColony`). Still no RNG seed seam and no empire AI (launch pads buy nothing).
+  Details in `combat-data/BOMBER-SCENARIOS.md` §11.
+
 ## 2026-11-30
 
 - Bomber/planet test plan written to `combat-data/BOMBER-SCENARIOS.md` (untracked, plan only, no

@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-11-30 21:31 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-11-30 22:31 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-11-29 | 2 | 62 | 2026-11-30 21:17 specs/klingon-line-groups.md |
+| `~/Code/STSA-Ship` | main | 2026-11-29 | 2 | 63 | 2026-11-30 22:11 specs/federation-line-plan.md |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 0 | 0 | 2026-11-30 20:54 skill/SKILL.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 18 | 612 | 2026-11-30 21:31 combat-data/BOMBER-SCENARIOS.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 19 | 612 | 2026-11-30 22:30 combat-data/BOMBER-SCENARIOS.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -20,6 +20,7 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
+- 2026-11-30 22:11  specs/federation-line-plan.md
 - 2026-11-30 21:17  specs/klingon-line-groups.md
 - 2026-11-30 21:16  tools/line-groups.py
 - 2026-11-30 19:47  docs/klingon-line.html
@@ -150,8 +151,9 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-11-30 21:29  UnitTests/Planets/PlanetScenarioTests.cs
-- 2026-11-30 21:27  game/StarDrive
+- 2026-11-30 22:24  Ship_Game/Commands/Goals/AssaultBombers.cs
+- 2026-11-30 22:24  game/StarDrive
+- 2026-11-30 22:19  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-11-30 21:26  Ship_Game/Universe/SolarBodies/GeodeticManager.cs
 - 2026-11-30 21:26  Ship_Game/Ships/CombatTelemetry.cs
 - 2026-11-30 21:23  Ship_Game/Universe/SolarBodies/Planet/Planet.cs
