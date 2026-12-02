@@ -471,9 +471,26 @@ reported **168,000 thrust and MaxSTLSpeed 61.5** where the Excelsior reads 365,1
 Fix it in `shiplayout.py` with a `PowerConduit` trunk before authoring the Akira, Sovereign
 or Galaxy - the same detached-nacelle geometry appears on all three.
 
+**Cardassia (C3).** The gunboat that arrives with more tubes than it should. Forced Labour
+(-25% build) plus a free corvette hull means the line fields more hulls than anyone; the
+race has both Militaristic and Eagle Eyed, so massed 45-degree torpedoes land at bills
+where a beam ship would miss. Torpedoes first (`Car_PhotonTorpedoMk1` 560, Mk2 2x3 5,273,
+`Car_HeavyPhotonTorpedoMk1/2`, `torpedo_bomb_mk1` 2x5 11,250), disruptors second
+(`Car_DisruptorCannonMk1-3`, the 3x8 `Car_DisruptorBeamMk3`), free `LaserBeamTurret2x2`
+as filler. Shields are race-specific (`Car_frigate_shealds`, `Car_advanced_crusier_sheaild`,
+`Car_ArmoredShield4x4`, `Car_CanopyShield`). **No free armour**: the generic
+`SteelArmorSmall`/`PlaSteelArmorSmall` are dead for Cardassia and the cheapest live plate is
+`Car_Ceramic_Armor_Small` at **1,550**, so a 0-rung hull is either under the yard's 75%
+floor or skinned in `PowerSolar` - the Dagger is the solar version and loses everything.
+`LLM-Kimal Javelin mk1` (rung 560, 100 cells, 14,289 dps in six tubes) went 8-0 in four
+matchups. Stance `ShortRange` on tubes, `Artillery` from the 90/180-degree heavy battery.
+Two more traps: `Hull:` must be the HullName **tag** (`Cardassia/Car_Kimal`, not
+`Cardassian/Car_Kimal` - the path compiles and then the game refuses it), and `Name=` must
+equal the file name or the arena cannot find the template.
+
 The other clusters still need their themes written before their lines are built: C1
-Cordrazine, C2 Corsair, C3 Cardassia, C4 Dominion, C5 FreeBorg, C7 Orion, C8 Remnant, C9
-Romulan, C11 vulcan. `designs/fed/` is the only line outside the Klingon one, and every
+Cordrazine, C2 Corsair, C4 Dominion, C5 FreeBorg, C7 Orion, C8 Remnant, C9 Romulan, C11
+vulcan. `designs/fed/` is the only line outside the Klingon one, and every
 Fed line label lives in `line-groups.py LABELS` beside the Klingon ones (keys are
 module-only, so the Miranda Flak's 3,210 prints after the Halberd's 3,030).
 

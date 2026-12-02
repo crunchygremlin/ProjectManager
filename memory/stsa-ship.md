@@ -1,5 +1,25 @@
 # STSA-Ship
 
+## 2026-12-01 (Cardassia started: free solar corvette, 4-0 torpedo boat)
+
+- **Cardassia is the third line** (`designs/car/`, `specs/cardassia-line-plan.md`, tags
+  `car-`). Theme: a cheap torpedo gunboat - Forced Labour -25% build, Militaristic +
+  Eagle Eyed aim, `Car_PhotonTorpedoMk1` (560, 1x4, 2,382 dps, 45 degrees) as the family.
+- **No free armour for Cardassia**: `SteelArmorSmall` and `PlaSteelArmorSmall` are DEAD
+  for it; the cheapest live plate is `Car_Ceramic_Armor_Small` at 1,550. So the 0-rung
+  Dagger is skinned in `PowerSolar` (fills all 44 cells, powers the ship, almost no hp)
+  and lost all 6 flights; it is a floor, not a ship.
+- **`LLM-Kimal Javelin mk1`** (rung 560, 100/100 cells, build 596): six 1x4 tubes =
+  14,289 dps at 45 degrees, **8W 0D 0L in 4 matchups** - the free B'rel, D12 Flak (520),
+  D12 Sting (710) and the Dagger. The bow-tip tube positions (x2, x9) cannot be powered,
+  so the columns sit at x3-4 and x7-8.
+- **`Hull:` is the HullName tag, not the path**: `Cardassian/Car_Kimal` resolves as a path
+  and compiles, then the arena aborts with `Warning: Hull=... does not exist`. The tag is
+  `Cardassia/Car_Kimal`. Same for the Dagger. A mismatched `Name=`/file name fails the
+  same way (`Failed to find ship template`).
+- **`line-groups.py` now labels per race** (`--race` picks from `LABEL_SETS`); the old
+  dict stays as the Klingon default. Cardassia: 0 = C0 DAGGER, 920 = C1 JAVELIN.
+
 ## 2026-12-01 (StarFleet's Excelsior block built and flown; plates and arrays win)
 
 - **Five refits built on the Halberd's 427/450 cells**, all 0-error compiles, all in
