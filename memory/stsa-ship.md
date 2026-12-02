@@ -1,5 +1,26 @@
 # STSA-Ship
 
+## 2026-12-01 (Bomber with the fleet's warships: 8 -> 40-48 bombs, all on the shield)
+
+- **Answer:** a bomber arriving with the fleet's orbiting warships (`escort=`, the
+  `Fleet.OrbitWhileTroopsLand` order) delivers **five to six times** what one going in
+  alone does. `LLM-D7 Bomber mk1` vs `packed`, seed 41600, 600 s: **8** bombs alone,
+  **40** with 4x `LLM-D7 K'tinga mk1`, **48** with `LLM-C9 Warblood Rampage mk1` + 2
+  K'tinga. Three runs per arm gave identical numbers. Specs
+  `specs/stsa-planet-fleet-{alone,k4,mixb}.txt`, table in `specs/stsa-planet.md`.
+- **The mechanism is passes, not bays.** Alone the bomber drops one volley at 5.6 s
+  and never re-enters orbit (engines shot: `velocityMax` 1,356 -> 266, `AwaitingOrders`
+  at 1,078 units). Escorted it closes to 662, drops 5-6 volleys to 42.7 s and leaves
+  at 25-31% hull with a live bay and 112-128 ordnance: the limit has moved from the
+  bays to the bomber's own survival.
+- **Still nothing reaches the city:** every bomb is a shield hit (0 aimed, 0 building
+  damage), shield low 1,858-1,892 of 1,900, full again by 180-240 s. 48 bombs cost a
+  peak of ~42 shield against 600 s of recharge (120).
+- **Rig lesson - one arm per spec.** The interleaved 6-line version gave 8/52/24 twice
+  over: identical repeats, but the same K'tinga escort scored 52 at slot 1 and 24 at
+  slot 4. The planet's turns use `SeededRandom(index+1+steps)`, so an arm's line number
+  changes the fight; A/B comparisons need one line per spec, run separately.
+
 ## 2026-12-01 (Cardassia started: free solar corvette, 4-0 torpedo boat)
 
 - **Cardassia is the third line** (`designs/car/`, `specs/cardassia-line-plan.md`, tags

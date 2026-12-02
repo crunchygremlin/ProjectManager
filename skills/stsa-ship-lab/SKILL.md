@@ -680,10 +680,13 @@ Four traps, each of which reads as a design fault:
 - **Use the install's Content, not the vanilla tree.** The installs already carry
   STSA hulls, modules, weapons, races and 2,171 designs merged into `game/Content`,
   and the vanilla runner reads that without activating anything.
-- **Quote within a batch.** `seed=` pins the planet, not the universe: the same seed
-  on a 2-line and a 4-line spec gives different runs. Put the arms in one file, and
-  use the overrides (`dock=0;money=0`, `escort=`, `spawnat=`, `holdorbitals=1`) to
-  isolate them; the working spec is `specs/stsa-planet.txt`.
+- **One arm per spec for an A/B.** `seed=` pins the planet, not the universe: the
+  planet's turns run on `SeededRandom(index+1+steps)` and the scenario's position
+  follows its line number, so the slot an arm sits in changes its run (two identical
+  arms in one batch gave the same bombs but `ordnanceMax` 22 vs 44). Put each arm
+  alone in a one-line spec so both run at index 0; use the overrides (`dock=0;money=0`,
+  `escort=`, `spawnat=`, `holdorbitals=1`) to isolate them. Many-arm specs
+  (`specs/stsa-planet.txt`) are for exploration, not A/B deltas.
 
 First read (2026-12-01, `specs/stsa-planet.md`): `LLM-D7 Bomber mk1` (8 bays, 208
 ordnance) drops **98 bombs** on an undefended world - its whole 104-bomb magazine -
@@ -696,6 +699,15 @@ hit points. The first volley lands at 5.5 s from ~4,700 units, so `InOrbit` is a
 flag and not a radius test; `ShortRange` and `Artillery` gave the same first-bomb
 time. A defended world recharges 1 shield per 5 s, so a packing below ~12 bombs/min
 never moves the shield at all.
+
+One more flight (2026-12-01, `specs/stsa-planet-fleet-*.txt`, one arm per spec): the
+same bomber alone vs with the fleet's orbiting warships (`escort=`, what
+`Fleet.OrbitWhileTroopsLand` orders) delivered **8 / 40 / 48 bombs** - alone, with
+four K'tinga frigates, with the C9 battleship and two frigates. The escort buys
+passes, not bays: the bomber makes 5-6 volleys instead of 1 and still flees at
+25-31% hull with a live bay and a full locker. All of it lands on the shield (every
+bomb a shield hit, shield back to 1,900 by 180-240 s), so on a shielded world the
+extra delivery still does not reach the city.
 
 Two warnings on the numbers. Two *identical* arms in one batch still differ (8 bombs
 each, but `ordnanceMax` 22 vs 44): `seed=` pins the planet, not the universe, so
