@@ -1,5 +1,32 @@
 # STSA-Ship
 
+## 2026-12-02 (G4 Sovereign Vanguard: the 180-degree battery closes the Lance's ceiling)
+
+- **Built:** `LLM-Sovereign Vanguard mk1`, 1,096/1,096 cells, 0 compile errors, build 8,350,
+  rung 11,380, key 47,840 (group key 35,440 module-only, label `G4 SOVEREIGN VANGUARD` added to
+  `FED_LABELS`). Eight 3x8 `Fed_HeavyPhotonTorpedo_Mk2` (180 degrees, 11,000 range) - four across
+  the bow tip at y2-9 and two per rim at y10-17 - seven 3x6 canopy blocks plus a keel block, four
+  3x3 360-degree arrays, nine `EnergyPDHeavy` (512 PD against the Lance's 132). 70,637 dps,
+  coverage bow 70.6k / fwd45 70.6k / beam 70.3k.
+- **Flown** (`specs/sovereign-vanguard.txt`, tags `sov-`, 10 flights, 90 s, 4 installs): **4W 4D 2L**.
+  2-0 over the C9 Rampage (96.2/66.8, 97.0/65.4), the ship that took the Lance 2-0; 2-0 over the
+  Fek'Lhr Bloodwing mk2 (99.8/60.1); draws against the Lance (~100/98.7) and the 8,703 Iron Talon
+  (100/98.3); 0-2 to the 23,881 Negh'Var Warbringer (83.1/98.6).
+- **The 4x4 nacelle engine does not light, and that is a hull fact.** The Sovereign has 41 legal
+  `WarpEngine_4x4` origins and six 4x4 slots per nacelle, but a nacelle's only plant site is the I
+  band at y51-54: a radius-5 `small_antimatter_reactor` lights about five rows and a `BosonTransmiter`
+  relay three, while a 4x4 block fills the whole 4-wide column and leaves no room for a relay run.
+  Two per nacelle light, not six. The Akira's shape works: 3x3 engines at x1-3 with a relay column at
+  x4 - four `WarpEngine_3x3` and four `CapEngines` per nacelle, 1.34M thrust, every cell lit.
+- **The line moved:** G4's step is **12,360** (5,860 heavy Mk2 + 6,500 `Titans`), not the planned
+  14,360 - `CapitalEngines` was already paid at the Spear, which mounts `CapEngines`. The built total
+  to G4 is 47,840; the plan's 15-step figure is now 72,041 with the two unbuilt steps still estimates.
+- **Bomber read from the main lab's data:** PD II (reach 1,650, 900 shield) is the crossover, and
+  above it the answer is bomb bays on battleship-class hulls - the vanilla 20-bay arm wiped a PD II
+  world in 355 s and 40 bays in 198 s, where a 32-bay bomber wing left the shield floor at 262. The
+  Vanguard already carries **3,200 ordnance = 1,600 bombs**, about 15x a D7's magazine, so a 4-bay
+  fit (24 cells, 22 credits) needs no lockers at all - the C9 Bombardier precedent. Not built yet.
+
 ## 2026-12-02 (what the `Bombard` order costs the line)
 
 - Vanilla's own bomb hull answers the same question at PD II: `Alliance-Class Mk Ia Hvy Assault`

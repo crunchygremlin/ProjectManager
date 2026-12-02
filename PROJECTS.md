@@ -1,11 +1,11 @@
 # Projects
 
-Generated 2026-12-01 23:44 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 23:48 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 2 | 2026-12-01 23:44 specs/layouts/LLM-Sovereign Vanguard mk1.layout |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-01 | 0 | 0 | 2026-12-01 23:44 state.html |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 23:47 specs/federation-line-plan.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-01 | 0 | 0 | 2026-12-01 23:47 skill/SKILL.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
@@ -17,11 +17,6 @@ Generated 2026-12-01 23:44 by `projects.sh`. Refresh after a session: `~/Code/pr
 
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
-
-### ~/Code/STSA-Ship
-
-- 2026-12-01 23:44  specs/layouts/LLM-Sovereign Vanguard mk1.layout
-- 2026-12-01 23:44  designs/fed/LLM-Sovereign Vanguard mk1.design
 
 ### ~/Code/era-explorer
 

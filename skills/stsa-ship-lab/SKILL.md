@@ -539,6 +539,25 @@ for a weapon the armoury prices at 9 dps (56 damage / 6 s). The Lance carries no
 heavy photon node alone (2,860, not the plan's 4,110). Check `--fits` before pricing a
 beam into a line.
 
+**The Sovereign is built, and it beats the ships that beat the Lance (2026-12-02).**
+`LLM-Sovereign Vanguard mk1` (1,096 cells, 0 errors, build 8,350, rung 11,380, line key
+47,840) mounts eight 3x8 `Fed_HeavyPhotonTorpedo_Mk2` (180°, 11,000) - four across the bow
+tip at y2-9, two per rim at y10-17 - behind seven 3x6 canopy blocks and a keel block. Ten
+flights at 90 s: **2-0 over the C9 Rampage** (96/67, 97/65), the ship that had taken the
+Lance 2-0, and **2-0 over the Fek'Lhr Bloodwing mk2** (99.8/60); draws against the Lance
+and the 8,703 Iron Talon at ~100/98; 0-2 to the 23,881 Negh'Var Warbringer (83/98). Spec
+`specs/sovereign-vanguard.txt`, tags `sov-`. Eight 3x3 360° arrays do not fit once the rake
+is down, so the hull carries four arrays and nine `EnergyPDHeavy` (512 PD).
+
+**A 4x4 engine does not light on a nacelle, whatever `--fits` says.** The Sovereign has 41
+legal `WarpEngine_4x4` origins and six 4x4 slots per nacelle, but a nacelle's only plant
+site is the I band at y51-54: a radius-5 `small_antimatter_reactor` lights about five rows
+and a `BosonTransmiter` relay three, and a 4x4 block fills the whole 4-wide column so no
+relay run fits beside it. Two 4x4 per nacelle light, not six. Use the Akira shape - 3x3
+engines at x1-3, relay column at x4 - which fills and lights every cell: four
+`WarpEngine_3x3` and four `CapEngines` per nacelle, 1.34M thrust. Run the reach arithmetic
+before believing a fit count.
+
 **Cardassia (C3).** The gunboat that arrives with more tubes than it should. Forced Labour
 (-25% build) plus a free corvette hull means the line fields more hulls than anyone; the
 race has both Militaristic and Eagle Eyed, so massed 45-degree torpedoes land at bills
