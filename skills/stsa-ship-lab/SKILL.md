@@ -729,7 +729,13 @@ four K'tinga frigates, with the C9 battleship and two frigates. The escort buys
 passes, not bays: the bomber makes 5-6 volleys instead of 1 and still flees at
 25-31% hull with a live bay and a full locker. All of it lands on the shield (every
 bomb a shield hit, shield back to 1,900 by 180-240 s), so on a shielded world the
-extra delivery still does not reach the city.
+extra delivery still does not reach the city. The payload is why: stock
+`NuclearBomb.xml` is `DamageAmount 0` / `BombHardDamage 1`, so a bomb takes exactly
+**1 point** off a colony shield - 48 bombs could not empty even a 100-point shield
+(floor 58, `specs/stsa-planet-dmg-sh100.txt`), while the `packed` shield is 1,900.
+With the shield buildings removed, 61 bombs made 32 aimed hits for **4 hp of 143
+buildings** and killed 0.91 B people (`specs/stsa-planet-dmg-noshield.txt`): bombing
+is a population weapon, never a way to open a developed colony.
 
 Two warnings on the numbers. Two *identical* arms in one batch still differ (8 bombs
 each, but `ordnanceMax` 22 vs 44): `seed=` pins the planet, not the universe, so

@@ -1,5 +1,29 @@
 # STSA-Ship
 
+## 2026-12-01 (a bomb is 1 damage: no bomber can strip a colony's shield)
+
+- **The payload, not the bomb count, is the ceiling.** Stock
+  `Content/Weapons/Bombs/NuclearBomb.xml` (identical in `/mnt/fire/StarDrive/game/Content`)
+  is `DamageAmount 0`, `BombHardDamage 1`, `BombTroopDamage 1`,
+  `BombPopulationKillPerHit .025`; `GeodeticManager.DropBomb` subtracts exactly
+  `BombHardDamageMax` from the planetary shield, and unshielded `OrbitalDrop`
+  spends that 1 on tile and building (10-95% roll vs `Defense`).
+- **`packed`'s 1,900 shield is three buildings**: Planetary Shield 600 +
+  Planet Fortification 1,000 + Colony Shield 300. A real colony, not a test number.
+- **Measured** (`specs/stsa-planet-dmg-{sh100,noshield}.txt`, C9 + 2 K'tinga escort,
+  `seed=41600`, 600 s, both `PASS planet`): with `shield=100` the same 48 bombs gave
+  **0 aimed hits** and the shield never left 58-100; with the shield buildings removed,
+  61 bombs gave 32 aimed hits for **4 hp of 143 building hp** and killed 0.91 B people
+  (2.16 -> 1.25 B).
+- **The fleet's rate is under the recharge.** 1 per 5 s turn = 0.2 bombs/s to break
+  even; the best arm delivered 48 in 600 s = 0.08/s, so its shield would never reach 0
+  however long it flew. Breaking 1,900 takes ~1,900 bombs; 208 ordnance at 2/bomb =
+  **104 bombs a sortie**, 5% of that shield.
+- **For the line:** escort work on a planet is survival, not siege; bombing pays
+  against unshielded outposts and population only, and a captured colony comes from
+  troops. Written up in `STSA-Ship/specs/stsa-planet.md` ("What a bomb is actually
+  worth") and the skill's planet section.
+
 ## 2026-12-02 (Akira unblocked by a relay; Spear beats the Klingons at its bill)
 
 - **The Akira blocker was the wrong module.** `BosonTransmiter` is already in the
