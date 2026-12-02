@@ -17,6 +17,11 @@
   the wall is the rules. The D7 carries 104 bombs/hull vs the stock Neutron's 169 (vanilla
   needs ~6 hulls at PD II, D7 ~9) but lands first bomb at 5.6 s vs 28.9 s (outside the 25 s
   `BombingLeadTurns`) and survives PD III at 128 bays where the Neutron wing is wiped.
+- **Bombs on the line, same PD II world** (`specs/bb-shield-{2,4,8}.txt`): 2 Bombardiers
+  (8 bays) 1 120 bombs, shield 0 at 543 s, not wiped; 4 (16 bays) 1 107, shield 0 at 263 s,
+  **wiped 302 s, 4/4 alive**; 8 (32 bays) 1 090, shield 0 at 141 s, wiped 162 s. The 4 D7
+  (32 bays) never reached the ground. Delivery is the bay rate (1.9/3.8/7.3 a second); every C9
+  ended at ~6 500 of 7 076 ordnance. Working fit: 4 hulls at PD II, 8 at PD III, never one.
 - Written up: `specs/stsa-planet.md` (new section), `combat-data/BOMBER-SCENARIOS.md` §19,
   `~/Code/skills/stsa-ship-lab/SKILL.md` bomber section, vanilla half in
   `~/Code/stardrive-ship-lab` (`skill/SKILL.md`, `combat-data/arena-tech-*.txt`).

@@ -350,6 +350,13 @@ carries 169 a hull but lands its first bomb at 28.9 s against the D7's 5.6 s and
 III's long-range fire). Do not plan a 32-bay run against PD II+; above 1 650 treat bombs as a
 128-bay shield-stripping wave, not a siege. Flights: `specs/stsa-tech-*.txt`, data `/tmp/tech-stsa`.
 
+That is also why bombs belong on line hulls once the shield bill appears: against the same PD II
+world, **4 Bombardiers (16 bays) wiped it at 302 s where 4 D7 (32 bays) never reached the ground**,
+and 2 hulls (8 bays) broke the shield at 543 s with no time left. Delivery is the bay rate (1.9 /
+3.8 / 7.3 bombs a second at 8 / 16 / 32 bays) and the torpedo magazine never binds - each C9 ended
+at ~6 500 of 7 076 ordnance. The working fit is 4 hulls at PD II and 8 at PD III, never one.
+Specs `specs/bb-shield-{2,4,8}.txt`.
+
 This is also where troop ships stop paying. Measured on `packed` (23 defenders): 30 troops land
 23, `TotalInvadeInjure` 5 takes 115 of their 300 HP on touchdown, and the remainder die killing
 one defender. Bombs are what buy that landing - they wipe the garrison (24 militia gone in 600 s)
