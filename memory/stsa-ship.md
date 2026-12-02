@@ -1,5 +1,33 @@
 # STSA-Ship
 
+## 2026-12-02 (G3a Akira Lance: the heavy battery is a bearing upgrade)
+
+- **The build:** `LLM-Akira Lance mk1` = the Spear's 642-cell layout with eight 2x6
+  `Fed_PhotonTorpedo_Mk2` swapped for six 3x6 `Fed_HeavyPhotonTorpedo_Mk1` (90 degrees,
+  10,000 range), `Combat: Artillery`. Three heavies per rim is the geometric maximum:
+  two side by side at y6-11, one in the narrowing band at y12-17. 0 errors, 642/642,
+  build 4,554 (Spear 5,061), rung 10,700, key 34,460.
+- **No beam, and that is a hard constraint.** `Phasor_Beam_mk3` (3x8, 90) has legal
+  origins only in the bow triangle; the one 3-wide x 8-tall run, x10-12 y0-7, is the
+  canopy wall. Mounting it costs a `Fed_CanopyShield` (100,556 hp) for **9 dps**
+  (56 damage / 6 s). So the Lance carries no beam, `beam_wepons_mk2`/`mk3` (1,250) are
+  bought by nothing, and the G3a marginal is 2,860 (heavy photon node) not the plan's
+  4,110; line total 75,291 -> 74,041. `line-groups.py` key for the group: **29,580**
+  (module-only), label `G3a AKIRA LANCE` added to `FED_LABELS`.
+- **The trade:** heavy 264 dps/cell vs Mk2 505, so bow dps 51.0k -> 31.0k, but the
+  coverage line's fwd45 goes 2.5k -> 31.0k and range 8,000 -> 10,000. Nominal dps is
+  the wrong metric at this rung; bearing is.
+- **Flown** (`specs/akira-lance.txt`, tags `lan-`, 10 flights, both ways, 90 s, 4
+  installs): 4W 3D 3L. 2-0 over the Kron Warhammer (4,540) at 99.9/47.6 and 100/20.2
+  and 2-0 over the C9 Hive (5,129) at 100/78.0 and 100/72.1; 2 draws vs the Spear at
+  ~100/98; 2L to the 7,932 C9 Rampage (54%/65%) and 1D 1L to the 8,703 Iron Talon.
+  Ceiling ~1.7x its own bill; that gap is the Sovereign's job.
+- **A 3M-hp hull cannot be killed by a 51k-dps battery in 90 s.** The Spear-vs-Lance
+  pair ends at ~100% both ways, so a head-to-head between two full-plate Akira refits
+  says nothing about which gun is better - only that neither is a downgrade.
+- **Power holds:** 308 modules, every one `Powered=True`, plant still charged at the
+  end; the relay rows from the Spear carry over unchanged.
+
 ## 2026-12-02 (bombs on the line: 4 bays on a battleship beat the bomber wing)
 
 - **The question:** a warship with a few bombs "assists" - how much, and does enough of

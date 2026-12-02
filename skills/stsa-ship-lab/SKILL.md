@@ -445,11 +445,12 @@ and is thin on purpose. Stance: `ShortRange` while the battery is 45° photons, 
 closes once and volleys, it does not attack-run. The full line, its six hulls and every
 step's cost are at `specs/federation-line-plan.md`.
 
-**StarFleet's first eleven rungs exist (2026-12-02)** - the Oberth, Miranda, the whole
-Excelsior block and the Akira, in `designs/fed/` and `specs/layouts/`: Cutter (210), Sabre
-(560), Bulwark and Flak (both 660), then Halberd, Rampart, Aegis, Sentinel, Shield and
-Phalanx on the same 450-cell hull at rungs 1,380 / 4,260 / 4,260 / 4,260 / 5,200 / 10,700,
-and the 642-cell Akira Spear at 10,700. Price them with
+**StarFleet's first twelve rungs exist (2026-12-02)** - the Oberth, Miranda, the whole
+Excelsior block and both Akira refits, in `designs/fed/` and `specs/layouts/`: Cutter
+(210), Sabre (560), Bulwark and Flak (both 660), then Halberd, Rampart, Aegis, Sentinel,
+Shield and Phalanx on the same 450-cell hull at rungs 1,380 / 4,260 / 4,260 / 4,260 /
+5,200 / 10,700, and the two 642-cell Akiras - Spear (8 x 2x6 Mk2 photon) and Lance
+(6 x 3x6 heavy photon) - at 10,700. Price them with
 `design-bill.py --race StarFleet` - on the default `--race Klingon` every Fed module reads
 DEAD and every rung 0. The Sabre beat the Klingon Flak (520) and Sting (710) 2-0 both ways
 at 100% health; the Bulwark and Flak each took the Sabre 2-0; the Cutter split with the
@@ -493,6 +494,24 @@ takes over - Bloodwing mk1 beats the Halberd 2-0, mk2 holds the Shield to a draw
 loss, and the Kron Warden beats the Aegis and Sentinel while only drawing the Phalanx.
 **The Akira Spear breaks it**: 2-0 over the Kron Warhammer and the C9 Hive at 100% health,
 and two draws with the Phalanx. Tables in `specs/federation-line-plan.md`.
+
+**The Akira Lance is a bearing upgrade, not a damage one (2026-12-02, tags `lan-`).**
+Six 3x6 `Fed_HeavyPhotonTorpedo_Mk1` replace the Spear's eight 2x6 Mk2 rake on the same
+642-cell hull - three per rim is all the rim holds. The heavy is 264 dps/cell against the
+Mk2's 505, so nominal bow dps falls 51.0k -> 31.0k, but the compile's coverage line goes
+**fwd45 2.5k -> 31.0k** and range 8,000 -> 10,000: it is the battery that still bears when
+the target is not dead ahead. Flown, it draws the Spear twice at ~100% (a 3M-hp hull
+tank is bigger than either battery in 90 s), beats the 4,540 Warhammer and 5,129 Hive 2-0
+each at 100%, and loses to the 7,932 C9 Rampage and the 8,703 Iron Talon - ceiling ~1.7x
+the bill, which is the Sovereign's job.
+
+**A 3x8 beam does not fit an Akira, and the beam is 9 dps.** `Phasor_Beam_mk3` is 3x8 at
+90 degrees and `--fits` puts its only legal origins in the bow triangle; the one 3-wide
+by 8-tall run is the canopy wall, so mounting it costs a 100,556-hp `Fed_CanopyShield`
+for a weapon the armoury prices at 9 dps (56 damage / 6 s). The Lance carries no beam and
+`beam_wepons_mk2`/`mk3` (1,250) are bought by nothing: its group's real marginal is the
+heavy photon node alone (2,860, not the plan's 4,110). Check `--fits` before pricing a
+beam into a line.
 
 **Cardassia (C3).** The gunboat that arrives with more tubes than it should. Forced Labour
 (-25% build) plus a free corvette hull means the line fields more hulls than anyone; the
