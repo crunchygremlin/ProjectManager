@@ -1,5 +1,26 @@
 # STSA-Ship
 
+## 2026-12-02 (defence-tech gate: a 32-bay wing dies at PlanetaryDefenseII)
+
+- **The ladder:** same planet, only the buildings that tech unlocks, `bare` preset +
+  `buildings=`, `level=4;habitable=28;troops=23;money=0;dock=0`, `seed=41700`, 600 s,
+  4 x `LLM-D7 Bomber mk1` = 32 bays (8 = 64, 16 = 128 at PD II/III). Specs
+  `specs/stsa-tech-t{0..4}.txt`, `specs/stsa-tech-t{3,4}-{8,16}.txt`, data `/tmp/tech-stsa`.
+- **Crossover is `PlanetaryDefenseII` (reach 1 650, 900 shield).** PD 0/150: wiped 34-35 s.
+  PD I (300): shield 0 at 59 s, killed 2.19 B people, 1 building. PD II (900): 407 bombs,
+  shield floor 507, **zero aimed hits**; 128 bays (1 097 bombs) wipes it at 56 s. PD III
+  (1 900): 32 bays floor 1 521, 128 bays floor 322 and ends 426, magazines empty, 16/16 alive.
+- **Law:** one bomb = one shield point, regen 1 per 5 s, so a wing needs
+  `shieldMax + 0.2 x seconds` bombs against `bays x 104` (D7). PD I ~314, PD II ~914,
+  PD III ~1 915 - the measured floors match. Tech raises the bill, bays raise the supply.
+- **Mod vs vanilla:** the 7 military building XMLs and the 3 PD techs are byte-identical, so
+  the wall is the rules. The D7 carries 104 bombs/hull vs the stock Neutron's 169 (vanilla
+  needs ~6 hulls at PD II, D7 ~9) but lands first bomb at 5.6 s vs 28.9 s (outside the 25 s
+  `BombingLeadTurns`) and survives PD III at 128 bays where the Neutron wing is wiped.
+- Written up: `specs/stsa-planet.md` (new section), `combat-data/BOMBER-SCENARIOS.md` §19,
+  `~/Code/skills/stsa-ship-lab/SKILL.md` bomber section, vanilla half in
+  `~/Code/stardrive-ship-lab` (`skill/SKILL.md`, `combat-data/arena-tech-*.txt`).
+
 ## 2026-12-02 (G3a Akira Lance: the heavy battery is a bearing upgrade)
 
 - **The build:** `LLM-Akira Lance mk1` = the Spear's 642-cell layout with eight 2x6

@@ -9,6 +9,48 @@ Static GitHub Pages, served straight from `main` (`.nojekyll` present). Pages:
 `instrumentation.html`, plus generated payloads in `skill/`, `ships/`, `scripts/`
 and `instrumentation/`.
 
+## 2026-12-02 (defence-tech gate: 32 bays stops paying at PlanetaryDefenseII)
+
+The planet's defence buildings are a **tech threshold** - `PlanetaryDefenseI` 650 -> 300 shield,
+`II` 1 650 -> 900, `III` 3 850 -> 1 900 plus System Defence Torpedo and Cloud Peak - so the
+ladder was flown from the attacker's side: `bare` preset + `buildings=` (only what the tech
+unlocks), `level=4;habitable=28;troops=23;money=0;dock=0`, `seed=41700`, 600 s, one arm per spec,
+4 x `Neutron Bomber Mk2` = 32 bays (8 = 64, 16 = 128 at PD II/III). Specs `combat-data/arena-tech-*.txt` (published as `scripts/specs/arena-tech-*.txt`),
+data `/tmp/tech-vanilla`; `t3` repeated exactly (660 bombs).
+
+- wiped in 56 s / 54 s at PD 0 / `Military`; PD I (300): shield down at 79 s, wiped at 97 s.
+- **PD II (900): 660 bombs, floor 262, zero ground hits, 0/4 alive.** 64 bays break it and wipe
+  at 116 s; 128 bays at 80 s.
+- **PD III (1 900): 8 bombs and dead at 17 s** (long-range buildings), 134 at 64 bays, 959 at
+  128 bays with all 16 dead - the wing dies before it can spend the magazine.
+- **Law:** a wing needs `shieldMax + 0.2 x seconds` bombs (1 bomb = 1 shield, regen 1 per 5 s)
+  against `bays x 169`. PD I ~314, PD II ~922 (6 hulls), PD III ~1 916 (12 hulls on paper).
+- **Stock bomber arrives at 28.9 s**, outside the 25 s `BombingLeadTurns`; the STSA D7 at 5.6 s.
+  Buildings and techs are byte-identical between installs, so only the hull differs.
+- Written up: `skill/SKILL.md` (new subsection after the planetary-defence gate) and
+  `combat-data/BOMBER-SCENARIOS.md` §19; STSA half in `~/Code/STSA-Ship/specs/stsa-planet.md`.
+
+## 2026-12-01 (fleet knobs: stance, leash, tactic, difficulty)
+
+`combat-data/FLEET-SCENARIOS.md` has a **Knobs** section and two spec files
+(`planet-fleet-knobs.txt`, `planet-fleet-knobs2.txt`, plus `planet-fleet-knobs3.txt` for the
+seed-777 recheck). New harness overrides in `UnitTests/Planets/PlanetScenarioTests.cs`:
+`stance=`, `fleetstance=`, `tactic=`, `orders=`, `difficulty=`, and every line must pin `seed=`.
+
+**Found: a requisitioned AI fleet starts with `OrdersRadius = 0` on every slot.**
+`AutoArrange -> SetAIDefaultTactics` reads `AverageFleetAttributes`, which only `Fleet.Update`
+fills, so a brand-new fleet writes 0 and never repairs it; the tactic presets can't either
+(`ChangeNodeWeight` only writes at ≈0.5).
+
+**What helps (two seeds, flight-a lineup):** `fleetstance=Artillery` and a leash ≥20k each cost the
+attackers one more ship and lose no fleet hull (fleet Artillery stays 5,254 out; 5k/10k leash do
+nothing - the formation sits ~6.7k out, 20k pulls it to 1,359). `stance=Artillery` on the attackers
+keeps 3/4 alive by not closing. Tactic weights are inert until step 3 dispatch; Insane adds nothing
+because no wing is ever filled (`center`/`screen` only, 30 fleet-ships). Reach flip (attackers hold
+13k vs a Hellstorm fleet at 9k): forcing Artillery on the short-reach side killed one fewer attacker
+and lost a ship. **Artillery belongs to the longer-reach side, ShortRange to the side that must
+close.**
+
 ## 2026-12-02 (bombs on the line: §18 - a battleship's 4 bays replace the bomber wing)
 
 New **§18** in `combat-data/BOMBER-SCENARIOS.md`, flown in the STSA install but against the same

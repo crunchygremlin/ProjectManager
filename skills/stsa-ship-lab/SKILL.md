@@ -339,6 +339,17 @@ So: never a bare bay (one small locker per bay, or one large per four bays); pla
 ship flees; and choose wave or magazine-converter by role - the wave eats long-range fire, the
 armoured hull converts its magazine after. One token bomber in a rung does nothing.
 
+**The tech gate: `PlanetaryDefenseII` (reach 1 650) is where bombers stop paying.** A 32-bay wing
+(4 D7) wipes a colony at PD I (300 shield, broken at 59 s) and does **nothing** at PD II (900:
+407 bombs, shield floor 507, zero ground hits); at PD III (1 900) a 32-bay wing reaches only 1 521
+and a 128-bay one 1 593, 322 points short, with every magazine empty. The arithmetic is one bomb
+per shield point plus 1 recharge per 5 s: a wing needs `shieldMax + 0.2 × seconds` bombs against
+`bays × 104`, so PD I costs ~314, PD II ~914, PD III ~1 915, and each tier quadruples the hulls a
+world costs. Same wall in vanilla (identical building XMLs and tech costs; the stock Neutron
+carries 169 a hull but lands its first bomb at 28.9 s against the D7's 5.6 s and is wiped by PD
+III's long-range fire). Do not plan a 32-bay run against PD II+; above 1 650 treat bombs as a
+128-bay shield-stripping wave, not a siege. Flights: `specs/stsa-tech-*.txt`, data `/tmp/tech-stsa`.
+
 This is also where troop ships stop paying. Measured on `packed` (23 defenders): 30 troops land
 23, `TotalInvadeInjure` 5 takes 115 of their 300 HP on touchdown, and the remainder die killing
 one defender. Bombs are what buy that landing - they wipe the garrison (24 militia gone in 600 s)

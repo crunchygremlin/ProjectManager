@@ -1,32 +1,22 @@
 # Projects
 
-Generated 2026-12-01 22:50 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 23:05 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-01 | 4 | 3 | 2026-12-01 22:50 tools/build-lines-page.py |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-01 | 0 | 0 | 2026-12-01 22:43 skill/SKILL.md |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 23:05 specs/stsa-planet.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-01 | 0 | 0 | 2026-12-01 23:05 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 23 | 615 | 2026-12-01 22:49 combat-data/planet-fleet-knobs.txt |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 23 | 617 | 2026-12-01 23:05 combat-data/skills/llm-ship-construction/SKILL.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
 
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
-
-### ~/Code/STSA-Ship
-
-- 2026-12-01 22:50  tools/build-lines-page.py
-- 2026-12-01 22:50  specs/federation-line-plan.md
-- 2026-12-01 22:50  docs/lines.html
-- 2026-12-01 22:49  tools/line-groups.py
-- 2026-12-01 22:46  specs/akira-lance.txt
-- 2026-12-01 22:45  specs/layouts/LLM-Akira Lance mk1.layout
-- 2026-12-01 22:45  designs/fed/LLM-Akira Lance mk1.design
 
 ### ~/Code/era-explorer
 
@@ -89,8 +79,10 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-01 22:46  UnitTests/Planets/PlanetScenarioTests.cs
-- 2026-12-01 22:43  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-01 23:05  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-01 23:02  blackbox-planet.log.old
+- 2026-12-01 23:02  blackbox-planet.log
+- 2026-12-01 22:54  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-01 22:39  game/Content/ShipDesigns/Prototypes/LLM Owl Freighter.design
 - 2026-12-01 21:27  UnitTests/Ships/FreighterCargoTests.cs
 - 2026-12-01 21:18  UnitTests/StarDriveTest.cs
