@@ -1,37 +1,22 @@
 # Projects
 
-Generated 2026-12-01 21:15 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 21:21 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-01 | 3 | 9 | 2026-12-01 21:15 stardrives/stardrive4/prefix/user.reg |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 21:21 docs/lines.html |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 4 | 0 | 2026-12-01 20:56 skill/SKILL.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 22 | 613 | 2026-12-01 20:55 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 23 | 614 | 2026-12-01 21:21 combat-data/cargo-m8-20261202-052103.json |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
 
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
-
-### ~/Code/STSA-Ship
-
-- 2026-12-01 21:15  specs/stsa-planet.txt
-- 2026-12-01 21:15  specs/stsa-planet.md
-- 2026-12-01 21:14  specs/layouts/LLM-Akira Spear mk1.layout
-- 2026-12-01 21:14  specs/fed-vs-klingon.txt
-- 2026-12-01 21:14  designs/fed/LLM-Akira Spear mk1.design
-- 2026-12-01 21:13  tools/shiplayout.py
-- 2026-12-01 21:13  specs/stsa-planet-fleet-mixb.txt
-- 2026-12-01 21:13  specs/stsa-planet-fleet-k4.txt
-- 2026-12-01 21:13  specs/stsa-planet-fleet-alone.txt
-- 2026-12-01 21:12  specs/wip/akira-relay.txt
-- 2026-12-01 21:12  specs/wip/akira-power2.layout
-- 2026-12-01 21:12  designs/wip/LLM-Akira Relay Probe mk1.design
 
 ### ~/Code/stardrive-ship-lab
 
@@ -101,11 +86,14 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-12-01 21:20  UnitTests/Ships/FreighterCargoTests.cs
+- 2026-12-01 21:18  UnitTests/StarDriveTest.cs
+- 2026-12-01 21:18  UnitTests/SDUnitTests.csproj
+- 2026-12-01 21:18  game/StarDrive
 - 2026-12-01 20:55  combat-data/skills/llm-ship-construction/SKILL.md
 - 2026-12-01 01:17  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-01 01:14  game/Content/ShipDesigns/Human/Military/Sweeper mk4-f.design
 - 2026-11-30 22:44  Ship_Game/Universe/SolarBodies/PlanetTypes.cs
-- 2026-11-30 22:44  game/StarDrive
 - 2026-11-30 22:41  Ship_Game/Universe/UniverseState.cs
 - 2026-11-30 22:41  Ship_Game/Universe/SolarBodies/SolarSystemBody.cs
 - 2026-11-30 22:41  Ship_Game/Empire.cs
@@ -113,7 +101,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-30 21:26  Ship_Game/Universe/SolarBodies/GeodeticManager.cs
 - 2026-11-30 21:26  Ship_Game/Ships/CombatTelemetry.cs
 - 2026-11-30 21:23  Ship_Game/Universe/SolarBodies/Planet/Planet.cs
-- 2026-11-30 21:19  UnitTests/SDUnitTests.csproj
 - 2026-11-30 21:19  Ship_Game/Bomb.cs
 - 2026-11-30 21:17  Ship_Game/AI/ShipAI/ShipAI.Combat.cs
 - 2026-11-29 14:38  UnitTests/StarDriveTestContext.cs

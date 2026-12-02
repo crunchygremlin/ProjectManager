@@ -1,5 +1,45 @@
 # STSA-Ship
 
+## 2026-12-02 (Akira unblocked by a relay; Spear beats the Klingons at its bill)
+
+- **The Akira blocker was the wrong module.** `BosonTransmiter` is already in the
+  content: 1x1 `PowerPlant`, **`Restrictions IOE`**, **`PowerRadius 4`**, 10 draw, 8
+  build, "carries power across a ship" - and the mod's own `Akira mk3.design` puts six
+  down its nacelles. It is a *wireless* relay: it may stand on an engine cell and light
+  a column no reactor can reach, and **relays light each other**, so a chain carries power
+  the length of a nacelle. `shiplayout.py` now solves the lit set as a fixed point
+  (`power_lit()`, used by `dark_modules()`) and places a relay where no plant reaches;
+  relays show up in `plumbing:` and are priced in the design.
+- **Verified in the arena, not just the model** (`specs/wip/akira-power2.layout`, tags
+  `akirarelay-`): a solar-fed relay on one nacelle and a **four-relay chain** on the
+  other gave **every module `Powered=True`**, thrust 1,148,800 exactly as the model
+  summed it, `MaxSTLSpeed` 383.8 - against the old probe's 168,000 / 61.5 (engines dark).
+- **`LLM-Akira Spear mk1`** (G3, `designs/fed/`, layout `specs/layouts/`, 642/642 cells,
+  0 errors): 8x `Fed_PhotonTorpedo_Mk2` down the rims, 6x 360-degree arrays, 6x
+  `EnergyPDHeavy`, 2 canopy forward, seventeen 1KW cells, bioplates, **6x `WarpEngine_3x3`
+  + 4x `CapEngines`** (5 slots a side, a relay row between each). 50,972 dps, 1,002,200
+  thrust, build 5,061, rung 10,700, **0.64 House**.
+- **Power draw is its own trap, and the canopy is the culprit.** The first flight of the
+  finished ship dealt **zero damage** with `Power` at 0: flow 2,601 against a 5,189 draw,
+  of which **3,600 was four `Fed_CanopyShield` at 900 each**. Fix: rear canopy pair -> 1KW
+  cells, and the plant -> `small_antimatter_reactor` (110 flow / 300 store per cell, 3,950
+  of research behind it). Flow 7,476 / store 20,100 / draw 3,834, plant full at the end of
+  every flight. Same swap the C9 Rampage needed.
+- **Fed vs Klingon at matched build bill, 32 flights** (`specs/fed-vs-klingon.txt`, tags
+  `fkv-`, 90 s, both directions): Cutter 0W1D3L; **Sabre 0-4, Bulwark 0-2, Flak 0W1D1L to
+  the D7 Sentinel/Anvil** (its old 4-0 was against corvettes); Halberd and Rampart **2-0
+  over the D7 K'tinga**; Bloodwing mk1 2-0 over the Halberd, Bloodwing mk2 holds the Shield
+  to a draw and a loss; Warden beats Aegis and Sentinel and only draws the Phalanx; **Spear
+  2-0 over the Kron Warhammer (4,540) and the C9 Hive (5,129) at 100% health** and two
+  draws with the Phalanx.
+- **Tally caveat:** the duel's `Ship.HealthPercent` is not the final health (the Spear's
+  reads 1.0 while its last sample is 0.82), so score from `Samples[-1]`, not the ship
+  block - `aar.py`'s per-design hp column can read high for the winning side.
+- Docs: `specs/federation-line-plan.md` (Spear row + relay/power/ladder sections),
+  `specs/line-variance.md` §7.3, `docs/lines.html` (11 of 15 Fed steps built),
+  `line-groups.py` label `26720: G3 AKIRA SPEAR`, `build-lines-page.py` now reads
+  `fkv-` flights.
+
 ## 2026-12-01 (Bomber with the fleet's warships: 8 -> 40-48 bombs, all on the shield)
 
 - **Answer:** a bomber arriving with the fleet's orbiting warships (`escort=`, the

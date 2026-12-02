@@ -444,10 +444,11 @@ and is thin on purpose. Stance: `ShortRange` while the battery is 45° photons, 
 closes once and volleys, it does not attack-run. The full line, its six hulls and every
 step's cost are at `specs/federation-line-plan.md`.
 
-**StarFleet's first ten rungs exist (2026-12-01)** - the Oberth, Miranda and the whole
-Excelsior block, in `designs/fed/` and `specs/layouts/`: Cutter (210), Sabre (560), Bulwark
-and Flak (both 660), then Halberd, Rampart, Aegis, Sentinel, Shield and Phalanx on the same
-450-cell hull at rungs 1,380 / 4,260 / 4,260 / 4,260 / 5,200 / 10,700. Price them with
+**StarFleet's first eleven rungs exist (2026-12-02)** - the Oberth, Miranda, the whole
+Excelsior block and the Akira, in `designs/fed/` and `specs/layouts/`: Cutter (210), Sabre
+(560), Bulwark and Flak (both 660), then Halberd, Rampart, Aegis, Sentinel, Shield and
+Phalanx on the same 450-cell hull at rungs 1,380 / 4,260 / 4,260 / 4,260 / 5,200 / 10,700,
+and the 642-cell Akira Spear at 10,700. Price them with
 `design-bill.py --race StarFleet` - on the default `--race Klingon` every Fed module reads
 DEAD and every rung 0. The Sabre beat the Klingon Flak (520) and Sting (710) 2-0 both ways
 at 100% health; the Bulwark and Flak each took the Sabre 2-0; the Cutter split with the
@@ -463,13 +464,34 @@ the exception: its 6x6 wall costs two arrays and two interceptors, draws the Shi
 loses to the 21,310 Bloodwing - a gate to the Akira, not a combat step. Build bills stay
 3,368-3,850 while research runs 4,260 -> 10,700, so the Fed dial is the lab, not the yard.
 
-**The line stops at the Excelsior for a packer reason.** The Akira's nacelles are 3-wide E
-columns (x0-2, x21-23, y18-38) separated from the saucer by two empty columns; a 1x1 plant
-must stand on a hull cell and plumbing needs one within 3.25 of a mount's origin, so no
-nacelle engine can be lit. A probe (`specs/wip/akira-power.layout`, tags `akiraprobe-`)
-reported **168,000 thrust and MaxSTLSpeed 61.5** where the Excelsior reads 365,100 / 93.9.
-Fix it in `shiplayout.py` with a `PowerConduit` trunk before authoring the Akira, Sovereign
-or Galaxy - the same detached-nacelle geometry appears on all three.
+**A detached nacelle needs a relay, and `BosonTransmiter` is that relay.** The Akira's
+nacelles are 3-wide E columns (x0-2, x21-23, y18-38) cut off from the saucer by empty
+cells, and a plant cannot stand on E - but `BosonTransmiter` is a 1x1 `PowerPlant` with
+**`Restrictions IOE`** and **`PowerRadius 4`**, so it stands on an engine cell and carries
+power in, and **relays light each other** so a chain runs the length of a nacelle. The
+mod's own `Akira mk3.design` does exactly this. `shiplayout.py` now solves the lit set as
+a fixed point (`power_lit()`) and places relays where no plant reaches - an arena probe
+with a four-relay chain reports every module `Powered=True` and the thrust the model
+predicted. Do not skip a hull for detached engines: check `--fits` and give each column a
+relay row.
+
+**Power draw is a design constraint, and the canopy is the expensive one.** The Spear's
+first finished flight did **zero damage** with `Power` at 0: flow 2,601 against a 5,189
+draw, of which 3,600 was four `Fed_CanopyShield` at **900 each**. Fix by making the
+non-forward wall 1KW cells (12,665 hp for 45) and by filling with
+`small_antimatter_reactor` (110 flow / 300 store for one cell) instead of
+`NuclearReactorSmall` (57 / 100). Budget `sum(PowerDraw)` against `PowerFlowMax` before
+flying: a Phalanx-class surplus is ~700, the Spear's is ~3,600.
+
+**The Fed-vs-Klingon ladder, matched build bill (2026-12-02, tags `fkv-`).** Fed ships
+are cheap in the lab and dear in the yard, and it shows once the opponent is a frigate:
+the Miranda Sabre loses both ways to the D7 Sentinel and Anvil (its 4-0 was against
+corvettes), and Cutter/Bulwark/Flak lose too. The Halberd and Rampart are the first Fed
+ships to beat a same-bill Klingon (2-0 over the D7 K'tinga), then the Kron/Bloodwing wall
+takes over - Bloodwing mk1 beats the Halberd 2-0, mk2 holds the Shield to a draw and a
+loss, and the Kron Warden beats the Aegis and Sentinel while only drawing the Phalanx.
+**The Akira Spear breaks it**: 2-0 over the Kron Warhammer and the C9 Hive at 100% health,
+and two draws with the Phalanx. Tables in `specs/federation-line-plan.md`.
 
 **Cardassia (C3).** The gunboat that arrives with more tubes than it should. Forced Labour
 (-25% build) plus a free corvette hull means the line fields more hulls than anyone; the
@@ -732,8 +754,10 @@ Three traps, all of which make a design that looks fine and fights for nothing:
   two `PowerConduit`s strung along row 6. `stsa-pack.py` lays no conduits and lights
   mounts with 1x1 plants, and the E block has only a few neighbouring hull cells -
   so a big engine count leaves most of them `WARN unpowered` and the ship does 60
-  speed instead of 342. Four engines is what a small hull powers that way; anything
-  faster needs a conduit trunk in the packer.
+  speed instead of 342. `BosonTransmiter` (1x1, `IOE`, radius 4, relays chain) is the
+  answer for a detached or deep E column - `shiplayout.py` places them automatically
+  since 2026-12-02 - and `small_antimatter_reactor` is the 1x1 plant to fill with when
+  flow, not radius, is the shortfall.
 
 ### Build from a `.layout`, not from a placement list
 
