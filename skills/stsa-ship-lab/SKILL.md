@@ -332,6 +332,7 @@ What it costs is design discipline:
 | 16 cheap Maggots (32 bays) vs 4 Neutron Mk2 (32 bays) | 254 vs **652** bombs, both 0.20-0.21 per credit |
 | 8 Maggots | **4 bombs** - below the saturation threshold, dead by t=120 s |
 | armoured hull, long-range buildings kept | **0 bombs**; both survivors flee at ~40% health, magazines full |
+| 4 bays + 2 lockers on the line battleship (32 bays over 8 hulls) | **2,091 bombs, shield 1,900 -> 0, colony wiped, 8/8 alive**; the same 32 bays as 4 dedicated D7 bombers = 389 bombs, all dead by 80 s |
 
 So: never a bare bay (one small locker per bay, or one large per four bays); plate to stay above
 ~60% health, because `SelectTargetTile` hits at `(85 + level) x HealthPercent` and below 40% the
@@ -741,6 +742,20 @@ open a developed colony. That is the low end of a curve the vanilla lab already 
 (floor 405), and 32 wiped the colony at ~87 s
 (`/mnt/fire/StarDrive/combat-data/BOMBER-SCENARIOS.md` §10.1) - read the lab's numbers
 before flying a new payload arm; this one only confirms the mod inherits them.
+
+**Bombs belong on the line hull once it has torpedoes (2026-12-02).** A spin-off of the C9 —
+4 x `NuclearBombBay2x2` + 2 x `OrdnanceLocker` in the port wing band, nothing removed: 24 of
+1,124 cells, 22 credits, rung unchanged, bomb surface 1.4 % so `Role` stays `battleship` — broke
+`packed`'s 1,900 shield and wiped the colony with 8 hulls, **2,091 bombs, 8/8 at full health**.
+The same 32 bays on 4 `LLM-D7 Bomber mk1` delivered 389 and all died by 80 s. The reason is the
+magazine: `OrdinanceMax` is 7,076 (2 heavy photon x 500 + 4 tri-torpedo x 1,000 + 4 turret x 450 +
+260 lockers + 16), because `baseOrdnanceMax` sums every module's `OrdinanceCapacity` into one pool
+that the bays spend from — a torpedo battleship carries 27x a bomber's locker load for free. One
+hull alone is worse than none (54 bombs, dead at 63 %, while the unarmed control lived), because
+`Bombard` pulls it out of the line; the fit is a squadron weapon. It arrives at 14.0 s against the
+D7's 5.6 s, so it never fits the 25 s lead, and the shield still has to break before any bomb
+touches ground. Layout `specs/layouts/LLM-C9 Warblood Bombardier mk1.layout`; flights
+`specs/bbombs-*.txt`; write-up `BOMBER-SCENARIOS.md` §18.
 
 Two warnings on the numbers. Two *identical* arms in one batch still differ (8 bombs
 each, but `ordnanceMax` 22 vs 44): `seed=` pins the planet, not the universe, so

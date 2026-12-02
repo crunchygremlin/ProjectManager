@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-01 22:34 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 22:45 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 22:33 specs/stsa-planet.md |
-| `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 4 | 0 | 2026-12-01 21:30 skill/SKILL.md |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 1 | 8 | 2026-12-01 22:45 specs/stsa-planet.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-01 | 0 | 0 | 2026-12-01 22:43 skill/SKILL.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 23 | 614 | 2026-12-01 22:33 combat-data/BOMBER-SCENARIOS.md |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 23 | 615 | 2026-12-01 22:45 combat-data/BOMBER-SCENARIOS.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -18,12 +18,17 @@ Generated 2026-12-01 22:34 by `projects.sh`. Refresh after a session: `~/Code/pr
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
 
-### ~/Code/stardrive-ship-lab
+### ~/Code/STSA-Ship
 
-- 2026-12-01 21:30  skill/SKILL.md
-- 2026-12-01 21:30  skill.html
-- 2026-12-01 21:30  index.html
-- 2026-12-01 20:56  build-site.py
+- 2026-12-01 22:45  specs/stsa-planet.md
+- 2026-12-01 22:45  specs/layouts/LLM-Akira Lance mk1.layout
+- 2026-12-01 22:42  specs/bbombs-base.txt
+- 2026-12-01 22:42  specs/bbombs-8.txt
+- 2026-12-01 22:42  specs/bbombs-8noshield.txt
+- 2026-12-01 22:42  specs/bbombs-8d7.txt
+- 2026-12-01 22:42  specs/bbombs-1.txt
+- 2026-12-01 22:42  designs/LLM-C9 Warblood Bombardier mk1.design
+- 2026-12-01 22:41  specs/layouts/LLM-C9 Warblood Bombardier mk1.layout
 
 ### ~/Code/era-explorer
 
@@ -86,8 +91,9 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-01 21:32  UnitTests/Planets/PlanetScenarioTests.cs
-- 2026-12-01 21:30  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-01 22:45  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-12-01 22:43  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-01 22:39  game/Content/ShipDesigns/Prototypes/LLM Owl Freighter.design
 - 2026-12-01 21:27  UnitTests/Ships/FreighterCargoTests.cs
 - 2026-12-01 21:18  UnitTests/StarDriveTest.cs
 - 2026-12-01 21:18  UnitTests/SDUnitTests.csproj

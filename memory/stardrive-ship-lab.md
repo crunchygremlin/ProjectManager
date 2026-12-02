@@ -9,6 +9,23 @@ Static GitHub Pages, served straight from `main` (`.nojekyll` present). Pages:
 `instrumentation.html`, plus generated payloads in `skill/`, `ships/`, `scripts/`
 and `instrumentation/`.
 
+## 2026-12-02 (bombs on the line: §18 - a battleship's 4 bays replace the bomber wing)
+
+New **§18** in `combat-data/BOMBER-SCENARIOS.md`, flown in the STSA install but against the same
+rules: `LLM-C9 Warblood Bombardier mk1` (the C9 battleship + 4 bays + 2 lockers, 24 of 1,124
+cells, `Role` still `battleship`) on `packed`, seed 41600, one arm per spec. **8 hulls / 32 bays:
+2,091 bombs, shield 1,900 -> 0, colony wiped at 290 s, 8/8 at full health.** The same 32 bays on 4
+dedicated D7 bombers: 389 bombs, all dead by 80 s; 4 Neutron Mk2 (§13.3) 652, 16 Maggots 254. One
+hull alone is worse than none (54 bombs, dead) and the unarmed control fires 0.
+
+The mechanism is the finding: `OrdinanceMax` on that hull is **7,076** because
+`ShipDesign_Stats.baseOrdnanceMax` sums every module's `OrdinanceCapacity` - 2 heavy photon (500)
++ 4 tri-torpedo (1,000) + 4 turrets (450) + lockers - into one pool that `DropBombsAtGoal` spends.
+A torpedo battleship already carries 27x a bomber's locker load, so the bomb fit is 22 credits and
+does not run dry (2,091 bombs = 7.4 % of the eight ships' pool). Caveat: the harness bombards with
+every attacker; a real fleet pulls a `HasBombs` ship into `Bombard` and it leaves the line alone
+(§16.9).
+
 ## 2026-12-01 (the bomb question was already answered here; the recharge prose was not)
 
 **Read `combat-data/BOMBER-SCENARIOS.md` before flying a payload arm.** It already had the law (§1:
@@ -45,14 +62,49 @@ for the new file. Importers need `Food.Percent = 0` - a dummy colony with fertil
 itself until then, which made the first run look fed with zero freighters.
 
 Measured (3 systems x 2 colonies, 5 x 150-food stores, 100 turns of 5 s, farm 40/turn, 1 B
-colonies): L (174 hold) 4 ships deliver 1,120 and keep all stores fed from turn 25; 8 deliver 1,165
-with all 5 at cap; 12 M (39 hold) deliver 1,164 against the 8-ship 1,153. Throughput is set by the
-trip (~11-20 turns a cycle), the store (a 174 hold on a 150 store leaves with 42) and one inbound
+colonies): L (174 hold) 4 ships deliver 1,125 and keep all stores fed from turn 24; 8 deliver 1,161
+with all 5 at cap; 12 M (39 hold) deliver 1,158 against the 8-ship 1,153. Throughput is set by the
+trip (~11-20 turns a cycle), the store (a 174 hold on a 150 store leaves with 41) and one inbound
 ship per store (`IncomingFood` closes it) - the hold only sets the load. Written into §7d as a
 measured table plus four rules, and M58 is now ANSWERED.
 
-Site rebuilt from the new skill: 60 matrix rows, **16 open, 44 answered** (M58 flipped). Only
-`index.html`, `skill.html` and `skill/SKILL.md` were copied back.
+**The freighter was benched and published (same day).** `Prototypes/LLM Owl Freighter.design` is the
+first LLM freighter: the stock L's Owl3 hull, 3 x `ContainerDeck` + 8 x `MediumCargoHold` = 153
+food, no `BasicCargoHold`, so 288 mass against 328 and `stl` 247 against 217, completion 100 %, role
+freighter, zero issues. In the same sweep it delivers 849 / 1,130 / 1,160 at 2 / 4 / 8 ships against
+the stock 855 / 1,125 / 1,161, average pickup 41.4 against 41.0 - a lighter, faster ship with a hold
+21 units smaller moves the same food, because the pickup is capped by the store's free room. Published
+as the fourth row of the §7d table plus a "hold is a floor, not a rate" paragraph.
+
+**Seam to remember:** the scenario seed is the line index (`DefaultSeed + index`), so appending a
+design re-rolls every earlier row (the stock numbers moved 363 -> 374, 1,120 -> 1,125). Regenerate the
+whole spec and quote one run; never splice rows.
+
+Site rebuilt: 90 designs, 60 matrix rows, **16 open, 44 answered** (M58 flipped). This time
+`index.html`, `ships.html`, `skill.html`, `skill/SKILL.md` and the new `ships/LLM Owl
+Freighter.design` page were copied back, committed (`d47adcf`) and **pushed to `main`** - the site
+is live. `build-site.py`'s row-count fix went out with it.
+
+**Freighters supply stations too - checked in code, not yet flown.** `Plan.PickupGoodsForStation` /
+`DropOffGoodsForStation` carry a `TargetStation` (`ShipAI.cs:641`, `ShipAI.Goals.cs:498-521`), created
+by `SupplyGoodsToStation` from `MiningOps.cs:233` (mining station: food, or production for a cybernetic
+empire) and `ProcessResearchStation.cs:207` (research station: production), dispatched by
+`Empire.TryDispatchGoodsSupplyToStation`. The load is sized on the station's own hold:
+`ExportableFood(exportPlanet, Ship, eta)` (`Planet_Trade.cs:374-386`) uses `CargoSpaceMax`, or
+`MiningStationCargoSpaceMax` = 50 % of it (`Ship_Cargo.cs:36`), minus `TotalRefining x 1 food`
+(`GamePlayGlobals.cs:46`) over the trip; only `ExportFood` gates it (a station has no `ImportFood`),
+and **there is no station-side `IncomingFood`**, so two freighters can be sent at one station and the
+second leaves cargo aboard. `UnloadGoodsForStation` (`ShipAI_Trade.cs:105-137`) gives a mining station
+`MaxSupplyForMiningStation` (half the hold kept as its refining buffer), anything else `CargoSpaceFree`.
+Empire feedback: `IncreaseFastVsBigFreighterRatio(UnloadedAllCargo | ExcessCargoLeft)` plus
+`UpdateAverageFreightFTL/CargoCap` and maybe `CheckForRefitFreighter(ship, 10)` - a hold bigger than
+the station reads as waste and shifts the AI toward smaller, faster freighters. Written as a §7d
+subsection (`skill.*` republished and pushed); a station variant of the `cargo` scenario is the next
+flight if it is wanted.
+
+Game checkout note: `/mnt/fire/StarDrive` is 49 commits ahead of `origin/main` with 638 dirty files;
+upstream had moved 38 commits on (28500cf5c) without touching `ShipAI_Trade.cs`, `Planet_Trade.cs`,
+`Ship_Cargo.cs` or `SupplyGoodsToStation.cs`, so **no pull was needed** and none was done.
 
 ## 2026-12-01 (fleet work)
 

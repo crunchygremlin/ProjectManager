@@ -1,5 +1,28 @@
 # STSA-Ship
 
+## 2026-12-02 (bombs on the line: 4 bays on a battleship beat the bomber wing)
+
+- **The question:** a warship with a few bombs "assists" - how much, and does enough of
+  them remove the bomber? Measured on `packed`, seed 41600, one arm per spec
+  (`specs/bbombs-*.txt`), new design `LLM-C9 Warblood Bombardier mk1` (Rampage +
+  4 x `NuclearBombBay2x2` + 2 x `OrdnanceLocker`, 24 of 1,124 cells, 22 credits,
+  bomb surface 1.4 %, `Role` still `battleship`, rung 11,280 unchanged).
+- **Result:** 8 hulls / 32 bays fired **2,091 bombs**, took the 1,900 shield to 0 over
+  ~290 s and **wiped the colony, 8/8 at 100 % hull**. The same 32 bays on 4 `LLM-D7
+  Bomber mk1` = **389 bombs**, all dead by 80 s. 1 hull alone = 54 bombs and dead;
+  the unarmed Rampage control survived and fired 0.
+- **Why it works - the magazine is already aboard.** `OrdinanceMax` 7,076 = 2 heavy
+  photon x 500 + 4 tri-torpedo x 1,000 + 4 turret x 450 + 260 lockers + 16; all
+  `OrdinanceCapacity` sums into one pool that the bays spend from. A torpedo
+  battleship carries 27x a bomber's locker load, so the fit is 22 credits and never
+  runs dry (each ship ended at 6,516/7,076).
+- **So no, you do not need the bomber hull - but this is not cheaper.** It is only
+  cheap because the battleship is bought anyway; 8 C9s to bomb a planet is a fleet
+  decision, and it still arrives at 14.0 s (D7 5.6 s) so it never fits the 25 s lead.
+  Below squadron strength the fit is a liability (`Bombard` pulls the ship out of the
+  line alone). Full write-up `BOMBER-SCENARIOS.md` §18; STSA side
+  `specs/stsa-planet.md`; skill updated.
+
 ## 2026-12-01 (a bomb is 1 damage: no bomber can strip a colony's shield)
 
 - **The payload, not the bomb count, is the ceiling.** Stock
