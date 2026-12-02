@@ -444,17 +444,30 @@ and is thin on purpose. Stance: `ShortRange` while the battery is 45° photons, 
 closes once and volleys, it does not attack-run. The full line, its six hulls and every
 step's cost are at `specs/federation-line-plan.md`.
 
-**StarFleet's first four rungs exist (2026-12-01)**: `LLM-Oberth Cutter mk1` (rung 210),
-`LLM-Miranda Sabre mk1` (560), `LLM-Miranda Bulwark mk1` and `LLM-Miranda Flak mk1` (both
-660), in `designs/fed/` and `specs/layouts/`. Price them with
+**StarFleet's first ten rungs exist (2026-12-01)** - the Oberth, Miranda and the whole
+Excelsior block, in `designs/fed/` and `specs/layouts/`: Cutter (210), Sabre (560), Bulwark
+and Flak (both 660), then Halberd, Rampart, Aegis, Sentinel, Shield and Phalanx on the same
+450-cell hull at rungs 1,380 / 4,260 / 4,260 / 4,260 / 5,200 / 10,700. Price them with
 `design-bill.py --race StarFleet` - on the default `--race Klingon` every Fed module reads
 DEAD and every rung 0. The Sabre beat the Klingon Flak (520) and Sting (710) 2-0 both ways
 at 100% health; the Bulwark and Flak each took the Sabre 2-0; the Cutter split with the
 free B'rel and lost to the 350 Buckler.
 
+**The Excelsior block's result is its ordering:** plate first, then arcs, then
+interceptors, then block shields, and the canopy last. Bioplates (`Fill:
+Fed_Organic_Bioplates_Small`) are the best 4,260 in the line - the Rampart went 2-0 over
+the Halberd with no other change. Six 3x3 360-degree arrays beat eight 2x2 180s; six
+`EnergyPDHeavy` took 93 missile kills and won 2-0; four `Fed_ArmoredShield4x4` won 2-0
+because a 4x4 tiles the saucer flanks where four 2x2s do not. The canopy (`Phalanx`) is
+the exception: its 6x6 wall costs two arrays and two interceptors, draws the Shield and
+loses to the 21,310 Bloodwing - a gate to the Akira, not a combat step. Build bills stay
+3,368-3,850 while research runs 4,260 -> 10,700, so the Fed dial is the lab, not the yard.
+
 The other clusters still need their themes written before their lines are built: C1
 Cordrazine, C2 Corsair, C3 Cardassia, C4 Dominion, C5 FreeBorg, C7 Orion, C8 Remnant, C9
-Romulan, C11 vulcan.
+Romulan, C11 vulcan. `designs/fed/` is the only line outside the Klingon one, and every
+Fed line label lives in `line-groups.py LABELS` beside the Klingon ones (keys are
+module-only, so the Miranda Flak's 3,210 prints after the Halberd's 3,030).
 
 ### Crew quality: `Level`, bridges, and where a race's crews come from
 
@@ -612,6 +625,59 @@ module role flags, and `ActualCost`.
 A step is a reach budget; the walk adds whatever comes online at or under it.
 `--fruit REACH --role ROLE` answers "what could this rung already carry" and is the
 honest way to find an alternative without leaving the line.
+
+### Flying a design against a planet (2026-12-01)
+
+The arena is ship-vs-ship. The `planet` verb lives in the vanilla checkout
+(`UnitTests/Planets/PlanetScenarioTests.cs`), so fly it with the **vanilla-built**
+runner against an STSA install's merged `game/Content`:
+
+```bash
+INST=~/Code/STSA-Ship/stardrives/stardrive1
+cp designs/"LLM-D7 Bomber mk1.design" "$INST/game/Content/ShipDesigns/STSA/"
+sed -i 's/^ModName=Star Trek/ModName=/' "$INST/game/Content/ShipDesigns/STSA/LLM-D7 Bomber mk1.design"
+cd "$INST/UnitTests/bin/Debug"        # cwd must sit three levels under game/
+STARDRIVE_COMBAT_DATA=/tmp/stsa-planet WINEPREFIX="$INST/prefix" WINEDEBUG=-all \
+  wine 'C:\Program Files\dotnet\dotnet.exe' \
+    'Z:\mnt\fire\StarDrive\UnitTests\bin\Debug\TestRunner.dll' planet /abs/spec.txt
+```
+
+Four traps, each of which reads as a design fault:
+
+- **`ModName` is the spawn filter.** With no mod active `IsShipValidForCurrentMod`
+  accepts only an empty `ModName`, so a line design fails as `Failed to find ship
+  template` - the same error as a missing design. Blank the header on the install
+  copy only; `designs/` keeps `ModName=Star Trek`.
+- **Activating the mod instead does not work yet.** `PlanetScenarioTests` hard-codes
+  vanilla `Platform Base mk1-a`, `Eletron Mk1` and `Ling mk1`; under
+  `UseVanillaShips: false` designs load only from the mod, which does not ship those
+  three, and the constructor throws from `LoadStarterShipsForTesting`.
+- **Use the install's Content, not the vanilla tree.** The installs already carry
+  STSA hulls, modules, weapons, races and 2,171 designs merged into `game/Content`,
+  and the vanilla runner reads that without activating anything.
+- **Quote within a batch.** `seed=` pins the planet, not the universe: the same seed
+  on a 2-line and a 4-line spec gives different runs. Put the arms in one file, and
+  use the overrides (`dock=0;money=0`, `escort=`, `spawnat=`, `holdorbitals=1`) to
+  isolate them; the working spec is `specs/stsa-planet.txt`.
+
+First read (2026-12-01, `specs/stsa-planet.md`): `LLM-D7 Bomber mk1` (8 bays, 208
+ordnance) drops **98 bombs** on an undefended world - its whole 104-bomb magazine -
+but 8-61 on `packed`, and its `ordnanceMax` falls 208 -> 22-208. **The bays are being
+killed, not emptied**: `NuclearBombBay2x2` is 2,000 hp over 4 outer cells (500/cell)
+against 1,791/cell for plate, and `Restrictions O` puts every bay on the outer ring.
+Escorts are the one lever that clearly moves delivery (8-16 -> **61** with four
+Anvils, escorts 4/4 alive and the launch-pad ships cleared) and they buy time, not bay
+hit points. The first volley lands at 5.5 s from ~4,700 units, so `InOrbit` is a state
+flag and not a radius test; `ShortRange` and `Artillery` gave the same first-bomb
+time. A defended world recharges 1 shield per 5 s, so a packing below ~12 bombs/min
+never moves the shield at all.
+
+Two warnings on the numbers. Two *identical* arms in one batch still differ (8 bombs
+each, but `ordnanceMax` 22 vs 44): `seed=` pins the planet, not the universe, so
+repeat an arm before believing a small gap. And a vanilla design cannot run in this
+rig at all - the merged STSA modules break its power/thrust, and `Sweeper mk4-a`
+spent 300 s at 6,500 units and dropped 0 bombs - so there is no vanilla baseline to
+compare against here.
 
 Measured 2026-11-29: **16.3 flights/s** at 256 flights of 30 s on four installs
 (7.9/s on two), so the batch shape is chunks of 32 pairs and `60`-`120` s caps.

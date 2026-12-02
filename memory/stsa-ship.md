@@ -1,5 +1,65 @@
 # STSA-Ship
 
+## 2026-12-01 (StarFleet's Excelsior block built and flown; plates and arrays win)
+
+- **Five refits built on the Halberd's 427/450 cells**, all 0-error compiles, all in
+  `designs/fed/` and `specs/layouts/`: Rampart (bioplates, key 9,440), Aegis (six 3x3 360
+  arrays, 11,500), Sentinel (six `EnergyPDHeavy`, 13,600), Shield (four
+  `Fed_ArmoredShield4x4`, 18,200), Phalanx (two `Fed_CanopyShield`, 23,700). Build bills
+  3,368-3,850 - the block is House, the Phalanx Lean (0.36), because the rung runs away
+  from the yard cost. `specs/fed-refits.txt`, `fed-refits-180.txt`, `fed-phalanx2/3.txt`.
+- **What won:** bioplates are the block's best 4,260 - one `Fill:` swap took the Rampart
+  2-0 over the Halberd (96.9/51.8, 84.7/83.8). The Aegis's six 360-degree arrays beat the
+  Rampart 99.5/70.2 and drew the reverse 89.4/89.5. The Sentinel's six interceptors took
+  93 missile kills and beat the Aegis 2-0. The Shield's four armoured 4x4s beat the
+  Sentinel 2-0 and split with the 16,360 Kron Warden at 90 s.
+- **What did not:** the canopy. The Phalanx draws the Shield (99.2/100, 100/85.5) and
+  loses to the 21,310 Bloodwing (94/100, 86.6/100); its 6x6 wall costs two of the six
+  arrays and two interceptors, and a rebalance trading two 4x4s back for two arrays lost
+  to the Shield 100/61.9. Same answer as the Klingon Aegis: the canopy is a gate to the
+  next hull, not a combat step.
+- **A 4x4 block fits where four 2x2s do not** - `Fed_ArmoredShield4x4` is 2,155 hp/cell
+  but tiles the saucer flanks, which is why the Shield carries four and keeps its belt.
+- **Line labels now cover both races** (`line-groups.py LABELS`): 210 Oberth, 920 Sabre,
+  1,970 Bulwark, 3,030 Halberd, 3,210 Flak, 6,630 Rampart, 8,690 Aegis, 11,310 Sentinel,
+  15,910 Shield, 21,410 Phalanx. Keys are module-only, so the Flak prints after the
+  Halberd (the cruiser hull sits in the hull column, the turrets do not).
+
+## 2026-12-01 (STSA designs fly against planets; bomb bays are the ceiling)
+
+- **The planet rig works on STSA designs** (`specs/stsa-planet.md`, `specs/stsa-planet.txt`). Fly with
+  the **vanilla-built** runner (it has the `planet` verb) against an install's merged Content: run from
+  `stardrives/stardriveN/UnitTests/bin/Debug` so the test's `../../../game` lands on the install, and
+  point wine at `Z:\mnt\fire\StarDrive\UnitTests\bin\Debug\TestRunner.dll`. The install's own
+  `game/StarDrive.dll` (Nov 29) is not used.
+- **Three traps, each of which reads as a design fault.** (1) With no mod active
+  `IsShipValidForCurrentMod` accepts only an empty `ModName`, so a line design fails as `Failed to
+  find ship template` - blank `ModName=` on the install copy only, `designs/` keeps `ModName=Star
+  Trek`. (2) `STARDRIVE_TEST_MOD` cannot be used yet: `PlanetScenarioTests` hard-codes vanilla
+  `Platform Base mk1-a` / `Eletron Mk1` / `Ling mk1`, and `UseVanillaShips: false` would load them
+  only from the mod, which does not ship them. (3) `seed=` pins the planet, not the universe - the
+  same seed on a 2-line and a 4-line spec gave different runs, so compare arms inside one batch.
+- **Measured, reference run of `specs/stsa-planet.txt` (`LLM-D7 Bomber mk1`, 8 bays, 208 ordnance,
+  `seed=41600`):** `bare` 120 s **98 bombs** = its whole 104-bomb magazine (208/2), ordnance 208 -> 2,
+  hull 100%, bays untouched; `packed` **8**, `ordnanceMax` 208 -> 22, hull 0.08; `dock=0;money=0`
+  **16**, -> 148, hull 0.47; **+4x `LLM-D7 Anvil mk1` escorts 61**, -> 66, hull 0.25, escorts 4/4
+  alive, launch-pad ships cleared, shield 1,900 -> 1,898; `spawnat=1100` **16** with `ordnanceMax`
+  208 -> **208** (every bay survives, still only two volleys); 3-bay `LLM-B'rel Bomber mk1` **3**;
+  `LLM-C9` **0** (no bays - `OrderBombardPlanet` is not a bomb-bay check).
+- **The bays die, the magazine does not empty.** `ordnanceMax` is surviving bays plus lockers, and it
+  collapses: `NuclearBombBay2x2` is 2,000 hp over four cells (500 hp/cell) against 1,791/cell for steel
+  plate, and `Restrictions O` puts every bay on the outer ring, so no plate can cover one. Escorts are
+  the only lever that clearly moves delivery and they buy time, not bay hit points.
+- **The shield is a rate gate.** A `packed` world recharges 1 shield / 5 s = 12/min; 61 bombs in 300 s
+  is 12.2/min, which only just moved it. A bomber rung has to hold ~12 bombs/min sustained to be
+  visible at all - bay survival, not magazine, is the design target.
+- **Runs are not repeatable line to line.** `seed=` pins the planet, not the universe: two identical
+  arms in one batch (`llm-base`, `llm-sr`) gave 8 bombs each but `ordnanceMax` 22 vs 44 and hull 0.08
+  vs 0.15. Quote large differences only, and repeat an arm before believing a small one.
+- **Other measured facts:** the first volley lands at 5.58 s from ~4,700 units (before the hull has
+  closed - `Orbit.InOrbit` is a state flag, not a distance test), and `ShortRange` vs `Artillery` gave
+  the same bomb times; `spawnat=1100` first lands at 1.93 s.
+
 ## 2026-12-01 (published; C9 power core swapped; StarFleet G2 Halberd built and 6-0)
 
 - **Published**: `STSA-Ship` `787b9ee` and the hub `ea4cd09` are pushed; Pages serves the

@@ -1,10 +1,10 @@
 # Projects
 
-Generated 2026-12-01 08:38 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 20:52 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 08:37 tools/build-roster-page.py |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 4 | 16 | 2026-12-01 20:52 specs/stsa-planet.md |
 | `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 3 | 0 | 2026-11-30 23:40 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
@@ -17,6 +17,29 @@ Generated 2026-12-01 08:38 by `projects.sh`. Refresh after a session: `~/Code/pr
 
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
+
+### ~/Code/STSA-Ship
+
+- 2026-12-01 20:52  specs/stsa-planet.md
+- 2026-12-01 20:52  specs/line-variance.md
+- 2026-12-01 20:52  specs/federation-line-plan.md
+- 2026-12-01 20:51  tools/build-lines-page.py
+- 2026-12-01 20:51  specs/stsa-planet.txt
+- 2026-12-01 20:51  specs/fed-phalanx3.txt
+- 2026-12-01 20:50  tools/line-groups.py
+- 2026-12-01 20:50  specs/layouts/LLM-Excelsior Phalanx mk1.layout
+- 2026-12-01 20:50  specs/fed-phalanx2.txt
+- 2026-12-01 20:50  designs/fed/LLM-Excelsior Phalanx mk1.design
+- 2026-12-01 20:49  specs/fed-refits.txt
+- 2026-12-01 20:49  specs/fed-refits-180.txt
+- 2026-12-01 20:49  designs/fed/LLM-Excelsior Shield mk1.design
+- 2026-12-01 20:49  designs/fed/LLM-Excelsior Sentinel mk1.design
+- 2026-12-01 20:49  designs/fed/LLM-Excelsior Rampart mk1.design
+- 2026-12-01 20:49  designs/fed/LLM-Excelsior Aegis mk1.design
+- 2026-12-01 20:48  specs/layouts/LLM-Excelsior Shield mk1.layout
+- 2026-12-01 20:48  specs/layouts/LLM-Excelsior Sentinel mk1.layout
+- 2026-12-01 20:47  specs/layouts/LLM-Excelsior Rampart mk1.layout
+- 2026-12-01 20:47  specs/layouts/LLM-Excelsior Aegis mk1.layout
 
 ### ~/Code/stardrive-ship-lab
 
