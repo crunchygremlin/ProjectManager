@@ -20,6 +20,13 @@
   next hull, not a combat step.
 - **A 4x4 block fits where four 2x2s do not** - `Fed_ArmoredShield4x4` is 2,155 hp/cell
   but tiles the saucer flanks, which is why the Shield carries four and keeps its belt.
+- **G3 onward is blocked on a packer feature.** The Akira (and probably the Sovereign and
+  Galaxy) has 3-wide E nacelles separated from the saucer by two *empty* columns, so no
+  1x1 plant can reach an engine origin. Probe `designs/wip/LLM-Akira Probe mk1.design`
+  (`specs/wip/akira-power.layout`, tags `akiraprobe-`) reported **168,000 thrust and
+  MaxSTLSpeed 61.5** against the Excelsior's 365,100 / 93.9 - the engines are dark in the
+  game, not only in `shiplayout.py`'s model. Fix is a `PowerConduit` trunk in the packer;
+  until then the StarFleet line ends at G2e Phalanx (10 of 15 steps).
 - **Line labels now cover both races** (`line-groups.py LABELS`): 210 Oberth, 920 Sabre,
   1,970 Bulwark, 3,030 Halberd, 3,210 Flak, 6,630 Rampart, 8,690 Aegis, 11,310 Sentinel,
   15,910 Shield, 21,410 Phalanx. Keys are module-only, so the Flak prints after the

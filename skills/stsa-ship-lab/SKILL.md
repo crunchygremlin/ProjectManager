@@ -463,6 +463,14 @@ the exception: its 6x6 wall costs two arrays and two interceptors, draws the Shi
 loses to the 21,310 Bloodwing - a gate to the Akira, not a combat step. Build bills stay
 3,368-3,850 while research runs 4,260 -> 10,700, so the Fed dial is the lab, not the yard.
 
+**The line stops at the Excelsior for a packer reason.** The Akira's nacelles are 3-wide E
+columns (x0-2, x21-23, y18-38) separated from the saucer by two empty columns; a 1x1 plant
+must stand on a hull cell and plumbing needs one within 3.25 of a mount's origin, so no
+nacelle engine can be lit. A probe (`specs/wip/akira-power.layout`, tags `akiraprobe-`)
+reported **168,000 thrust and MaxSTLSpeed 61.5** where the Excelsior reads 365,100 / 93.9.
+Fix it in `shiplayout.py` with a `PowerConduit` trunk before authoring the Akira, Sovereign
+or Galaxy - the same detached-nacelle geometry appears on all three.
+
 The other clusters still need their themes written before their lines are built: C1
 Cordrazine, C2 Corsair, C3 Cardassia, C4 Dominion, C5 FreeBorg, C7 Orion, C8 Remnant, C9
 Romulan, C11 vulcan. `designs/fed/` is the only line outside the Klingon one, and every
