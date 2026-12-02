@@ -9,6 +9,124 @@ Static GitHub Pages, served straight from `main` (`.nojekyll` present). Pages:
 `instrumentation.html`, plus generated payloads in `skill/`, `ships/`, `scripts/`
 and `instrumentation/`.
 
+## 2026-12-01 (the bomb question was already answered here; the recharge prose was not)
+
+**Read `combat-data/BOMBER-SCENARIOS.md` before flying a payload arm.** It already had the law (§1:
+`NuclearBomb` is `BombHardDamage 1`, so a bomb removes 1 shield and nothing else) and the scale (§10.1
+`def-packed-*`: 16 `Neutron Bomber Mk2` delivered 1,107-1,515 bombs, the 1,900 shield bottomed at 405
+and ended full; 32 of them wiped the colony at ~87 s). An STSA arm flown today (8 bays, 208 ordnance,
+`escort=` of the fleet's C9 + 2 frigates, same `packed`, `seed=41600`) landed 48 bombs and took a
+100-point shield to a floor of 58, then 61 bombs on the unshielded planet made 32 aimed hits (52 %)
+for 4 hp of 143 and 0.91 B population - the low end of the same curve. The STSA seam
+(`specs/stsa-planet.md`, the skill's planet section, `memory/stsa-ship.md`) now cites the lab's
+numbers instead of presenting 48 bombs as a finding.
+
+**One stale number corrected in §1.** It said recharge was "1 shield/s ... ~40 s from empty";
+`Planet.UpdateOwnedPlanet` calls `RechargePlanetaryShields` once per turn (5 s), so under threat it is
+1 per turn = 0.2/s, and no-threat is ~30 turns (~150 s) from empty. §10.1/§10.2 already said per-turn;
+§1, S8 and §7 risk 1 did not. A new §17 records the cross-mod check and one observation §1 lacked:
+`RepairBuildings(1)` behind `CanRepairOrHeal`'s `RollDice(100 - intensity)` healed the 4 hp inside two
+minutes even at intensity 74-99, while population loss never returns - the mechanical reason glassing
+only works on people.
+
+The lab's own next flight is unchanged and needs no mod: §13.6 #1, `Fang Bomber mk1` x8 vs 16x
+`Maggot` vs 4x `Neutron` on `packed` minus the long-range pair.
+
+## 2026-12-02
+
+**Freighter throughput closed (M58) - the `cargo` verb.** `UnitTests/Ships/FreighterCargoTests.cs`
+is the scenario behind `_runner cargo <spec>`: `design | systems | colonies | freighters | turns |
+tag | overrides` (`combat-data/cargo-scenarios.txt`). It builds 2-3 solar systems 250,000 apart,
+one or two colonies each, makes the first a surplus farm world and the rest importers that work no
+farms, then hands every idle freighter the importer with the least food on the way each turn, the
+same rule `Empire.LoadFreightersAtTheirColony` uses, and counts pickups and unloads. Support pieces:
+`StarDriveTest.AddDummyPlanetToSystem` (second colony in an existing star) and a `Compile Include`
+for the new file. Importers need `Food.Percent = 0` - a dummy colony with fertility farms for
+itself until then, which made the first run look fed with zero freighters.
+
+Measured (3 systems x 2 colonies, 5 x 150-food stores, 100 turns of 5 s, farm 40/turn, 1 B
+colonies): L (174 hold) 4 ships deliver 1,120 and keep all stores fed from turn 25; 8 deliver 1,165
+with all 5 at cap; 12 M (39 hold) deliver 1,164 against the 8-ship 1,153. Throughput is set by the
+trip (~11-20 turns a cycle), the store (a 174 hold on a 150 store leaves with 42) and one inbound
+ship per store (`IncomingFood` closes it) - the hold only sets the load. Written into §7d as a
+measured table plus four rules, and M58 is now ANSWERED.
+
+Site rebuilt from the new skill: 60 matrix rows, **16 open, 44 answered** (M58 flipped). Only
+`index.html`, `skill.html` and `skill/SKILL.md` were copied back.
+
+## 2026-12-01 (fleet work)
+
+**The planet harness can now fly a fleet.** `UnitTests/Planets/PlanetScenarioTests.cs` (untracked,
+not committed) gained a `defend=` override plus a fleet tick, and `combat-data/FLEET-SCENARIOS.md`
++ `combat-data/planet-fleet.txt` are the write-up and the spec. Work in `/mnt/fire/StarDrive`:
+builds with `/mnt/fire/.dotnet8/dotnet build ... -p:EnableWindowsTargeting=true`, runs under
+`WINEPREFIX=/mnt/fire/.wine-stardrive` with `STARDRIVE_LOG_FILE` set (the game takes
+`game/blackbox.log` exclusively and the harness dies without it).
+
+The laws it records: a ship joins a fleet only if its warp range is good enough
+(`ShipIsGoodForGoals`, `Ship.cs:2202`), the ratio table picks the fleet's tiers
+the whole empire's build flags reach, and `ExtractShipSet` takes one core set per fleet - so
+`defend=` is a pool, not a roster (six spawned, four in the fleet). Flanks are assigned in one
+function, `SortIntoFlanks` (`Fleet.cs:397`): non-warship to the Rear, which swallows carriers
+before the carrier branch can run, so a carrier always sits in the **rear**; then command ship to
+the Center; then `ArmorMax + ShieldMax >= average` to the **Screen** (tanks, not fast ships); then
+`WeaponsMaxRange >= average` to the Center; the rest alternate Left/Right. Stance defaults exist
+only for AI fleets (`SetAIDefaultTactics`, `Fleet.cs:591`). Only the task's step 3 issues fleet
+orders: `ClearAreaOfEnemies` gates it on `ArrivedAtCombatRally`, and in two of three flights the
+fleet never got there, so the ships fought on their own `ShipAI` and the fleet never gave an order.
+Splitting/rounds need `Difficulty > Normal` and a non-player, non-faction empire, and 1.5x the
+cluster's strength.
+
+First three flights (180 s, bare planet, attackers in the `escort=` slot - the attacker slot orders
+bombard and a bombless gun ship parks there all run): the defenders were 4/4 at 100 % while killing
+two attackers, because `LLM Broadside LRM` (13,000 range) outsat the short-range attackers' reach.
+Left out of every fleet: the two `LLM KIN R6 Dual` (cruiser) at the "build cruisers" tier.
+
+## 2026-12-01
+
+**Station and freighter building added as §7d** of `SKILL.md` ("Civilian and orbital hulls:
+freighter, colony, construction, station"), plus knobs 20-21 and matrix rows M57-M60. All of it is
+code-plus-content reading, not flights - nothing was flown, so the header percentage stays 45 %.
+The laws it records: the role is re-derived from module **area** (`RoleData.cs:30-99`), so a
+freighter is cargo cells against hull surface (>= 50 % on a non-freighter hull, >= 1 % on a
+freighter hull, cargo-less freighter hull reverts to Unclassified, guns therefore compete with
+the hold); `CargoSpaceMax` is the plain sum of `CargoCapacity` and loading caps at 20 shuttles
+(400 cargo); `ContainerDeck` is the best hold at 2.92 cap/cell (the 2x2 `MediumCargoHold` is
+1.50); the 24 stock freighters run 32-70 % cargo cells, 11-444 capacity, 0-2 guns; and a station
+is an orbital the **planet** builds - 27 orbitals / 3 shipyards, wanted counts by colony rank
+halved without a war, upkeep x0.35, and the governor builds `BestStationWeCanBuild`, so a
+cheaper station design becomes the empire's default everywhere. Station validator extras:
+no-command Critical, second command module Major past 500 cells, hangars+`HoldPosition`
+Critical, platforms exempt from no-command and from `LowOrdnance`. Freighter throughput was left
+**OPEN (M58)** at this point, with only `arena`, `planet` and `check` verbs; the `cargo` verb
+closed it on 2026-12-02 (entry above).
+
+Also fixed `build-site.py`'s row count: it matched `^\| M\d+ \|`, which silently skipped the
+bold rows (`| **M41** |`), and the open count was hard-coded as "Seventeen". Both are now read
+from the matrix itself, so index and skill agree (60 rows, 17 open, 43 answered). Only
+`index.html`, `skill.html` and `skill/SKILL.md` were copied back into the repo.
+
+Two core sections added to `combat-data/skills/llm-ship-construction/SKILL.md` (the file
+`build-site.py` publishes as `skill.html`), both mod-agnostic:
+
+- **Design sets and the research walk** - the walk is over designs, not techs:
+  `UseShipTechProgression` re-scores the cheapest bill each pick (plus the hull shortcut) when
+  `DisableShipPicker`; `EnableShipTechLineFocusing` instead keeps one `BestCombatShip` until it is
+  buildable and multiplies bills by `researchDepth / techsResearched`. Vanilla measured: 170
+  priceable Human designs = 68 techs, 22 off the top ship's path (16% of sticker). Corridor for
+  free; dead ends, branches-per-rung and bill shape are what make a set branchy. Rules: an
+  off-path budget per rung capped at that rung's bill, and essential roles scheduled rather than
+  drifted into. The switch is a tie-breaker, not a repair.
+- **The planetary-defence gate: when a troop ship pays** - `TotalInvadeInjure` is the sum of
+  military buildings' `InvadeInjurePoints`, applied in full to every landing troop, so the
+  troop-ship question is a tech-score comparison. Defence ladder read 2026-12-01:
+  `Military` 150/150, `PlanetaryDefenseI` 500/650 (+1 injury), `II` 1 000/1 650 (+2, cum 3),
+  `III` 2 200/3 850 (+2, cum 5), pads 550/800. Attacker: `FigateEngines` 220/360 lands bomb bays,
+  `ShipboardAssault` 600/1 100 lands `TroopAssaultBay`, `SustainedWarefare` 750/1 850 the 6x3
+  barracks. Rule: troops while defence reach < 650, numbers 650-1 650, bombers from 1 650, waves
+  from 3 850. The skill says to re-read `Buildings/Military/*.xml` and `Technology/.../Planetary
+  Defense*.xml` every mod change and recompute reach from the `<RootNode>` chain.
+
 ## 2026-11-30
 
 Skill change only, nothing renamed. `combat-data/skills/llm-ship-construction/SKILL.md`

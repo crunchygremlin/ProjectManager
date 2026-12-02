@@ -13,12 +13,18 @@
 - **Measured** (`specs/stsa-planet-dmg-{sh100,noshield}.txt`, C9 + 2 K'tinga escort,
   `seed=41600`, 600 s, both `PASS planet`): with `shield=100` the same 48 bombs gave
   **0 aimed hits** and the shield never left 58-100; with the shield buildings removed,
-  61 bombs gave 32 aimed hits for **4 hp of 143 building hp** and killed 0.91 B people
-  (2.16 -> 1.25 B).
+  61 bombs gave 32 aimed hits for **4 hp of 143 building hp** (repaired inside 2 min)
+  and killed 0.91 B people (2.16 -> 1.25 B).
 - **The fleet's rate is under the recharge.** 1 per 5 s turn = 0.2 bombs/s to break
   even; the best arm delivered 48 in 600 s = 0.08/s, so its shield would never reach 0
   however long it flew. Breaking 1,900 takes ~1,900 bombs; 208 ordnance at 2/bomb =
   **104 bombs a sortie**, 5% of that shield.
+- **The vanilla lab already had this at scale, and it is the better citation:** on the
+  same `packed` planet 16 `Neutron Bomber Mk2` delivered 1,107-1,515 bombs and still
+  ended at 1,900 (floor 405), and 32 wiped the colony at ~87 s
+  (`/mnt/fire/StarDrive/combat-data/BOMBER-SCENARIOS.md` §10.1, `def-packed-16/32`).
+  Our 48-bomb arm is the low end of that curve, so read the lab doc before flying a
+  payload arm and cite it rather than restating the law.
 - **For the line:** escort work on a planet is survival, not siege; bombing pays
   against unshielded outposts and population only, and a captured colony comes from
   troops. Written up in `STSA-Ship/specs/stsa-planet.md` ("What a bomb is actually

@@ -734,8 +734,13 @@ extra delivery still does not reach the city. The payload is why: stock
 **1 point** off a colony shield - 48 bombs could not empty even a 100-point shield
 (floor 58, `specs/stsa-planet-dmg-sh100.txt`), while the `packed` shield is 1,900.
 With the shield buildings removed, 61 bombs made 32 aimed hits for **4 hp of 143
-buildings** and killed 0.91 B people (`specs/stsa-planet-dmg-noshield.txt`): bombing
-is a population weapon, never a way to open a developed colony.
+buildings** (repaired within two minutes) and killed 0.91 B people
+(`specs/stsa-planet-dmg-noshield.txt`): bombing is a population weapon, never a way to
+open a developed colony. That is the low end of a curve the vanilla lab already flew on
+`packed`: 16 `Neutron Bomber Mk2` delivered 1,107-1,515 bombs and still ended at 1,900
+(floor 405), and 32 wiped the colony at ~87 s
+(`/mnt/fire/StarDrive/combat-data/BOMBER-SCENARIOS.md` §10.1) - read the lab's numbers
+before flying a new payload arm; this one only confirms the mod inherits them.
 
 Two warnings on the numbers. Two *identical* arms in one batch still differ (8 bombs
 each, but `ordnanceMax` 22 vs 44): `seed=` pins the planet, not the universe, so

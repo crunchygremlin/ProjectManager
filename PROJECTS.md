@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-01 21:28 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-01 22:34 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-01 | 1 | 2 | 2026-12-01 21:28 specs/stsa-planet.md |
-| `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 4 | 0 | 2026-12-01 20:56 skill/SKILL.md |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 22:33 specs/stsa-planet.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-11-30 | 4 | 0 | 2026-12-01 21:30 skill/SKILL.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 23 | 614 | 2026-12-01 21:28 UnitTests/Planets/PlanetScenarioTests.cs |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 23 | 614 | 2026-12-01 22:33 combat-data/BOMBER-SCENARIOS.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -18,17 +18,11 @@ Generated 2026-12-01 21:28 by `projects.sh`. Refresh after a session: `~/Code/pr
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
 
-### ~/Code/STSA-Ship
-
-- 2026-12-01 21:28  specs/stsa-planet.md
-- 2026-12-01 21:25  specs/stsa-planet-dmg-sh100.txt
-- 2026-12-01 21:25  specs/stsa-planet-dmg-noshield.txt
-
 ### ~/Code/stardrive-ship-lab
 
-- 2026-12-01 20:56  skill/SKILL.md
-- 2026-12-01 20:56  skill.html
-- 2026-12-01 20:56  index.html
+- 2026-12-01 21:30  skill/SKILL.md
+- 2026-12-01 21:30  skill.html
+- 2026-12-01 21:30  index.html
 - 2026-12-01 20:56  build-site.py
 
 ### ~/Code/era-explorer
@@ -92,12 +86,12 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-01 21:28  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-12-01 21:32  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-12-01 21:30  combat-data/skills/llm-ship-construction/SKILL.md
 - 2026-12-01 21:27  UnitTests/Ships/FreighterCargoTests.cs
 - 2026-12-01 21:18  UnitTests/StarDriveTest.cs
 - 2026-12-01 21:18  UnitTests/SDUnitTests.csproj
 - 2026-12-01 21:18  game/StarDrive
-- 2026-12-01 20:55  combat-data/skills/llm-ship-construction/SKILL.md
 - 2026-12-01 01:14  game/Content/ShipDesigns/Human/Military/Sweeper mk4-f.design
 - 2026-11-30 22:44  Ship_Game/Universe/SolarBodies/PlanetTypes.cs
 - 2026-11-30 22:41  Ship_Game/Universe/UniverseState.cs
