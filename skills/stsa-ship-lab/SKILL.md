@@ -357,6 +357,14 @@ and 2 hulls (8 bays) broke the shield at 543 s with no time left. Delivery is th
 at ~6 500 of 7 076 ordnance. The working fit is 4 hulls at PD II and 8 at PD III, never one.
 Specs `specs/bb-shield-{2,4,8}.txt`.
 
+Vanilla answers the same way with `Alliance-Class Mk Ia Hvy Assault` (Terran battleship,
+`Role=bomber`, 10 bomb bays, 3 411 ordnance ~ 1 700 bombs): 2 hulls wiped a PD II world at 355 s
+where the 32-bay bomber wing got 660 bombs and no ground hits, 1 hull was destroyed at 191 s, and
+4 hulls wiped at 198 s. The draw is that the order holds the ship on the bomb orbit: the same four
+hulls orbiting killed 3/3 cruisers untouched, while on `Bombard` they killed 1/3 and took damage -
+they still fire back, they just stop chasing. So bombers on a line hull are a fit for a flank, not
+for the line.
+
 This is also where troop ships stop paying. Measured on `packed` (23 defenders): 30 troops land
 23, `TotalInvadeInjure` 5 takes 115 of their 300 HP on touchdown, and the remainder die killing
 one defender. Bombs are what buy that landing - they wipe the garrison (24 militia gone in 600 s)
@@ -1215,8 +1223,18 @@ so a replay would otherwise count twice), scores each flight on the last sample'
 `HealthPercent` (+-5% = draw), and prices each design against `designs/LLM-*.design`
 with the same `Ladder` `line-groups.py` uses.
 
+It reports the **empire under test**, not a side of the duel: `--race` names that empire
+and each flight is scored from its seat, chosen by the hull's own name (`Terran/Fed_*` is
+StarFleet, `Klingon/Kling_*` Klingon). Never trust the duel's `Empire` field - it is only
+the A/B slot marker, so every log calls side A "The United Federation" and side B
+"Cardassia" whatever is flying. A flight between two ships of the empire is scored for
+**both** seats, so the line sparring with itself gives each design its own complete record;
+`--ours` (default `LLM,LLM-,KL`) only keeps the empire's stock ships (`Klingon_Prototype`,
+`Defiant mk1b`) out of its table, and they still show as opponents.
+
 ```bash
-python3 tools/aar.py --tag fek-,c9-,qeh-,neg-      # the four capitals
+python3 tools/aar.py --tag fek-,c9-,qeh-,neg-      # the four capitals, Klingon under test
+python3 tools/aar.py --race StarFleet --tag lan-   # the Fed line under test
 python3 tools/aar.py --tag c9- --json              # raw rows
 python3 tools/aar.py --since 2026-11-30T05:40      # one sitting
 ```

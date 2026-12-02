@@ -9,6 +9,56 @@ Static GitHub Pages, served straight from `main` (`.nojekyll` present). Pages:
 `instrumentation.html`, plus generated payloads in `skill/`, `ships/`, `scripts/`
 and `instrumentation/`.
 
+## 2026-12-02 (vanilla's bomb hull is a battleship, and `Bombard` costs the line)
+
+- Vanilla has one bomb module, `NuclearBombBay2x2` (4 internal, 2x2); the magazine is
+  `OrdnanceLocker` 130 / `OrdnanceLockerSmall` 22 and a bomb costs 2 ordnance. 143 designs carry a
+  bay, and **bays and lockers are separate choices**: `DevilSpore mk1-c` is 14 bays on 616
+  ordnance (308 bombs, a burst hull) while `Alliance-Class Mk Ia Hvy Assault`
+  (`Terran/Battleship`, `Role=bomber`) is 10 bays on 3 411 ordnance, ~1 700 bombs.
+- PD II (900 shield), same planet and seed as the ladder (`combat-data/bb-shield-{1,2,4}.txt`):
+  1 hull 258 bombs, shield never fell, **destroyed at 191 s**; 2 hulls (20 bays) 1 102 bombs,
+  shield 0 at 283 s, **wiped 355 s** with 55 %/73 % left; 4 hulls (40 bays) 1 273 bombs, shield 0
+  at 182 s, **wiped 198 s** at 100 %. The 32-bay bomber wing got 660 bombs and no ground hits.
+- First bomb 85-91 s (the battleship approach is clamped to 300 and must swing into the bomb
+  orbit), against 28.9 s for the stock bomber and 5.6 s for the STSA D7.
+- **Cost of the order** (`bb-line-{orbit,bombard}.txt`, 4 hulls, seed 12345, 3 x
+  `LLM M10R Hellstorm PD4`, bare planet, 180 s): orbiting, 4/4 untouched and 3/3 cruisers dead;
+  bombarding, 4/4 alive but two at 89 %/75 %, **1/3 cruisers dead** and two at 100 %, planet
+  wiped 116 s. `DoBombard` orbits and drops bombs without disabling weapons, so the ship fires
+  back - but it holds the bomb orbit instead of chasing. Fit a flank: 2 hulls at PD II, 3-4 at
+  PD III, never the line.
+- Written into `combat-data/skills/llm-ship-construction/SKILL.md` (new "Bombs on a line hull")
+  and `BOMBER-SCENARIOS.md` §20; site rebuilt; not pushed.
+
+## 2026-12-02 (fleet knobs: the leash was a bug, and a spec file moves the battle)
+
+**Retracts the 2026-12-01 knob results.** Two defects meant that sweep measured something other than
+its knobs.
+
+1. `orders=` was not a knob. A requisitioned AI fleet starts at `OrdersRadius = 0` on every slot
+   (`SetAIDefaultTactics` reads `AverageFleetAttributes` before `Fleet.Update` fills it), so every
+   `orders=` line flew a patched game. It is no longer used on any measured line - the key stays in
+   the harness as a diagnostic - and every run now reports `radius=0`.
+2. `Grid(lines.Length)` with `Spacing = 600_000`
+   (`UnitTests/Planets/PlanetScenarioTests.cs:61,141,167`) places line *i* on a grid sized by the
+   file's line count, and the fight is not translation-invariant: the same control line at seed
+   12345 gives **2/4 attackers, fleet 4/6, 26247** as a 1-, 2- or 12-line file and **3/4, 3/6,
+   19443** as line 0 of a 5- and 17-line file. Every per-line sweep in one file therefore compared
+   battle positions, not settings - including the "leash >= 20k" and "fleet Artillery" headlines.
+
+**Method that works:** one line per spec file (always a 1x1 map at 301001,302003), six seeds.
+`combat-data/fleet-solo.sh <tag> <seed> '<overrides>'` flies one. With the leash untouched: control
+2.0/4 attackers alive at every seed; `fleetstance=Artillery` identical; both tactic presets and
+`difficulty=Insane` identical; `stance=Artillery` 2.7 and `stance=ShortRange` 2.5, each costing the
+defender a ship in 2-4 of 6 seeds. Reach flip solo at 12345: control 1/4 attackers against 3/3 fleet,
+attackers Artillery 0/4 - the old "Artillery belongs to the longer-reach side" rule is unsupported.
+`FLEET-SCENARIOS.md` §Knobs rewritten; `planet-fleet-knobs4.txt` deleted, old knob files kept as
+records.
+
+Next if wanted: fix the placement so one file can be swept again, then re-ask whether a repaired
+orders radius helps.
+
 ## 2026-12-02 (defence-tech gate: 32 bays stops paying at PlanetaryDefenseII)
 
 The planet's defence buildings are a **tech threshold** - `PlanetaryDefenseI` 650 -> 300 shield,
@@ -29,27 +79,6 @@ data `/tmp/tech-vanilla`; `t3` repeated exactly (660 bombs).
   Buildings and techs are byte-identical between installs, so only the hull differs.
 - Written up: `skill/SKILL.md` (new subsection after the planetary-defence gate) and
   `combat-data/BOMBER-SCENARIOS.md` §19; STSA half in `~/Code/STSA-Ship/specs/stsa-planet.md`.
-
-## 2026-12-01 (fleet knobs: stance, leash, tactic, difficulty)
-
-`combat-data/FLEET-SCENARIOS.md` has a **Knobs** section and two spec files
-(`planet-fleet-knobs.txt`, `planet-fleet-knobs2.txt`, plus `planet-fleet-knobs3.txt` for the
-seed-777 recheck). New harness overrides in `UnitTests/Planets/PlanetScenarioTests.cs`:
-`stance=`, `fleetstance=`, `tactic=`, `orders=`, `difficulty=`, and every line must pin `seed=`.
-
-**Found: a requisitioned AI fleet starts with `OrdersRadius = 0` on every slot.**
-`AutoArrange -> SetAIDefaultTactics` reads `AverageFleetAttributes`, which only `Fleet.Update`
-fills, so a brand-new fleet writes 0 and never repairs it; the tactic presets can't either
-(`ChangeNodeWeight` only writes at ≈0.5).
-
-**What helps (two seeds, flight-a lineup):** `fleetstance=Artillery` and a leash ≥20k each cost the
-attackers one more ship and lose no fleet hull (fleet Artillery stays 5,254 out; 5k/10k leash do
-nothing - the formation sits ~6.7k out, 20k pulls it to 1,359). `stance=Artillery` on the attackers
-keeps 3/4 alive by not closing. Tactic weights are inert until step 3 dispatch; Insane adds nothing
-because no wing is ever filled (`center`/`screen` only, 30 fleet-ships). Reach flip (attackers hold
-13k vs a Hellstorm fleet at 9k): forcing Artillery on the short-reach side killed one fewer attacker
-and lost a ship. **Artillery belongs to the longer-reach side, ShortRange to the side that must
-close.**
 
 ## 2026-12-02 (bombs on the line: §18 - a battleship's 4 bays replace the bomber wing)
 

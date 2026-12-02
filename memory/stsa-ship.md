@@ -1,5 +1,36 @@
 # STSA-Ship
 
+## 2026-12-02 (what the `Bombard` order costs the line)
+
+- Vanilla's own bomb hull answers the same question at PD II: `Alliance-Class Mk Ia Hvy Assault`
+  (Terran battleship, `Role=bomber`, 10 bomb bays, 3 411 ordnance ~ 1 700 bombs). 1 hull 258 bombs
+  and dead at 191 s; 2 hulls (20 bays) **wiped the world at 355 s**; 4 hulls at 198 s. The 32-bay
+  D7 wing could not touch it, so the STSA 4-hull C9 fit is not a mod artefact.
+- Fleet fight measured with the same 4 battleships and 3 x `LLM M10R Hellstorm PD4` on a bare
+  planet, seed 12345, 180 s (`combat-data/bb-line-{orbit,bombard}.txt`): orbiting, 4/4 untouched
+  and 3/3 cruisers dead; on `Bombard`, 4/4 alive but two at 89 %/75 %, only 1/3 cruisers dead,
+  and the planet wiped at 116 s.
+- `ShipAI.DoBombard` orbits and drops bombs and does not disable weapons, so the ship still fires
+  back - but it holds the bomb orbit instead of chasing. **Fit a flank, not the line:** 4 hulls at
+  PD II and 8 D7-equivalents at PD III, the rest gun-fit.
+
+## 2026-12-02 (the AAR is for the empire under test, not for side A)
+
+- **The bug:** `aar.py` gave a flight to side A whenever the name started `LLM`, and every
+  ship is `LLM-`-named, so a Fed-vs-Klingon duel went to the Fed ship in both empires'
+  reports: the Klingon line was undercounted and Lance-vs-Spear mirrors landed in one
+  ship's record only (2W 1D 2L across five of the ten flights, not 4W 3D 3L).
+- **The rule:** `--race` is the empire under test and the **hull** picks the seat
+  (`Terran/Fed_*` StarFleet, `Klingon/Kling_*` Klingon). The duel's `Empire` field is
+  unusable - all 1,235 logged duels say side A "The United Federation", side B
+  "Cardassia", whatever is flying. A two-of-ours flight is scored for **both** seats, so
+  each design keeps a complete record; `--ours` (default `LLM,LLM-,KL`) now only filters
+  the empire's stock ships out of its own table.
+- **Labels and designs follow the race:** `LABEL_SETS[race]` and a `--designs` default of
+  that race's folder, so `aar.py --race StarFleet --tag lan-` prints `G3a AKIRA LANCE`
+  with the 2,860 marginal instead of `G? 29,120`. `line-groups.py`'s `fleet_records` takes
+  the race too, so the line table and the AAR quote the same record.
+
 ## 2026-12-02 (defence-tech gate: a 32-bay wing dies at PlanetaryDefenseII)
 
 - **The ladder:** same planet, only the buildings that tech unlocks, `bare` preset +
