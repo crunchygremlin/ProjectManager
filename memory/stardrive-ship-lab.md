@@ -1,5 +1,27 @@
 # ship lab
 
+## 2026-12-02 (bomber class ladder: custom magazine, cruiser line cost, PD III)
+
+- **Hand-built locker frigate** `game/Content/ShipDesigns/Prototypes/LLM Locker Frigate L1.design`
+  (`Terran/HeavyGunboat`, 10 bays, 26 `OrdnanceLocker`, 2 `HVVulcanCannon`, conduit spine up
+  column 2 into the stock Hellmaker reactor block): 3 422 ordnance = **1 711 bombs a hull** against
+  the stock `Hellmaker mk1-a`'s 90. Completion 114 %, 238 % power, 648 s ammo.
+- **Crossover 18 -> 16 hulls** at PD II (8 hulls 364 bombs 0/8 alive; 12 hulls 919, shield left at
+  900; 16 hulls wiped 132.9 s, 10/16 alive). The magazine is a roster artifact; the crossover is a
+  rate/attrition number and hardly moves.
+- **Zero-weapon hulls never bomb**: `ShipAI.Combat` (line 448) flees any ship with
+  `Weapons.Count == 0`. A locker barge needs at least one gun and still arrives at 68-72 s against
+  the stock frigate's 45 s.
+- **5 cruisers vs 4 `LLM M10R Hellstorm PD4`**, seed 12345, 180 s: orbit fight 5/5 alive, 1/4
+  defenders killed, no damage; `Bombard` 5/5 alive, planet wiped 64.5 s, same kill. Unlike the
+  4-battleship fit (55 %/73 % damage, 116 s) this wing pays nothing for the order - but it is 5v4,
+  not 4v4.
+- **PD III: no stock class crosses.** 1 900 shield + System Defence Torpedo + Cloud Peak, 600 s:
+  5/8/12 cruisers 69/461/1 547 bombs, 18/24/32 frigates 149/400/1 109, 2/4 battleships 0/98; every
+  wing dead, every shield ended at 1 900.
+- Write-ups: `combat-data/BOMBER-SCENARIOS.md` §22 (gitignored), lab skill "Is the ladder the hull
+  or the roster?". Specs `combat-data/round3-*.txt`; data `/tmp/round3{,b,c,d,e}-out/`.
+
 `~/Code/stardrive-ship-lab` — the public StarDrive ship lab site, remote
 `crunchygremlin/stardrive-ship-lab`, branch `main`, published at
 https://crunchygremlin.github.io/stardrive-ship-lab/.
@@ -8,6 +30,28 @@ Static GitHub Pages, served straight from `main` (`.nojekyll` present). Pages:
 `index.html`, `state.html`, `skill.html`, `ships.html`, `data.html`,
 `instrumentation.html`, plus generated payloads in `skill/`, `ships/`, `scripts/`
 and `instrumentation/`.
+
+## 2026-12-03 (baseline v2: era rungs, 10-30 ships, colony output measured)
+
+- `combat-data/baseline-v2/` is v1's instrument with **era rungs**. Rung shape comes from
+  `game/Content/FleetBuildRatios.yaml` via `FleetShips.GetCoreFleet`; AI fleet sizes are 10 / 18 /
+  19 / 30 ships for the frigate / cruiser / battleship / capital tiers (minimum of each ratio range,
+  `EnableRandomizedAIFleetSizes` off).
+- Ship production measured in the arena (self-pairs, harness `GetCost`): Hunter 104, Hornet 143,
+  Hellmaker 200, Spearhead 222, Intcept PD 242, Broadside 460, Apollo 1,656, Hellstorm 2,083, KIN R6
+  2,361, Light Carrier 2,927, Hades 3,302, Dreadnought 7,578, Heavy Carrier 8,167.
+- **A colony's output is not a usable budget here**: the harness planet prints `Prod.GrossIncome`
+  0.04-0.15/turn at 1-2 B pop (yield 0.111/colonist, worker split not a spec knob), i.e. 700 turns
+  for the cheapest hull. Measured by adding one `colony level=... prodIncome=...` line to the
+  untracked `UnitTests/Planets/PlanetScenarioTests.cs`.
+- Flown 2026-12-03: 36 flights, 6 seeds, 0 fail, 0 hang, 2 min. `control` = v1 exactly (ANCHOR PASS,
+  strength 26247.457). Ladder production 1,512 / 4,824 / 7,236 / 13,736 / 71,724 = 4.8x, 1.9x, 5.2x
+  per era: **x5 holds twice and is clipped at the battleship tier** (full ratio fill 19,776).
+- Reference group alive at 180 s / 180 s / 142 s / 118 s / 70 s / 52 s down the ladder; from the
+  cruiser era it dies at every seed, so survival seconds is the signal above `e1b_cruisers`.
+- `e1b_cruisers` (12 ships, 46,700 strength) loses the group 5 of 6 while `control` (4 ships, 26,247)
+  never does - hull quality beats ship count and total strength.
+- Not committed: `combat-data/` is gitignored.
 
 ## 2026-12-02 (station bench + the station freighter published; site was 4 commits behind)
 

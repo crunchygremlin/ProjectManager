@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-02 22:56 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-02 23:08 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-02 | 2 | 10 | 2026-12-02 21:03 tools/race-brief.py |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-02 | 0 | 0 | 2026-12-02 21:09 state.html |
+| `~/Code/STSA-Ship` | main | 2026-12-02 | 2 | 10 | 2026-12-02 22:58 specs/romulan-line-plan.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-02 | 0 | 0 | 2026-12-02 23:08 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-02 | 23 | 621 | 2026-12-02 22:56 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-12-02 | 23 | 629 | 2026-12-02 23:08 combat-data/skills/llm-ship-construction/SKILL.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -20,9 +20,9 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
+- 2026-12-02 22:58  specs/romulan-line-plan.md
 - 2026-12-02 21:03  tools/race-brief.py
 - 2026-12-02 21:03  tools/bench.py
-- 2026-12-02 21:03  specs/romulan-line-plan.md
 - 2026-12-02 21:03  specs/cardassia-line-plan.md
 - 2026-12-02 21:03  designs/rom
 - 2026-12-02 21:02  specs/benchmark-ladder.md
@@ -94,7 +94,15 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-02 22:56  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-02 23:08  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-02 23:06  blackbox-round3e.log
+- 2026-12-02 23:05  blackbox-round3d.log
+- 2026-12-02 23:04  game/Content/ShipDesigns/Prototypes/LLM Locker Frigate L1.design
+- 2026-12-02 23:04  blackbox-round3c.log
+- 2026-12-02 23:04  blackbox-round3b.log
+- 2026-12-02 23:04  blackbox-check.log
+- 2026-12-02 23:03  blackbox-round3.log
+- 2026-12-02 23:01  blackbox-check.log.old
 - 2026-12-02 22:53  UnitTests/Ships/FreighterStationSupplyTests.cs
 - 2026-12-02 21:24  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-02 21:24  game/StarDrive
