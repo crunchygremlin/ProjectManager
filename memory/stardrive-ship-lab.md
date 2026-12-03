@@ -1,5 +1,79 @@
 # ship lab
 
+## 2026-12-03 (support slot: a 280-production frigate vs the 2,781 hull; carriers at 600 s)
+
+- **The picker counts hulls.** `FleetBuildRatios.yaml` = Support [1,2] at every tier, Carriers [3,5]
+  from the cruiser tier, Bombers [1,3]; `FleetRatios` takes the Min unless sizes are randomised, so a
+  cruiser-tier AI fleet wants 1 support / 3 carriers / 1 bomber. `GetCoreFleet` adds both only after a
+  core hull, and `IsCombatShip` counts both, so support goes to the **Rear** flank.
+- **The support count is cost-blind.** `DesiredCount = ceil(buildBudget / PerUnitMaintenanceMax)` and
+  `buildBudget = PerUnitMaintenanceMax x capacity/totalFleetMaintenance x MinSupport`, so the design's
+  own cost cancels: a cheap support hull does not buy more slots, it only leaves more maintenance for
+  the other roles (`TotalFleetMaintenanceMin` is everyone's denominator).
+- **Role is inferred, bomber first**: >5 % bomb area -> bomber, then >10 % hangar -> carrier, then
+  >10 % supply/troop hangar or >10 % special -> support (`RoleData.GetDesignRole`). Heavy Gunboat has
+  **94 slots**, so one 2x2 bay = 4.26 % (still support) and two = 8.5 % (bomber). Two supply bays + a
+  repair drone = 12.8 % -> support.
+- **Bombs on a support hull are cargo**: `FleetShips.BombSecsAvailable`, `GetBombers` and
+  `Fleet.ReadyBombSecs` all gate on `DesignRole == bomber`, so its bay never enters the fleet's bomb
+  budget. Salvage ships are Role=support but the planner skips them.
+- **`LLM Support Frigate L1`** (untracked, Prototypes): 94/94 slots, 2 `OrdnanceSupplyBay`, 1
+  `RepairDrone`, 1 bomb bay, `LRMmk1`, `EnergyPDRapid`, `Shield_1KW`; 280 production, 170 % power, 354
+  ordnance, `gunRange` 13 000 vs stock Hellmaker 3 100, completion 100, only SlowWarp.
+- **Budget, 180 s, seeds 12345/777:** ref 2/4 -> ref + 1 frigate **4/5, 4/5** (survives 180 s, costs
+  the defender a ship) -> 2 frigates 5/6, 4/6. `Kwark support mk1` (2 781) 5/5; cost-matched gun group
+  2/4. **A 280 hull bought what a 2 781 hull bought.**
+- **The resupply did not land**: LRM ends 6/72 (one frigate) and 5/60 (two); Kwark arm 72/72 on one
+  seed. The frigate's own pool ends 54-77/232 (0/354 with two) - its rounds went into its own LRM.
+- **Carriers at 600 s still lose**: Light Carrier group 7 613 -> 1/4 alive, 8 launched, **0**
+  defenders killed, first loss 10 s; cost-matched gun group 5 388 -> 2/5, 3 defenders killed, first
+  loss 264 s. `Carriers: [3,5]` is the picker's worst slot.
+- Write-ups: `combat-data/fleet-lab/README.md` (new section + rules 6-7), lab skill §7c. Rungs
+  `sup_small`, `sup_small2`, `lc600`, `lc600_guns` in `fleet-lab/ladder.tsv`; cost helper sums module
+  XML `Cost` tags (matches the arena's production exactly).
+
+## 2026-12-03 (fleet lab: stance, carriers, support, tactics - 76 flights)
+
+- `combat-data/fleet-lab/` (`ladder.tsv` one knob per rung, `run.sh`, `score.py`, `README.md`) flies
+  the baseline-v2 reference group against the `control` defender pool, one line per spec file,
+  120-180 s, seeds 12345 / 777 / 9. 76 flights, 0 fail, 0 hang. Not committed.
+- **A stance is a range plus a movement plan** (`Ship.CalcDesiredDesiredCombatRange`, `Ship.cs:1137`):
+  Artillery 0.9x max, ShortRange 0.9x **min**, HoldPosition max, GuardMode 0.9x max, and 0.9x
+  **average** for everything else - which includes the broadside and orbit stances, despite their
+  enum comments saying "max weapons range". `GuardMode`/`HoldPosition` also enter combat only inside
+  their own short range (`ShipAI.Combat.cs:835`), and a player ship on Hold never enters combat from
+  an Aggressive move order (`:811`).
+- **Measured stance shape (3 seeds each):** the group keeps 2-4 of 4 whatever it flies, so the seed
+  spread inside one stance is as big as between stances. `AttackRuns` is the only stance that never
+  reached 3/4 (2/4 every seed, first loss 4-10 s); `Evade` is the only stable one (3/4 every seed,
+  first loss 37-39 s) and killed no defender at all.
+- **The fleet tactic buttons are inert on an AI-formed fleet.** `CombatPreferences.ChangeNodeWeight`
+  rewrites a weight only while it is still exactly 0.5, and the requisition already wrote its own
+  tactics, so `tactic=offensive`, `tactic=defensive` and no tactic fly byte-identically (same slot
+  weights in the samples). `fleetstance=ShortRange` cost the 6-ship screen fleet 2 of 4 ships;
+  `HoldPosition` cost it nothing (4/4, hp 3.85).
+- **Carriers did not pay in a 2-3 minute fight.** Light Carrier group 7,613 (+48 % over the 5,146 head
+  group) kept 2/4; Heavy Carrier group 10,770 (+109 %) kept 2/3 with 12 hangar ships out. Bays work
+  (peak attackers 4+8 and 3+12, Raider Bay pinned to a `Spearhead mk1-a` frigate too), so the limit
+  is the 80 s / 120 s bay cooldown and the wing's own dps. Cheaper gun groups (5,388 and 9,408) kept
+  4/5 and killed defenders in the same flights.
+- **One more hull is the biggest lever measured.** Any ~2.7k hull added to the head group moved
+  survival 2/4 -> 4-5 of 5-6, and nobody was lost in 180 s in the support arm.
+- **Support: the ref group + `Kwark support mk1` (7,927) reached 5/5 on both seeds** - the only arm
+  that did - against 2/4 for the same-cost gun group (2 KIN + Hellstorm + LRM, 7,265) and 5/6, 4/6 for ref + KIN + PD
+  (7,749). In-combat repair is off (`Ship.CanRepair` needs 5 s without a hit), so the edge is the
+  hull soaking alpha; the attributable part is resupply: an `LLM Broadside LRM` runs 1.00 -> 0.08 ->
+  **1.00 at 60 s** with a supply bay and never recovers without one (50 ordnance per shuttle, one
+  shuttle per bay per 60 s, `OrdnanceSupplyBay.xml`).
+- **A missile boat is a magazine.** 72 ordnance, dry in 15-40 s; four LRM boats (1,840 production)
+  kept 2/4 and left the defender fleet at 4/4 untouched - same survival as the 5,146 head group,
+  zero kills.
+- **Harness:** `wing=` added to the untracked `UnitTests/Planets/PlanetScenarioTests.cs` - unlocks
+  all designs for both sides and pins every hangar, the way the arena's `PinHangars` does. Without it
+  a Dynamic bay has nothing buildable in a test empire and every carrier reads as a gun ship.
+  `fleetShipsStart` in the JSON still counts every spawned defender, not the fleet; `score.py`
+  counts the fleet's own first sample (`4/4`, where baseline v2 printed `4/6`).
+
 ## 2026-12-02 (bomber class ladder: custom magazine, cruiser line cost, PD III)
 
 - **Hand-built locker frigate** `game/Content/ShipDesigns/Prototypes/LLM Locker Frigate L1.design`
