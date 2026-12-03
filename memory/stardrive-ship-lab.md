@@ -1,5 +1,22 @@
 # ship lab
 
+## 2026-12-03 (published: station storage buys load, not supply; no station mod made)
+
+- The station-storage answer is **live**. `65a5cd8` and `eb819e4` were sitting local (the repo was
+  ahead 2), so publishing was a push: `1774561..eb819e4`, live `skill.html` md5-identical to the
+  repo copy (`9d846dd7...`), `ships.html` listing both `LLM Kuma Station Runner` and
+  `LLM Support Frigate L1`.
+- A clean rebuild first (`python3 build-site.py --source /mnt/fire/StarDrive --out /tmp/sitelab`,
+  93 designs, 30 tools, 159 specs, 60 matrix rows) produced **no diff** against the repo, so the
+  section had already been generated before the push and nothing was hand-edited.
+- The finding published as §7d "More station storage buys load, not supply": with the `stationcargo=`
+  bench lever at one seed (9092), a x2 hold takes the Kuma pickup 83 -> 147 and x4 -> 161, while the
+  125 shortfall and the stock-up turn do not move; at x4 the freighter's own hold is the limit and
+  the 153-hold Owl still wins on trips. `Basic Mining Station` has 428 of 784 cells free, so +320
+  cargo = ten `ContainerDeck`s (~120 cells, +240 credits).
+- Danny dropped the mod ("forget about the extra cargo"): no `.design` was touched, the lever stays
+  in `FreighterStationSupplyTests.cs` as a way to re-ask the question.
+
 ## 2026-12-03 (support slot: a 280-production frigate vs the 2,781 hull; carriers at 600 s)
 
 - **The picker counts hulls.** `FleetBuildRatios.yaml` = Support [1,2] at every tier, Carriers [3,5]
