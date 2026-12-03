@@ -1,5 +1,30 @@
 # ship lab
 
+## 2026-12-03 (support frigate variants: the third deck beats the gun, and the resupply does land)
+
+- **Corrected an earlier error in my own write-up**: the support resupply *does* land. The end-of-
+  flight 6/72 was read as failure; per-sample ordnance shows the missile boat 72 -> 6 by 45 s and back
+  to 72 at 93 s. `score.py` gained `ordMean` (mean ordnance fraction over the flight) for this.
+- **Two measurement bugs fixed in `score.py`**: the harness reports `ordnanceMax` = 66 for the frigate's
+  first minute and 354 after, so fractions are now normalised by the largest value each design ever
+  reported (the old `ordFloor` for the frigate was nonsense); and a re-flown rung left two jsons in
+  `data/<rung>/<seed>/`, double-counting rows - now only the newest json per rung+seed is scored.
+- **One shuttle carries ~141 ordnance**, not the 50 the `OrdnanceSupplyBay` description claims: the
+  unarmed mothership's pool falls in clean 141 steps (688 -> 547, 728 -> 587). The cap is tempo -
+  one launch per bay per `hangerTimerConstant` (60 s) - not ammunition stock.
+- **Built `LLM Support Frigate L2` (3 bays, 277) and `L3` (2 bays + 3 lockers, 255)** on the same
+  Heavy Gunboat layout as L1 (280), each differing from L1/L2 by one thing. All yard-clean at 100 %
+  completion, 172-176 % power, only the shared SlowWarp Major. Generator: `/tmp/mk_support_variants.py`.
+- **Measured (180 s, seeds 12345/777, same defender pool)**: L1 delivered 1-2 times, missile-boat mean
+  ammo 0.36-0.37, fleet hp 3.68-3.72, support hull 0.70-0.74 hp; L3 2 deliveries, 0.39-0.40, 3.95,
+  hull untouched; L2 3 deliveries, 0.42-0.44, 3.95, hull untouched. **Defender kills identical (1) in
+  all six flights** - resupply is measurable in ammo, not in kills at four warships vs six defenders.
+- **A gun on the support hull is paid for twice**: it spends the reserve it should ferry, and L1 is the
+  only ship in the arm that takes damage - all 26-30 % at 9 700 range before it closes, while the
+  unarmed variants fly to 400-3 000 m untouched. L3 is the better hull: cheapest, most ammo, no damage.
+- Docs: fleet-lab README new "Which support hull" section + corrected resupply bullet + hazards entry;
+  skill §7c rewritten on launches-per-60 s and the 141-round shuttle. Site rebuilt: 95 designs.
+
 ## 2026-12-03 (published: station storage buys load, not supply; no station mod made)
 
 - The station-storage answer is **live**. `65a5cd8` and `eb819e4` were sitting local (the repo was
