@@ -365,6 +365,14 @@ hulls orbiting killed 3/3 cruisers untouched, while on `Bombard` they killed 1/3
 they still fire back, they just stop chasing. So bombers on a line hull are a fit for a flank, not
 for the line.
 
+**The class threshold is the magazine, not the flag.** PD II needs ~950 delivered bombs, so hulls
+needed = 950 / bombs a hull, plus attrition. Vanilla stock bomb designs: 48 gunships (Light Ancient
+Bomber, 26 a hull), 18 frigates (Hellmaker, 90), 5 light cruisers (Sweeper, 264), 2 battleships
+(Alliance, 1 705) - cruisers are the first class where a line-sized formation pays. STSA inverts it
+because the mod's lockers are huge and **bays** bind: 2 Steamrunners (24x32, 8 bays, 776 bombs) wipe
+PD II at 310 s, while the 4-bay C9 needs 4 hulls and a B'rel (3 bays, 39 bombs) dies 0/6. Pick bays
+per surviving hull. Vanilla arms `combat-data/bb-class-*.txt`, STSA `specs/stsa-class-*.txt`.
+
 This is also where troop ships stop paying. Measured on `packed` (23 defenders): 30 troops land
 23, `TotalInvadeInjure` 5 takes 115 of their 300 HP on touchdown, and the remainder die killing
 one defender. Bombs are what buy that landing - they wipe the garrison (24 militia gone in 600 s)

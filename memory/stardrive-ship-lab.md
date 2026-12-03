@@ -9,6 +9,24 @@ Static GitHub Pages, served straight from `main` (`.nojekyll` present). Pages:
 `instrumentation.html`, plus generated payloads in `skill/`, `ships/`, `scripts/`
 and `instrumentation/`.
 
+## 2026-12-02 (which class carries the PD II bill: cruiser, at 5 hulls)
+
+- **Measured crossover to wipe a PD II world** (900 shield + 0.2/s recharge, `seed=41700`, 600 s,
+  `combat-data/bb-class-*.txt`): **48 gunships** (`Light Ancient Bomber`, 2 bays, 26 bombs a hull;
+  24 hulls = 525 bombs floor 388, 36 = 827 floor 86, 48 = **wiped 94 s**), **18 frigates**
+  (`Hellmaker mk1-a`, 6 bays, 90 a hull; 15 = 885 floor 30, 16 breaks shield but pop only 3.33 ->
+  1.80, 18 = **wiped 116 s**), **5 light cruisers** (`Sweeper mk1-a`, 7 bays, 264 a hull; 4 = 873
+  floor 58, 5 = **wiped 174 s** 5/5 alive), **2 battleships** (`Alliance`, 1 705 a hull).
+- **Cruiser is the first class a line-sized formation pays in.** Bays are nearly flat up the ladder
+  (2 / 6 / 7 / 10) while capacity is 26 / 90 / 264 / 1 705, so going up a class buys magazine, not
+  launchers. Frigates are not cheaper: 18 hulls, 5 dead, for the same world.
+- Small hulls die while emptying (14 frigates end 6/14, deliver 818 of 1 260); the cruiser wing ends
+  5/5. First bomb times invert the class order: 23 s cruiser, 35 gunship, 45 frigate, 85-91 s
+  battleship.
+- Caveat: stock designs only; vanilla ships no corvette/frigate mainline bomb hull, so the counts
+  are what the roster buys, not a hull-volume limit. Written into the lab skill ("Which class
+  carries the bill") and `BOMBER-SCENARIOS.md` §21; site rebuilt; not pushed.
+
 ## 2026-12-02 (vanilla's bomb hull is a battleship, and `Bombard` costs the line)
 
 - Vanilla has one bomb module, `NuclearBombBay2x2` (4 internal, 2x2); the magazine is

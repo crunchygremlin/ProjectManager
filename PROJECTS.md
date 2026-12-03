@@ -1,22 +1,35 @@
 # Projects
 
-Generated 2026-12-01 23:48 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-02 20:40 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-01 | 0 | 0 | 2026-12-01 23:47 specs/federation-line-plan.md |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-01 | 0 | 0 | 2026-12-01 23:47 skill/SKILL.md |
+| `~/Code/STSA-Ship` | main | 2026-12-01 | 1 | 4 | 2026-12-02 20:40 specs/stsa-planet.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-01 | 2 | 0 | 2026-12-02 20:40 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-11-29 | 23 | 618 | 2026-12-01 23:44 game/blackbox.log |
+| `/mnt/fire/StarDrive` | main | 2026-11-29 | 23 | 620 | 2026-12-02 20:40 combat-data/BOMBER-SCENARIOS.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
 
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
+
+### ~/Code/STSA-Ship
+
+- 2026-12-02 20:40  specs/stsa-planet.md
+- 2026-12-02 20:38  specs/stsa-class-sr2.txt
+- 2026-12-02 20:38  specs/stsa-class-sr1.txt
+- 2026-12-02 20:38  specs/stsa-class-d72.txt
+- 2026-12-02 20:38  specs/stsa-class-brel6.txt
+
+### ~/Code/stardrive-ship-lab
+
+- 2026-12-02 20:40  skill/SKILL.md
+- 2026-12-02 20:40  skill.html
 
 ### ~/Code/era-explorer
 
@@ -79,7 +92,9 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-01 23:44  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-02 20:39  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-02 20:36  blackbox-class.log.old
+- 2026-12-02 20:36  blackbox-class.log
 - 2026-12-01 23:42  blackbox-planet.log.old
 - 2026-12-01 23:42  blackbox-planet.log
 - 2026-12-01 23:40  UnitTests/Ships/FreighterStationSupplyTests.cs

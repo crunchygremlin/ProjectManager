@@ -1,5 +1,17 @@
 # STSA-Ship
 
+## 2026-12-02 (STSA class ladder at PD II: bays bind, not magazine)
+
+- **The mod inverts vanilla's class rule.** STSA's big lockers make every hull a magazine, so what
+  binds is **bays**: 8-bay `Steamrunner mk3 invasion ship` (24x32, `troopShip`) 2 hulls = 1 111
+  bombs, **wiped 310 s**, 2/2 alive; 1 hull = 738 bombs, floor 238. The 4-bay C9 needs 4 hulls
+  (wiped 302 s) and the 8-bay `LLM-D7 Bomber mk1` carries only 104 bombs a hull (2 hulls = 204,
+  floor 707).
+- **Corvettes/frigates cannot pay it.** `LLM-B'rel Bomber mk1` (3 bays, 39 bombs a hull) at 6 hulls
+  delivered 176 bombs, floor 737, **0/6 alive** - PD II fire kills them before the magazine runs.
+- Specs `specs/stsa-class-{sr1,sr2,brel6,d72}.txt`, written up in `specs/stsa-planet.md` and the hub
+  `stsa-ship-lab` skill; the vanilla half (48/18/5/2 hulls) is in `stardrive-ship-lab`.
+
 ## 2026-12-02 (G4 Sovereign Vanguard: the 180-degree battery closes the Lance's ceiling)
 
 - **Built:** `LLM-Sovereign Vanguard mk1`, 1,096/1,096 cells, 0 compile errors, build 8,350,
