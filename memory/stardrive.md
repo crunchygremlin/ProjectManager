@@ -2,6 +2,61 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-02 — the station freighter loses, and the reason is the station's own buffer
+
+- **New design.** `game/Content/ShipDesigns/Prototypes/LLM Kuma Station Runner.design` — Kulrathi
+  `Kuma Oki` (156 cells, four 2x2 engine mounts), 3 `ContainerDeck` + 2 `LargeCargoHold` + 1
+  `MediumCargoHold` = 161 cargo, 2 x `WarpEngine_2x2` + 2 x `FrigateEngine`, 3 reactors, 71 conduit
+  filler. Gate 1: role freighter, completion 100, 0 issues, mass 405, `stl` 315, `ftl` 82,444,
+  306 credits (stock L 587). Built with `combat-data/tools/mkdesign.py` (spec json) plus a throwaway
+  filler pass for the empty cells; mkdesign alone leaves ~35 % of the hull empty and drops engines
+  it cannot route power to.
+- **Flown against the same five-station cluster** (`combat-data/station-scenarios.txt` now 13 lines;
+  seeds 12345 and 777, `PASS station`, ~97 s): Kuma 1,054-1,056 / 1,147-1,154 / 1,169-1,200 shipped,
+  stocked turn 44-45 / 26-27 / 12-13 — against `LLM Owl Freighter` (153 hold) 1,099-1,102 / 1,183-1,188
+  / 1,204-1,211, stocked 39 / 25 / 11. It never wins. The 161 hold loads 84.6 a trip against the Owl's
+  78.7 and eight ships deliver the same food, because a station only takes 160
+  (`MaxSupplyForMiningStation`), so a bigger hold has nowhere to unload the difference.
+- **Warp, not thrust, is the trip.** The first fit was 3 frigates + 1 warp core: `stl` 467 / `ftl`
+  42,884, delivered 1,040 / 1,162 / 1,169. Swapping one frigate for a second warp core gave `stl` 315 /
+  `ftl` 82,444 and 1,054 / 1,154 / 1,200 — same loads (13-14 against 14), so neither engine split pays
+  for the hull's mass (405 against the Owl's 288).
+- **Published.** SKILL.md §7d has the new table (all four designs re-quoted from the 13-line run), the
+  "dedicated station freighter has nothing left to buy" subsection, and a note that appending a row
+  re-rolls every earlier row's seed. Site rebuilt and pushed (`1774561`, live md5-verified).
+- Game repo still uncommitted: the new test + csproj + this design + SKILL.md sit beside the 15 dirty
+  upstream-overlapping files, so the `origin/main` merge is still a commit-then-pull job.
+
+## 2026-12-02 — station supply benched; planetary rearm is not food
+
+- **The bench.** `UnitTests/Ships/FreighterStationSupplyTests.cs` (registered in
+  `SDUnitTests.csproj`), the local-only `station` verb in the ignored
+  `UnitTests/bin/Debug/_runner/Program.cs`, spec `combat-data/station-scenarios.txt` (ignored, like
+  `cargo-scenarios.txt`). One surplus colony, five `Basic Mining Station`s 250,000 away, the real
+  `PickupGoodsForStation`/`DropOffGoodsForStation` plan, 100 turns. `PASS station (71.7 s)`, exit 0;
+  seed 12345 and 777 agree within 3 % and in the same order.
+- **What it found.** A Basic Mining Station refines 4 points and the shipped content burns 0.25 food
+  per point (`game/Content/Globals.yaml:46`; the code default in `GamePlayGlobals.cs:46` is 1), so a
+  station eats 1 food/turn. Five stations want 5/turn and hold 800 together (160 each = half hold).
+  S (hold 11): 2/4/8 ships deliver 198/396/792, only 8 stock the cluster (turn 19-20). L (174):
+  1,077-1,082 / 1,144 / 1,190-1,194, stocked 37/23/10, but 8 ships leave 803 food in their own holds.
+  LLM (153): 1,097-1,100 / 1,188-1,193 / 1,197-1,204, stocked 37-38/24-25/11. A pair of Ls covers the
+  cluster; extra ships fill the buffer sooner, then park cargo nobody takes. Stations have no inbound
+  reservation, so the test counts ships already bound for each station itself.
+- **Planet on orbiting ships.** `Planet.UpdateOwnedPlanet` -> `GeodeticManager.AffectNearbyShips`
+  (`Planet.cs:885`, `GeodeticManager.cs:181-236`): own/allied ships within 7,000, orbiting or tethered
+  get ordnance and power (colony `Level x 5` with a space port, x2 without, x0.1 in space combat;
+  power x10), a platform to full magazine, a shield charge when not in recent combat, and troop heal;
+  own-loyalty troops load from the garrison out of space combat. No food or production: station food
+  comes only by freighter. Written into SKILL.md §7d.
+- **Pull status.** 49 ahead / 38 behind, 641 dirty. `git merge-tree HEAD origin/main` is clean (0
+  conflicts) and no untracked name collides with an upstream path, so commit + `pull --no-rebase` is
+  the safe move; `--rebase` (49 replays) is untested. But 15 dirty files are also changed upstream
+  (README, `ShipAI.Combat.cs`, `Empire.cs`, `CombatTelemetry.cs`, `LoyaltyChanges.cs`,
+  `SpatialManager.cs`, `Planet.cs`, `UniverseState.cs`, both csproj, `CombatDataCollectionTests.cs`,
+  `StarDriveTest(.Context).cs`, SKILL.md, `docs/code-findings.md`), so a pull is refused until they
+  are committed. Build and rerun the suite after the merge.
+
 ## 2026-12-01 (UTC) — the fleet task's planet assault: sequence, gates, knob map
 
 - **Path.** `Fleet.UpdateAI` → `EvaluateTask` (`Fleet.cs:785`) → `DoAssaultPlanet` (:1050) steps 0–8:

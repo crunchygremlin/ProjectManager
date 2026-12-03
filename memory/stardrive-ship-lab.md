@@ -9,6 +9,43 @@ Static GitHub Pages, served straight from `main` (`.nojekyll` present). Pages:
 `instrumentation.html`, plus generated payloads in `skill/`, `ships/`, `scripts/`
 and `instrumentation/`.
 
+## 2026-12-02 (station bench + the station freighter published; site was 4 commits behind)
+
+- The repo was **ahead of `origin/main` by 4 commits** (the bomber/PD II work), so the live site had no
+  station data at all. Pushed those, then rebuilt on top.
+- `build-site.py --source /mnt/fire/StarDrive` now yields **91 designs**, 60 matrix rows, 159 specs.
+  `skill.html` carries the five-station food table, the four station rules, the planetary-rearm
+  finding and the new "A dedicated station freighter has nothing left to buy" subsection; `ships.html`
+  gained `LLM Kuma Station Runner` with its grid and signature.
+- Fixed a stale lede: `ships.html` said "Thirty-eight hand-authored era-1 hulls" while listing 90; it
+  now prints `len(designs)`.
+- Published as `1774561`, live `skill.html` md5-verified against the repo copy.
+
+## 2026-12-02 (vanilla baseline v1 pinned: 6 rungs, anchor exact, 36 flights)
+
+- `combat-data/baseline-v1/` — `ladder.tsv` + `run.sh` + `score.py` + `README.md`. Vanilla,
+  blackbox (no game-code change). Combined Arms is deferred as a separate project until Danny says
+  otherwise; STSA stays a baseline to port, not the working target.
+- Pinned: 180 s, seeds `12345 777 9 42 2024 31337`, preset `bare`, one line per file, one process
+  per flight, no `orders`/`stance`/`fleetstance`/`tactic`/`difficulty`. Reference group is flight a
+  (`KIN R6 Dual`, `Hellstorm PD4`, `Broadside LRM`, `Intcept PD`) in `escort=`.
+- Win rule is **survival only** (`escortsEnd > 0`): the harness has no attribution and the fleet
+  dies with the reference group untouched at `r1` seeds 9/42/777 (escort hp 4.0/4.0), so "fleet lost
+  a ship" cannot be credited to it. Fleet losses stay in the row as `fleetLost`/`fleetStrengthEnd`.
+- Ladder, outcome at 6 seeds: `control` 2/4 reference alive (fleet 4/6, 26248, step 3 every seed),
+  `r1_spearhead` 4/4, `r2_hellmaker` 4/4, `r3_mixed` (Apollo+Hellmaker) **1-3/4, the only rung with
+  spread**, `r4_apollo` 0/4 with the fleet intact at 42 254-42 308, `r5_dreadnought` 0/4.
+- Anchor PASS: `control` at seed 12345 = escorts 2/4, fleet 4/6, step 3, strength 26247.457,
+  identical at all six seeds (only escort hp moves, 1.59-1.69). 36 flights, 0 fail, 0 hang; the
+  30-flight sweep takes 93 s.
+- Rung hazards measured: two `Hunter mk1-a` pooled 601 against a 625 minimum ->
+  `FailedToCreateAFleet`; `Sweeper` (bomber), `ManOfWar` (troopShip) and 3x Hellmaker form no fleet;
+  **`IronMaiden mk1` hangs** (3.5 min wall clock past a 180 s duration, spamming
+  `ThreatMatrix.SetSeen does not accept our own ships!`, no JSON) — `run.sh` now times out each
+  flight at 120 s.
+- Recorded in `FLEET-SCENARIOS.md` §Baseline v1; `results.csv` is the training-row shape (one row
+  per rung+seed, knobs included).
+
 ## 2026-12-02 (which class carries the PD II bill: cruiser, at 5 hulls)
 
 - **Measured crossover to wipe a PD II world** (900 shield + 0.2/s recharge, `seed=41700`, 600 s,
