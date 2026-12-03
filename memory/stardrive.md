@@ -2,6 +2,26 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-03 — a supplier buys survival, and the support slot is only a label (measured)
+
+- **Question.** Fly L3 into a window that actually empties a magazine, then check what the picker does
+  for a race with no non-salvage support design.
+- **600 s, reference arm, fifth slot only** (seeds 12345/777/4242): the lone Broadside is destroyed at
+  37-40 s on every seed, so the unsupported arm never fires a second magazine; it trades all 4 ships
+  for all 4 defenders. L2 keeps the boat to 430-600 s (4-7 refills), 9 of 15 ships, wins 3/3; L3 has
+  4-5 refills, 4 of 15, wins 2/3; L1 dies at 174-211 s and wins 1/3.
+- **Mechanism.** L2 (3 bays) refilled 16 times to L3's 14 over 600 s: 698/728 ordnance funds about
+  five 141-round shuttles, so past ~5 loads the pool, not the bay count, is the limit. The 180 s
+  "third bay = one extra delivery" is the bay-limited regime only.
+- **Picker.** `CanBuildSupportShips` is set only for `Role=support && !IsSalvageShip`, and the role is
+  the `.design` header (`RoleData` recomputes only in the yard or with `--fix-roles`). Without it
+  `MinSupport` is forced to 0, nothing is substituted, and `ShipsPerFullFleet` is one smaller. In
+  vanilla, Opteris has no non-salvage support design at all; Corsair, Draug, Kulrathi, Ralyeh and
+  Vulfar declare support on hulls with no bay and no drone, so the slot fills with a ship that
+  supplies nothing.
+- **Written up** in `combat-data/fleet-lab/README.md` (new 600 s section, ring-index spawn hazard) and
+  SKILL.md §7c; site republished. Ladder rungs `dry_core`, `dry_core_l1/l2/l3` fly with DURATION=600.
+
 ## 2026-12-02 — more station storage buys load, not supply (measured)
 
 - **Question asked:** if a station were modded with more storage, would it change the supply result?

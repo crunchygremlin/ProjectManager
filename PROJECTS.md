@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-03 00:09 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-03 00:16 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-02 | 3 | 19 | 2026-12-02 23:58 specs/mod-patches/0001-corsair-heavyfrigate-hull.py |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-02 | 0 | 0 | 2026-12-02 23:57 state.html |
+| `~/Code/STSA-Ship` | main | 2026-12-02 | 3 | 24 | 2026-12-03 00:15 specs/vulcan-line-plan.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 0 | 0 | 2026-12-03 00:16 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-03 | 22 | 632 | 2026-12-03 00:09 combat-data/fleet-lab/specs/dry_l2-12345.txt |
+| `/mnt/fire/StarDrive` | main | 2026-12-03 | 22 | 632 | 2026-12-03 00:16 combat-data/fleet-lab/specs/lc300_guns-12345.txt |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -20,17 +20,22 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
+- 2026-12-03 00:15  specs/vulcan-line-plan.md
+- 2026-12-03 00:15  specs/corsair-line-plan.md
+- 2026-12-03 00:12  specs/bench-vul.txt
+- 2026-12-03 00:12  specs/bench-cor.txt
+- 2026-12-03 00:11  tools/aar.py
+- 2026-12-03 00:11  specs/layouts/LLM-Taurik Lance mk1.layout
+- 2026-12-03 00:11  specs/layouts/LLM-Minta Vanguard mk1.layout
+- 2026-12-03 00:11  specs/layouts/LLM-Blackwake Frigate mk1.layout
+- 2026-12-03 00:11  specs/bench-c1.txt
+- 2026-12-03 00:10  specs/layouts/LLM-Hunter Lance mk1.layout
+- 2026-12-03 00:10  designs/vul
+- 2026-12-03 00:10  designs/cor
 - 2026-12-02 23:58  specs/mod-patches
-- 2026-12-02 23:57  specs/vulcan-line-plan.md
-- 2026-12-02 23:55  tools/aar.py
-- 2026-12-02 23:54  specs/bench-vul.txt
 - 2026-12-02 23:54  specs/bench-c1vul.txt
-- 2026-12-02 23:54  specs/bench-c1.txt
 - 2026-12-02 23:53  tools/race-brief.py
-- 2026-12-02 23:53  specs/layouts/LLM-Minta Vanguard mk1.layout
-- 2026-12-02 23:53  designs/vul
 - 2026-12-02 23:53  designs/c1
-- 2026-12-02 23:51  specs/layouts/LLM-Hunter Lance mk1.layout
 - 2026-12-02 23:14  specs/romulan-line-plan.md
 - 2026-12-02 23:13  specs/bench-rom.txt
 - 2026-12-02 23:12  tools/bench.py
@@ -104,8 +109,8 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-03 00:07  UnitTests/Planets/PlanetScenarioTests.cs
-- 2026-12-03 00:07  game/StarDrive
+- 2026-12-03 00:15  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-12-03 00:09  game/StarDrive
 - 2026-12-02 23:54  game/Content/ShipDesigns/Prototypes/LLM Support Frigate L3.design
 - 2026-12-02 23:54  game/Content/ShipDesigns/Prototypes/LLM Support Frigate L2.design
 - 2026-12-02 23:54  game/Content/ShipDesigns/Prototypes/LLM Support Frigate L1.design
@@ -756,6 +761,10 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-18 02:27  game/Content/ShipDesigns/TEST_Carrier_Med.design
 - 2026-11-17 23:44  UnitTests/AITests/Empire/TreatyVsWarPlanTests.cs
 - 2026-11-17 21:24  docs/milestones.html
+- 2026-11-17 03:13  docs/era-explorer
+- 2026-11-17 00:45  docs/kit-plan.md
+
+ilestones.html
 - 2026-11-17 03:13  docs/era-explorer
 - 2026-11-17 00:45  docs/kit-plan.md
 
