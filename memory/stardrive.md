@@ -12,13 +12,26 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 - **Answer: the load grows, the shortage does not.** Two ships, five stations at 5/turn: station hold
   160 -> Kuma 83.3 pickup / 1,050 arrived, short 125, stocked turn 44; hold 320 -> 146.6 / 1,760,
   short 126, turn 44; hold 640 -> 161.0 / 1,932, short 120, turn 42. Owl: 78.1/1,093, 133.1/1,863,
-  153.0/2,142 with short 106/109/108. The shortfall is the queue for a first delivery, not the cap.
+  153.0/2,142 with short 106/109/108. The shortage is not set by the cap.
+- **The shortage is the one-hop burn, and a second ship per station does not cut it** (2026-12-02,
+  same seed 9092, 5 stations at 5/turn, 100 turns, 8-line spec `station-pairs-scenarios.txt`):
+  0.4 ships/station (2) -> Kuma 1,050 delivered, short 118, fed from turn 42; **1 per station (5) ->
+  1,168, short 58, turn 12**; 2 per station (10) -> 1,189, short 60, turn 13, **1,060 still aboard**;
+  4 per station (20) -> 1,187, short 57, turn 12, **2,716 aboard**. Owl the same shape (1,100/111,
+  1,188/53, 1,198/53, 1,216/51). So one ship per station is the whole lever; past it the stations
+  only take one load's room (`Room = MaxSupplyForMiningStation`) and the extra ships load and come
+  back full - stations reserve no inbound room, which is the missing `IncomingFood`.
+- **The floor is travel time**: short ~57 food = 5 stations x ~11 turns of flight, which is why no
+  fleet size moves it. Per-ship deliveries fall 525 -> 234 -> 119 -> 59.
 - **At 4x the ship is the limit and the slow hull still loses** - Kuma loads its full 161 and leaves
   161 aboard, the 153-hold Owl delivers 10 % more on 14 trips to 13. 4 and 8 ships at 2x keep the
   same order (Kuma stocked 28/13, Owl 25/12).
 - **The mod costs ~120 cells** (ten `ContainerDeck`s = +320 cargo) on a station using 356 of 784
   cells, and `BestStationWeCanBuild` gives every colony the heavy design.
-- Written into SKILL.md §7d as "More station storage buys load, not supply". Site not republished.
+- Written into SKILL.md §7d as "More station storage buys load, not supply". The section and the
+  runner design are now **published** on the lab site (`1774561..eb819e4`). The bench file and
+  `LLM Kuma Station Runner.design` are committed in the game repo as `acb48ec10` (the csproj
+  `Compile Include` lines go with the other untracked harnesses and stay local).
 
 ## 2026-12-02 — the station freighter loses, and the reason is the station's own buffer
 
