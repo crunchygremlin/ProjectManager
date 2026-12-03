@@ -1,6 +1,6 @@
 # Projects
 
-Generated 2026-12-02 21:10 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-02 22:56 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
@@ -10,7 +10,7 @@ Generated 2026-12-02 21:10 by `projects.sh`. Refresh after a session: `~/Code/pr
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-02 | 23 | 621 | 2026-12-02 21:09 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-12-02 | 23 | 621 | 2026-12-02 22:56 combat-data/skills/llm-ship-construction/SKILL.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -94,19 +94,19 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-02 21:09  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-02 22:56  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-02 22:53  UnitTests/Ships/FreighterStationSupplyTests.cs
+- 2026-12-02 21:24  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-12-02 21:24  game/StarDrive
 - 2026-12-02 21:02  game/Content/ShipDesigns/Prototypes/LLM Kuma Station Runner.design
 - 2026-12-02 20:36  blackbox-class.log.old
 - 2026-12-02 20:36  blackbox-class.log
 - 2026-12-01 23:42  blackbox-planet.log.old
 - 2026-12-01 23:42  blackbox-planet.log
-- 2026-12-01 23:40  UnitTests/Ships/FreighterStationSupplyTests.cs
 - 2026-12-01 23:36  UnitTests/SDUnitTests.csproj
-- 2026-12-01 22:54  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-01 22:39  game/Content/ShipDesigns/Prototypes/LLM Owl Freighter.design
 - 2026-12-01 21:27  UnitTests/Ships/FreighterCargoTests.cs
 - 2026-12-01 21:18  UnitTests/StarDriveTest.cs
-- 2026-12-01 21:18  game/StarDrive
 - 2026-12-01 01:14  game/Content/ShipDesigns/Human/Military/Sweeper mk4-f.design
 - 2026-11-30 22:44  Ship_Game/Universe/SolarBodies/PlanetTypes.cs
 - 2026-11-30 22:41  Ship_Game/Universe/UniverseState.cs

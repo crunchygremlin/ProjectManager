@@ -2,6 +2,24 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-02 — more station storage buys load, not supply (measured)
+
+- **Question asked:** if a station were modded with more storage, would it change the supply result?
+- **Lever added.** `stationcargo=` on the `station` runner (`FreighterStationSupplyTests.Settings`,
+  applied as `station.CargoSpaceMax *= x` after spawn) - the same change a cargo-mod actually makes,
+  since `MiningStationCargoSpaceMax` is half of it. Spec `combat-data/station-buffer-scenarios.txt`
+  (ignored), all lines `seed=9092` so the hold is the only variable. `PASS station (71 s)`.
+- **Answer: the load grows, the shortage does not.** Two ships, five stations at 5/turn: station hold
+  160 -> Kuma 83.3 pickup / 1,050 arrived, short 125, stocked turn 44; hold 320 -> 146.6 / 1,760,
+  short 126, turn 44; hold 640 -> 161.0 / 1,932, short 120, turn 42. Owl: 78.1/1,093, 133.1/1,863,
+  153.0/2,142 with short 106/109/108. The shortfall is the queue for a first delivery, not the cap.
+- **At 4x the ship is the limit and the slow hull still loses** - Kuma loads its full 161 and leaves
+  161 aboard, the 153-hold Owl delivers 10 % more on 14 trips to 13. 4 and 8 ships at 2x keep the
+  same order (Kuma stocked 28/13, Owl 25/12).
+- **The mod costs ~120 cells** (ten `ContainerDeck`s = +320 cargo) on a station using 356 of 784
+  cells, and `BestStationWeCanBuild` gives every colony the heavy design.
+- Written into SKILL.md §7d as "More station storage buys load, not supply". Site not republished.
+
 ## 2026-12-02 — the station freighter loses, and the reason is the station's own buffer
 
 - **New design.** `game/Content/ShipDesigns/Prototypes/LLM Kuma Station Runner.design` — Kulrathi
