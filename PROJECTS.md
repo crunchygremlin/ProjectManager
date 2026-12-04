@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-03 00:16 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-03 21:31 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-02 | 3 | 24 | 2026-12-03 00:15 specs/vulcan-line-plan.md |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 0 | 0 | 2026-12-03 00:16 state.html |
+| `~/Code/STSA-Ship` | main | 2026-12-02 | 12 | 96 | 2026-12-03 21:31 docs/lines.html |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 0 | 0 | 2026-12-03 21:30 skill/SKILL.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-03 | 22 | 632 | 2026-12-03 00:16 combat-data/fleet-lab/specs/lc300_guns-12345.txt |
+| `/mnt/fire/StarDrive` | main | 2026-12-03 | 11 | 628 | 2026-12-03 21:31 UnitTests/StarDriveTestContext.cs |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -20,33 +20,114 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
+- 2026-12-03 21:31  docs/lines.html
+- 2026-12-03 21:30  tools/build-lines-page.py
+- 2026-12-03 21:30  specs/race-lines.md
+- 2026-12-03 21:25  tools/race-record.py
+- 2026-12-03 21:25  tools/aar.py
+- 2026-12-03 01:31  docs/stsa-data.json
+- 2026-12-03 01:31  docs/status.md
+- 2026-12-03 01:31  docs/status.html
+- 2026-12-03 01:31  docs/roster.md
+- 2026-12-03 01:31  docs/roster.html
+- 2026-12-03 01:31  docs/klingon-line.html
+- 2026-12-03 01:31  docs/index.html
+- 2026-12-03 01:04  specs/bench-races.txt
+- 2026-12-03 01:03  tools/race-fill.py
+- 2026-12-03 01:03  specs/layouts/LLM-Ward Sitving mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Ward Sitving mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Ward Sitving mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Wake Corsair mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Wake Corsair mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Wake Corsair mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Taurik Lance mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Talon V1 Starglider mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Talon V1 Starglider mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Talon V1 Starglider mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Talon Astarte mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Talon Astarte mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Talon Astarte mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Sehlat Sovar mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Sehlat Sovar mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Sehlat Sovar mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Sabre Kimal mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Sabre Kimal mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Sabre Kimal mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Sabre Defiant mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Sabre Defiant mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Sabre Defiant mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Psalm Priest mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Psalm Priest mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Psalm Priest mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Node Interceptor mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Node Interceptor mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Node Interceptor mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Ledger Corsair mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Ledger Corsair mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Ledger Corsair mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Fang Type V mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Fang Type V mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Fang Type V mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Claw Pitsaw mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Claw Pitsaw mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Claw Pitsaw mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Chitin Worker mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Chitin Worker mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Chitin Worker mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Charger Seeker mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Charger Seeker mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Charger Seeker mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Chain Insidious mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Chain Insidious mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Chain Insidious mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Bloom Coppice mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Bloom Coppice mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Bloom Coppice mk1.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Blade OneWing mk3.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Blade OneWing mk2.layout
+- 2026-12-03 01:03  specs/layouts/LLM-Blade OneWing mk1.layout
+- 2026-12-03 01:03  docs/designs/LLM-Blade OneWing mk3.design
+- 2026-12-03 01:03  docs/designs/LLM-Blade OneWing mk2.design
+- 2026-12-03 01:03  docs/designs/LLM-Blade OneWing mk1.design
+- 2026-12-03 01:03  designs/LLM-Blade OneWing mk3.design
+- 2026-12-03 01:03  designs/LLM-Blade OneWing mk2.design
+- 2026-12-03 01:03  designs/LLM-Blade OneWing mk1.design
+- 2026-12-03 01:03  designs/fed/LLM-Sabre Defiant mk3.design
+- 2026-12-03 01:03  designs/fed/LLM-Sabre Defiant mk2.design
+- 2026-12-03 01:03  designs/fed/LLM-Sabre Defiant mk1.design
+- 2026-12-03 01:03  designs/car/LLM-Sabre Kimal mk3.design
+- 2026-12-03 01:03  designs/car/LLM-Sabre Kimal mk2.design
+- 2026-12-03 01:03  designs/car/LLM-Sabre Kimal mk1.design
+- 2026-12-03 01:01  designs/vul
+- 2026-12-03 00:55  designs/orion
+- 2026-12-03 00:55  designs/dom
+- 2026-12-03 00:55  designs/cor
+- 2026-12-03 00:55  designs/c1
+- 2026-12-03 00:55  designs/borg
+- 2026-12-03 00:52  designs/rom
 - 2026-12-03 00:15  specs/vulcan-line-plan.md
 - 2026-12-03 00:15  specs/corsair-line-plan.md
 - 2026-12-03 00:12  specs/bench-vul.txt
 - 2026-12-03 00:12  specs/bench-cor.txt
-- 2026-12-03 00:11  tools/aar.py
 - 2026-12-03 00:11  specs/layouts/LLM-Taurik Lance mk1.layout
 - 2026-12-03 00:11  specs/layouts/LLM-Minta Vanguard mk1.layout
 - 2026-12-03 00:11  specs/layouts/LLM-Blackwake Frigate mk1.layout
 - 2026-12-03 00:11  specs/bench-c1.txt
 - 2026-12-03 00:10  specs/layouts/LLM-Hunter Lance mk1.layout
-- 2026-12-03 00:10  designs/vul
-- 2026-12-03 00:10  designs/cor
 - 2026-12-02 23:58  specs/mod-patches
 - 2026-12-02 23:54  specs/bench-c1vul.txt
 - 2026-12-02 23:53  tools/race-brief.py
-- 2026-12-02 23:53  designs/c1
 - 2026-12-02 23:14  specs/romulan-line-plan.md
 - 2026-12-02 23:13  specs/bench-rom.txt
 - 2026-12-02 23:12  tools/bench.py
 - 2026-12-02 23:10  specs/layouts/LLM-Veles Talon mk1.layout
 - 2026-12-02 21:03  specs/cardassia-line-plan.md
-- 2026-12-02 21:03  designs/rom
 - 2026-12-02 21:02  specs/benchmark-ladder.md
 - 2026-12-02 21:01  tools/shiplayout.py
 - 2026-12-02 20:58  specs/layouts/LLM-V6 GallantWing mk1.layout
 - 2026-12-02 20:57  specs/bench-probe.txt
 - 2026-12-02 20:57  specs/bench-ladder.json
+- 2026-12-01 22:42  docs/designs/LLM-C9 Warblood Bombardier mk1.design
 
 ### ~/Code/era-explorer
 
@@ -109,8 +190,27 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-03 00:15  UnitTests/Planets/PlanetScenarioTests.cs
-- 2026-12-03 00:09  game/StarDrive
+- 2026-12-03 21:31  UnitTests/StarDriveTestContext.cs
+- 2026-12-03 21:31  UnitTests/Ships/CombatDataCollectionTests.cs
+- 2026-12-03 21:31  StarDrive.csproj
+- 2026-12-03 21:31  Ship_Game/Universe/UniverseState.cs
+- 2026-12-03 21:31  Ship_Game/Universe/SolarBodies/Planet/Planet.cs
+- 2026-12-03 21:31  Ship_Game/Spatial/SpatialManager.cs
+- 2026-12-03 21:31  Ship_Game/Ships/Components/LoyaltyChanges.cs
+- 2026-12-03 21:31  Ship_Game/Ships/CombatTelemetry.cs
+- 2026-12-03 21:31  Ship_Game/Empire.cs
+- 2026-12-03 21:31  Ship_Game/AI/ShipAI/ShipAI.Combat.cs
+- 2026-12-03 21:31  README.md
+- 2026-12-03 21:31  game/StarDrive
+- 2026-12-03 21:31  docs/code-findings.md
+- 2026-12-03 21:30  Ship_Game/Utils/Log.cs
+- 2026-12-03 21:30  Ship_Game/Universe/SolarBodies/SolarSystemBody.cs
+- 2026-12-03 21:30  Ship_Game/Universe/SolarBodies/PlanetTypes.cs
+- 2026-12-03 21:30  Ship_Game/Universe/SolarBodies/GeodeticManager.cs
+- 2026-12-03 21:30  Ship_Game/Troops/Troop.cs
+- 2026-12-03 21:30  Ship_Game/Ships/Ship_Events.cs
+- 2026-12-03 21:30  Ship_Game/Commands/Goals/AssaultBombers.cs
+- 2026-12-03 21:30  Ship_Game/Bomb.cs
 - 2026-12-02 23:54  game/Content/ShipDesigns/Prototypes/LLM Support Frigate L3.design
 - 2026-12-02 23:54  game/Content/ShipDesigns/Prototypes/LLM Support Frigate L2.design
 - 2026-12-02 23:54  game/Content/ShipDesigns/Prototypes/LLM Support Frigate L1.design
@@ -128,27 +228,12 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-02 20:36  blackbox-class.log
 - 2026-12-01 23:42  blackbox-planet.log.old
 - 2026-12-01 23:42  blackbox-planet.log
-- 2026-12-01 23:36  UnitTests/SDUnitTests.csproj
 - 2026-12-01 22:39  game/Content/ShipDesigns/Prototypes/LLM Owl Freighter.design
-- 2026-12-01 21:27  UnitTests/Ships/FreighterCargoTests.cs
-- 2026-12-01 21:18  UnitTests/StarDriveTest.cs
 - 2026-12-01 01:14  game/Content/ShipDesigns/Human/Military/Sweeper mk4-f.design
-- 2026-11-30 22:44  Ship_Game/Universe/SolarBodies/PlanetTypes.cs
-- 2026-11-30 22:41  Ship_Game/Universe/UniverseState.cs
-- 2026-11-30 22:41  Ship_Game/Universe/SolarBodies/SolarSystemBody.cs
-- 2026-11-30 22:41  Ship_Game/Empire.cs
-- 2026-11-30 22:24  Ship_Game/Commands/Goals/AssaultBombers.cs
-- 2026-11-30 21:26  Ship_Game/Universe/SolarBodies/GeodeticManager.cs
-- 2026-11-30 21:26  Ship_Game/Ships/CombatTelemetry.cs
-- 2026-11-30 21:23  Ship_Game/Universe/SolarBodies/Planet/Planet.cs
-- 2026-11-30 21:19  Ship_Game/Bomb.cs
-- 2026-11-30 21:17  Ship_Game/AI/ShipAI/ShipAI.Combat.cs
-- 2026-11-29 14:38  UnitTests/StarDriveTestContext.cs
 - 2026-11-29 14:14  game/board-diag.txt
 - 2026-11-29 08:50  game/Content/ShipDesigns/Prototypes/LLM Kestrel TA1 SR.design
 - 2026-11-29 08:50  game/Content/ShipDesigns/Prototypes/LLM Kestrel TA1 Flak SR.design
 - 2026-11-29 06:56  game/Content/ShipDesigns/Prototypes/LLM Kestrel TA1.design
-- 2026-11-29 03:12  UnitTests/Ships/CombatDataCollectionTests.cs
 - 2026-11-28 23:56  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV9.design
 - 2026-11-28 23:50  game/Content/ShipDesigns/Prototypes/LLM Kestrel Talon.design
 - 2026-11-28 23:48  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV8.design
@@ -156,9 +241,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-28 23:26  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV6.design
 - 2026-11-28 23:25  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV5.design
 - 2026-11-28 23:24  game/Content/ShipDesigns/Prototypes/LLM Kestrel CV4.design
-- 2026-11-28 22:12  Ship_Game/Troops/Troop.cs
-- 2026-11-28 22:08  Ship_Game/Ships/Components/LoyaltyChanges.cs
-- 2026-11-28 18:50  Ship_Game/Ships/Ship_Events.cs
 - 2026-11-28 07:12  game/Content/ShipDesigns/Prototypes/LLM KIN R6 Dual.design
 - 2026-11-28 07:12  game/Content/ShipDesigns/Prototypes/LLM KIN R5 Cruiser.design
 - 2026-11-28 05:27  game/Content/ShipDesigns/Prototypes/LLM S Heavy P.design
@@ -432,7 +514,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship beam plate ShortRange.design
 - 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship beam plate AttackRuns.design
 - 2026-11-27 14:48  game/Content/ShipDesigns/Prototypes/FULL Battleship beam plate Artillery.design
-- 2026-11-27 12:24  StarDrive.csproj
 - 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle kinetic shield ShortRange.design
 - 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle kinetic shield AttackRuns.design
 - 2026-11-27 11:58  game/Content/ShipDesigns/Prototypes/FIGHTER Shuttle kinetic shield Artillery.design
@@ -702,8 +783,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-27 05:46  game/Content/ShipDesigns/Prototypes/AI LHUNTERG1 V0.design
 - 2026-11-27 05:45  game/Content/ShipDesigns/Prototypes/AI EVHUNTER V0.design
 - 2026-11-27 00:56  docs/combat-design-loop-arena.md
-- 2026-11-26 21:59  Ship_Game/Utils/Log.cs
-- 2026-11-26 21:45  Ship_Game/Spatial/SpatialManager.cs
 - 2026-11-26 21:38  docs/ship-ai-g4-v8-deckplan.md
 - 2026-11-26 21:31  game/Content/ShipDesigns/Prototypes/Talon Slayer mk1-e1.design
 - 2026-11-26 21:04  docs/champion-talon-slayer.md
@@ -752,19 +831,11 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-26 18:02  game/Content/ShipDesigns/Prototypes/AI P1 Anvil.design
 - 2026-11-22 14:18  AGENTS.md
 - 2026-11-22 01:54  .claude/skills/playtest-review
-- 2026-11-21 22:44  README.md
 - 2026-11-21 19:00  docs/modding-exploration-plan.md
 - 2026-11-18 02:50  .mailmap
-- 2026-11-18 02:38  docs/code-findings.md
 - 2026-11-18 02:38  docs/ai-driven-tests.md
-- 2026-11-18 02:31  UnitTests/Ships/FreighterHullCarrierTests.cs
 - 2026-11-18 02:27  game/Content/ShipDesigns/TEST_Carrier_Med.design
-- 2026-11-17 23:44  UnitTests/AITests/Empire/TreatyVsWarPlanTests.cs
 - 2026-11-17 21:24  docs/milestones.html
-- 2026-11-17 03:13  docs/era-explorer
-- 2026-11-17 00:45  docs/kit-plan.md
-
-ilestones.html
 - 2026-11-17 03:13  docs/era-explorer
 - 2026-11-17 00:45  docs/kit-plan.md
 

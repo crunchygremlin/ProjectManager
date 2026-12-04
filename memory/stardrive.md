@@ -2,6 +2,27 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-03 — one freighter per station is the whole shortfall lever (published)
+
+- **Re-ran** the 8-line `station-pairs-scenarios.txt` (seed 9092, five stations at 5/turn, 100 turns)
+  on the merged tree: Kuma 2 ships 1,054 / short 124 / fed turn 42, 5 ships 1,183 / 62 / turn 13,
+  10 ships 1,169 / 63 / turn 13, 20 ships 1,219 / 58 / turn 12; Owl 1,100/110/39, 1,188/52/12,
+  1,200/52/11, 1,209/50/10. Past one hull per station the run is flat and 1,106 / 2,627 food comes
+  home with nowhere to go. The two-ship shortfall reads 124 now against 118 in the first run - the
+  merged tree differs (Assault Shuttle added to the starter list, upstream ship changes) - same shape.
+- **SKILL.md** §7d gained "One ship per station is the whole lever" (table plus four rules). Note
+  `combat-data/skills/llm-ship-construction/SKILL.md` is **tracked** although `combat-data/` is
+  ignored, so it commits normally (`8338ae119`) - the earlier note that it could not was wrong.
+- **Site** republished: `819b662`, live `skill.html` md5 matches the repo exactly (`3d63fb3c...`).
+- **Harnesses committed** (`706285b37`): TreatyVsWarPlanTests, PlanetScenarioTests, FreighterCargoTests,
+  FreighterHullCarrierTests, their `Compile Include` lines and `AddDummyPlanetToSystem`.
+  `StarDriveTestContext.cs` (STARDRIVE_TEST_MOD, for the STSA arena) and the big
+  `CombatDataCollectionTests.cs` rewrite stay dirty on purpose.
+- **Upstream merged** (`4f10d8fb7`): stashed the 12 upstream-overlapping dirty files, `git pull
+  --no-rebase`, restored. One conflict, `docs/code-findings.md`, from both sides appending numbered
+  items - the local return-to-hangar finding renumbered 29 -> 42 (upstream took 29-41). Branch 58
+  ahead / 0 behind, `dotnet build UnitTests` clean, dirty 654 -> 648.
+
 ## 2026-12-03 — a supplier buys survival, and the support slot is only a label (measured)
 
 - **Question.** Fly L3 into a window that actually empties a magazine, then check what the picker does
