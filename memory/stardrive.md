@@ -2,27 +2,36 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
-## 2026-12-03 — core vs mod: one home per fact, decided by where it is true (policy, written)
+## 2026-12-03 — one skill, one data sheet per mod (policy, written; STSA migrated)
 
-- **The pair.** Core = `combat-data/skills/llm-ship-construction` (vanilla, tracked in the game repo,
-  served as `skill.html` by `~/Code/stardrive-ship-lab/build-site.py`). Mod =
-  `~/Code/skills/stsa-ship-lab`. One skill per mod, no finer - race, cluster and rung are sections in
-  the mod file, never files of their own.
-- **The test, now in core §10b `Which file does a fact go in?`** Three questions in order, first yes
-  decides: (1) still true with the mod's `Globals.yaml` and content folder deleted -> **core**, cite
-  `§N`, never restate; (2) cites this mod's own files (UID cells/dps/price, hull gate, rung reach,
-  default stance, a switch, the cluster map) -> **content, in the mod skill**, with the command that
-  printed it; (3) the mod inherits the vanilla system -> **pointer**: write the flag and consequence and
-  let core's table stand. Tie-breakers: the second-mod test (would another mod's skill edit this
-  paragraph the same way -> core/pointer), and "a flag is per system" - STSA has
-  `UseVanillaModules: true` with `UseVanillaTechs: false`, so core's module numbers hold there while
-  every vanilla `reach` is wrong.
-- **STSA skill** got `## 0. What core owns, and what this file owns` (the delegation list: killers,
-  `.design` format, power, stance, PD, fire checks, scoring, §11) right before §1, and its §5 trap
-  bullet shrank to a pointer at §0. No vanilla number was added to it.
-- **What nothing enforces yet:** a law learned in a mod and written below the footer matrix still reads
-  as content. The rule only works if the mod skill's §11 equivalent says "new law -> core" and someone
-  checks it.
+- **Shape.** One skill: `combat-data/skills/llm-ship-construction/SKILL.md` in `/mnt/fire/StarDrive`
+  (tracked, served as `skill.html` by `~/Code/stardrive-ship-lab/build-site.py`). It is always the
+  entry point and holds the laws (§1-§9), the procedure, the routing (§10b) and the vanilla/Human
+  line. There is no vanilla skill and no second mod skill.
+- **A mod is a resource, not a skill.** One data sheet per mod at
+  `combat-data/skills/llm-ship-construction/references/mods/<mod>.md`, tracked because `.gitignore`
+  has `!combat-data/skills/`. No frontmatter, no description, no procedure: numbers, UIDs, gates, race
+  defaults, `Globals.yaml` flags, and the command that printed each table. It is never an entry point
+  and never loaded alone; the dependency runs core -> sheet, so no citation spans two mutable files
+  and a stale sheet shows up as a wrong number, not a dead section.
+- **The test is what kind of statement, not where it was found.** (1) a rule about the executable ->
+  core, in the run that found it, marked `proved on <mod>, unconfirmed on vanilla` if only a mod
+  flight tested it; (2) a number/UID/price/gate/flag/roster -> the sheet, with its command; (3)
+  something the mod inherits unchanged -> neither, one line naming the flag and its consequence. A
+  flag is per system: STSA has `UseVanillaModules: true` with `UseVanillaTechs: false`, so module
+  cells/dps/cost are core's while every vanilla `reach` is wrong.
+- **A mod with no sheet gets one written, not improvised:** `Globals.yaml` flags first, then
+  print-don't-type scans (hulls, modules, techs, race gates), then the divergences as a list, then
+  one rung flown for real, then the path added to the file map at the top of core. Never a clone of
+  core with the numbers swapped.
+- **STSA migrated 2026-12-03:** sheet `references/mods/stsa.md` (1,992 lines) replaces
+  `~/Code/skills/stsa-ship-lab/SKILL.md`; that hub dir and its `~/.agents/skills` symlink are gone.
+  Its §0 is now the five divergences: own ships/techs; inherited modules/weapons/buildings/races;
+  per-people prefixed UIDs beside the plain vanilla one; one module per people per tech;
+  `DisableShipPicker: true`.
+- **Left undone:** the sheet still carries procedure in §2, §3, §4 and §9 that belongs in core under
+  this model. Migrating it is the next step, and until then the sheet is data plus a method it should
+  not own.
 
 ## 2026-12-03 — one freighter per station is the whole shortfall lever (published)
 
