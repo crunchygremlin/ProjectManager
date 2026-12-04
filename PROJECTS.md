@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-03 22:31 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-03 23:22 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-03 | 12 | 94 | 2026-12-03 22:30 specs/tech-crawl.md |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 3 | 2 | 2026-12-03 22:05 state.html |
+| `~/Code/STSA-Ship` | main | 2026-12-03 | 12 | 94 | 2026-12-03 23:21 specs/orbital-lines.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 0 | 2 | 2026-12-03 23:13 skill/references/mods/stsa/00-index.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-03 | 23 | 628 | 2026-12-03 22:05 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-12-03 | 23 | 633 | 2026-12-03 23:21 game/blackbox.log |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -20,18 +20,22 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
-- 2026-12-03 21:31  docs/lines.html
+- 2026-12-03 23:20  docs/stsa-data.json
+- 2026-12-03 23:20  docs/status.md
+- 2026-12-03 23:20  docs/status.html
+- 2026-12-03 23:20  docs/roster.md
+- 2026-12-03 23:20  docs/roster.html
+- 2026-12-03 23:20  docs/lines.html
+- 2026-12-03 23:20  docs/klingon-line.html
+- 2026-12-03 23:20  docs/index.html
+- 2026-12-03 23:20  docs/designs/LLM-C9 Warblood Bombardier mk1.design
+- 2026-12-03 23:20  docs/designs/LLM-Blade OneWing mk3.design
+- 2026-12-03 23:20  docs/designs/LLM-Blade OneWing mk2.design
+- 2026-12-03 23:20  docs/designs/LLM-Blade OneWing mk1.design
 - 2026-12-03 21:30  tools/build-lines-page.py
 - 2026-12-03 21:30  specs/race-lines.md
 - 2026-12-03 21:25  tools/race-record.py
 - 2026-12-03 21:25  tools/aar.py
-- 2026-12-03 01:31  docs/stsa-data.json
-- 2026-12-03 01:31  docs/status.md
-- 2026-12-03 01:31  docs/status.html
-- 2026-12-03 01:31  docs/roster.md
-- 2026-12-03 01:31  docs/roster.html
-- 2026-12-03 01:31  docs/klingon-line.html
-- 2026-12-03 01:31  docs/index.html
 - 2026-12-03 01:04  specs/bench-races.txt
 - 2026-12-03 01:03  specs/layouts/LLM-Ward Sitving mk3.layout
 - 2026-12-03 01:03  specs/layouts/LLM-Ward Sitving mk2.layout
@@ -85,9 +89,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-03 01:03  specs/layouts/LLM-Blade OneWing mk3.layout
 - 2026-12-03 01:03  specs/layouts/LLM-Blade OneWing mk2.layout
 - 2026-12-03 01:03  specs/layouts/LLM-Blade OneWing mk1.layout
-- 2026-12-03 01:03  docs/designs/LLM-Blade OneWing mk3.design
-- 2026-12-03 01:03  docs/designs/LLM-Blade OneWing mk2.design
-- 2026-12-03 01:03  docs/designs/LLM-Blade OneWing mk1.design
 - 2026-12-03 01:03  designs/LLM-Blade OneWing mk3.design
 - 2026-12-03 01:03  designs/LLM-Blade OneWing mk2.design
 - 2026-12-03 01:03  designs/LLM-Blade OneWing mk1.design
@@ -125,15 +126,11 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-02 20:58  specs/layouts/LLM-V6 GallantWing mk1.layout
 - 2026-12-02 20:57  specs/bench-probe.txt
 - 2026-12-02 20:57  specs/bench-ladder.json
-- 2026-12-01 22:42  docs/designs/LLM-C9 Warblood Bombardier mk1.design
 
 ### ~/Code/stardrive-ship-lab
 
-- 2026-12-03 22:05  skill/SKILL.md
-- 2026-12-03 22:05  skill/references
-- 2026-12-03 22:05  skill.html
+- 2026-12-03 22:54  skill/references
 - 2026-12-03 22:05  __pycache__
-- 2026-12-03 22:05  build-site.py
 
 ### ~/Code/era-explorer
 
@@ -196,9 +193,15 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-03 22:05  combat-data/skills/llm-ship-construction/SKILL.md
-- 2026-12-03 22:05  combat-data/skills/llm-ship-construction/references/mods/stsa/00-index.md
-- 2026-12-03 21:32  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-12-03 23:20  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-03 23:17  game/Content/ShipDesigns/Prototypes/LLM E1 Gunline.design
+- 2026-12-03 23:17  game/Content/ShipDesigns/Prototypes/LLM E1 Beam Cruiser.design
+- 2026-12-03 23:16  game/Content/ShipDesigns/Prototypes/LLM E1 Standoff.design
+- 2026-12-03 23:16  game/Content/ShipDesigns/Prototypes/LLM E1 Missile Cruiser.design
+- 2026-12-03 23:16  game/Content/ShipDesigns/Prototypes/LLM E1 Brawler.design
+- 2026-12-03 23:13  combat-data/skills/llm-ship-construction/references/mods/stsa/00-index.md
+- 2026-12-03 23:06  game/StarDrive
+- 2026-12-03 23:05  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-03 21:31  UnitTests/StarDriveTestContext.cs
 - 2026-12-03 21:31  UnitTests/Ships/CombatDataCollectionTests.cs
 - 2026-12-03 21:31  StarDrive.csproj
@@ -210,7 +213,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-03 21:31  Ship_Game/Empire.cs
 - 2026-12-03 21:31  Ship_Game/AI/ShipAI/ShipAI.Combat.cs
 - 2026-12-03 21:31  README.md
-- 2026-12-03 21:31  game/StarDrive
 - 2026-12-03 21:31  docs/code-findings.md
 - 2026-12-03 21:30  Ship_Game/Utils/Log.cs
 - 2026-12-03 21:30  Ship_Game/Universe/SolarBodies/SolarSystemBody.cs

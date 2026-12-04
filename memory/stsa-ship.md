@@ -1,5 +1,32 @@
 # STSA-Ship
 
+## 2026-12-03 (orbital lines: 77 designs, batteries not hulls)
+
+- **Orbitals do not climb hulls, they climb batteries.** Every people shares one skeleton -
+  `Platforms/Platform Base` at 0, a small turret at 600, an outpost at 1,600, a star base
+  at 3,600 - so the walk is the hull rungs plus the **480 orbital-torpedo step**, which lands
+  on the free 30-cell platform before any station hull exists (and is the only rung for
+  Draugar/Remnant). `tools/orbital-line.py --all` builds 77 designs over 19 races / 11
+  clusters; layouts `specs/layouts/`, designs `designs/orbital/`, write-up
+  `specs/orbital-lines.md`, commit `f279521` (not pushed). `--top` adds the 5,380 heavy
+  torpedo refit (not built).
+- **The battery menu has to be filtered to orbital families.** A station may legally mount
+  ship guns (most ship weapons still carry `StationModule`), and the deepest-reach rule picked
+  `Aegis` at 3,600 and `Car_PhotonTorpedoMk1` at 600. Restrict to
+  `(orbital|station)…(torpedo|launcher|phasor|beam|cannon)` and the Klingon 600 is
+  `Kli_orbital_defence_torpedo`, the 1,600 is the launcher, the 3,600 the mk2 launcher.
+- **`Style` is the race's `ShipType`, not the hull header.** `Platforms/Platform Base` is
+  styled `Platforms` and `Dom_Heavy_Platform` is styled `Draylok`; copying the hull's style
+  makes 37 designs invisible to their own race. The scan counts them as "foreign" anyway
+  because its own test compares hull style to ShipType - broken stayed 125 either way.
+- **Battery size is the mod's, not the hull's area.** `Klingon-klingon Star Base mk4` carries
+  ten 6x6 beams, so the rule is `max(1, min(4, cells//120))` primaries and
+  `max(2, min(10, cells//100))` secondaries. Filling the hull read as 1.6M paper dps and
+  ignores `PowerRequiredToFire`, which `shiplayout.py` does not model at all.
+- **Gate:** 77/77 compile 0 errors, 100% fill, no unpowered module; scan with vs without the
+  folder `designs 2,389 -> 2,466`, `broken 125 -> 125`. `docs/` deliberately not rebuilt with
+  the set yet. Nothing has flown - there is no orbital bench.
+
 ## 2026-12-03 (tech crawl: 17 races to the end of the tree, 594 flights)
 
 - **`tools/tech-crawl.py` is the campaign runner** (`--plan/--build/--spec/--score/--clean
