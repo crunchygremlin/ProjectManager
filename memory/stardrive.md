@@ -2,6 +2,22 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-03 — the STSA sheet is now a resource file, and its laws went up into the skill
+
+- **Resource file, not a guide.** `references/mods/stsa.md` rewritten from 1,991 to 442 lines: the five
+  divergences, the `Globals.yaml` flags, the paths and the command under every table, the inventory
+  (2,290 designs, 21 races, 352 hulls, 319 scanned / 312 real techs, 11 clusters), the race table, the
+  rung ladder, the race dials, the themes as decisions of record, the binding numbers, the built line and
+  the dataset caveats. No `.design` format, no flight loop, no ground rules - those are in the skill.
+- **Four laws promoted to SKILL.md** on the way, each marked `proved on STSA, unconfirmed on vanilla`:
+  weapons spend `PowerRequiredToFire` per shot while `PowerDraw` is 0 for every weapon (lit is not fed,
+  STSA tube 800/shot against a 100 store); `baseOrdnanceMax` pools every module's `OrdinanceCapacity`
+  into one float, so a torpedo hull is a magazine (M38); `ModName` is a spawn filter, and a mismatch is
+  the same `Failed to find ship template` as a missing design; when hulls are mismatched, score
+  `dealt/taken` from `DamageByWeaponAndDefence`, not `W-D-L`.
+- **§10b wording** now says resource file / data sheet, and the mod's counts live in the file, not in the
+  skill. Nothing in `~/Code/STSA-Ship` was modified; its dirty docs and untracked designs are older work.
+
 ## 2026-12-03 — one skill, one data sheet per mod (policy, written; STSA migrated)
 
 - **Shape.** One skill: `combat-data/skills/llm-ship-construction/SKILL.md` in `/mnt/fire/StarDrive`
@@ -29,9 +45,6 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
   Its §0 is now the five divergences: own ships/techs; inherited modules/weapons/buildings/races;
   per-people prefixed UIDs beside the plain vanilla one; one module per people per tech;
   `DisableShipPicker: true`.
-- **Left undone:** the sheet still carries procedure in §2, §3, §4 and §9 that belongs in core under
-  this model. Migrating it is the next step, and until then the sheet is data plus a method it should
-  not own.
 
 ## 2026-12-03 — one freighter per station is the whole shortfall lever (published)
 
