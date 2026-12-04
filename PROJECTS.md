@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-03 21:31 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-03 21:34 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
 | `~/Code/STSA-Ship` | main | 2026-12-02 | 12 | 96 | 2026-12-03 21:31 docs/lines.html |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 0 | 0 | 2026-12-03 21:30 skill/SKILL.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 2 | 0 | 2026-12-03 21:34 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-03 | 11 | 628 | 2026-12-03 21:31 UnitTests/StarDriveTestContext.cs |
+| `/mnt/fire/StarDrive` | main | 2026-12-03 | 22 | 628 | 2026-12-03 21:34 combat-data/skills/llm-ship-construction/SKILL.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -129,6 +129,11 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-02 20:57  specs/bench-ladder.json
 - 2026-12-01 22:42  docs/designs/LLM-C9 Warblood Bombardier mk1.design
 
+### ~/Code/stardrive-ship-lab
+
+- 2026-12-03 21:34  skill/SKILL.md
+- 2026-12-03 21:34  skill.html
+
 ### ~/Code/era-explorer
 
 - 2026-11-29 05:01  era-scan.py
@@ -190,6 +195,8 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-12-03 21:34  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-03 21:32  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-03 21:31  UnitTests/StarDriveTestContext.cs
 - 2026-12-03 21:31  UnitTests/Ships/CombatDataCollectionTests.cs
 - 2026-12-03 21:31  StarDrive.csproj

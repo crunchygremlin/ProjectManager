@@ -2,6 +2,28 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-03 — core vs mod: one home per fact, decided by where it is true (policy, written)
+
+- **The pair.** Core = `combat-data/skills/llm-ship-construction` (vanilla, tracked in the game repo,
+  served as `skill.html` by `~/Code/stardrive-ship-lab/build-site.py`). Mod =
+  `~/Code/skills/stsa-ship-lab`. One skill per mod, no finer - race, cluster and rung are sections in
+  the mod file, never files of their own.
+- **The test, now in core §10b `Which file does a fact go in?`** Three questions in order, first yes
+  decides: (1) still true with the mod's `Globals.yaml` and content folder deleted -> **core**, cite
+  `§N`, never restate; (2) cites this mod's own files (UID cells/dps/price, hull gate, rung reach,
+  default stance, a switch, the cluster map) -> **content, in the mod skill**, with the command that
+  printed it; (3) the mod inherits the vanilla system -> **pointer**: write the flag and consequence and
+  let core's table stand. Tie-breakers: the second-mod test (would another mod's skill edit this
+  paragraph the same way -> core/pointer), and "a flag is per system" - STSA has
+  `UseVanillaModules: true` with `UseVanillaTechs: false`, so core's module numbers hold there while
+  every vanilla `reach` is wrong.
+- **STSA skill** got `## 0. What core owns, and what this file owns` (the delegation list: killers,
+  `.design` format, power, stance, PD, fire checks, scoring, §11) right before §1, and its §5 trap
+  bullet shrank to a pointer at §0. No vanilla number was added to it.
+- **What nothing enforces yet:** a law learned in a mod and written below the footer matrix still reads
+  as content. The rule only works if the mod skill's §11 equivalent says "new law -> core" and someone
+  checks it.
+
 ## 2026-12-03 — one freighter per station is the whole shortfall lever (published)
 
 - **Re-ran** the 8-line `station-pairs-scenarios.txt` (seed 9092, five stations at 5/turn, 100 turns)
