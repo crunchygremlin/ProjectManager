@@ -19,34 +19,6 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
   pooled ordnance budget; `ModName` as spawn filter with `UseVanillaShips` deciding what loads; and
   scoring the damage exchange when hulls are mismatched.
 
-## 2026-12-03 — one skill, one data sheet per mod (policy, written; STSA migrated)
-
-- **Shape.** One skill: `combat-data/skills/llm-ship-construction/SKILL.md` in `/mnt/fire/StarDrive`
-  (tracked, served as `skill.html` by `~/Code/stardrive-ship-lab/build-site.py`). It is always the
-  entry point and holds the laws (§1-§9), the procedure, the routing (§10b) and the vanilla/Human
-  line. There is no vanilla skill and no second mod skill.
-- **A mod is a resource, not a skill.** One data sheet per mod at
-  `combat-data/skills/llm-ship-construction/references/mods/<mod>.md`, tracked because `.gitignore`
-  has `!combat-data/skills/`. No frontmatter, no description, no procedure: numbers, UIDs, gates, race
-  defaults, `Globals.yaml` flags, and the command that printed each table. It is never an entry point
-  and never loaded alone; the dependency runs core -> sheet, so no citation spans two mutable files
-  and a stale sheet shows up as a wrong number, not a dead section.
-- **The test is what kind of statement, not where it was found.** (1) a rule about the executable ->
-  core, in the run that found it, marked `proved on <mod>, unconfirmed on vanilla` if only a mod
-  flight tested it; (2) a number/UID/price/gate/flag/roster -> the sheet, with its command; (3)
-  something the mod inherits unchanged -> neither, one line naming the flag and its consequence. A
-  flag is per system: STSA has `UseVanillaModules: true` with `UseVanillaTechs: false`, so module
-  cells/dps/cost are core's while every vanilla `reach` is wrong.
-- **A mod with no sheet gets one written, not improvised:** `Globals.yaml` flags first, then
-  print-don't-type scans (hulls, modules, techs, race gates), then the divergences as a list, then
-  one rung flown for real, then the path added to the file map at the top of core. Never a clone of
-  core with the numbers swapped.
-- **STSA migrated 2026-12-03:** sheet `references/mods/stsa.md` (1,992 lines) replaces
-  `~/Code/skills/stsa-ship-lab/SKILL.md`; that hub dir and its `~/.agents/skills` symlink are gone.
-  Its §0 is now the five divergences: own ships/techs; inherited modules/weapons/buildings/races;
-  per-people prefixed UIDs beside the plain vanilla one; one module per people per tech;
-  `DisableShipPicker: true`.
-
 ## 2026-12-03 — one freighter per station is the whole shortfall lever (published)
 
 - **Re-ran** the 8-line `station-pairs-scenarios.txt` (seed 9092, five stations at 5/turn, 100 turns)
