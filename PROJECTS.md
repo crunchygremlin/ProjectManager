@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-03 21:56 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-03 22:04 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
 | `~/Code/STSA-Ship` | main | 2026-12-02 | 12 | 96 | 2026-12-03 21:31 docs/lines.html |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 1 | 2 | 2026-12-03 21:56 state.html |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 3 | 2 | 2026-12-03 22:04 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-03 | 21 | 628 | 2026-12-03 21:56 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-12-03 | 22 | 630 | 2026-12-03 22:04 combat-data/skills/llm-ship-construction/SKILL.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -131,6 +131,8 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/stardrive-ship-lab
 
+- 2026-12-03 22:04  skill/SKILL.md
+- 2026-12-03 22:04  skill.html
 - 2026-12-03 21:55  skill/references
 - 2026-12-03 21:55  __pycache__
 - 2026-12-03 21:55  build-site.py
@@ -196,6 +198,9 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa
+- 2026-12-03 22:03  combat-data/skills/llm-ship-construction/references/mods/SCHEMA.md
 - 2026-12-03 21:32  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-03 21:31  UnitTests/StarDriveTestContext.cs
 - 2026-12-03 21:31  UnitTests/Ships/CombatDataCollectionTests.cs
@@ -845,4 +850,5 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-11-17 21:24  docs/milestones.html
 - 2026-11-17 03:13  docs/era-explorer
 - 2026-11-17 00:45  docs/kit-plan.md
+- (deleted, unstaged)  combat-data/skills/llm-ship-construction/references/mods/stsa.md
 

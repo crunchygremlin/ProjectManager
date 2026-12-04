@@ -2,21 +2,22 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
-## 2026-12-03 — the STSA sheet is now a resource file, and its laws went up into the skill
+## 2026-12-03 — mod resources are a directory with a schema, one file per cluster
 
-- **Resource file, not a guide.** `references/mods/stsa.md` rewritten from 1,991 to 442 lines: the five
-  divergences, the `Globals.yaml` flags, the paths and the command under every table, the inventory
-  (2,290 designs, 21 races, 352 hulls, 319 scanned / 312 real techs, 11 clusters), the race table, the
-  rung ladder, the race dials, the themes as decisions of record, the binding numbers, the built line and
-  the dataset caveats. No `.design` format, no flight loop, no ground rules - those are in the skill.
-- **Four laws promoted to SKILL.md** on the way, each marked `proved on STSA, unconfirmed on vanilla`:
-  weapons spend `PowerRequiredToFire` per shot while `PowerDraw` is 0 for every weapon (lit is not fed,
-  STSA tube 800/shot against a 100 store); `baseOrdnanceMax` pools every module's `OrdinanceCapacity`
-  into one float, so a torpedo hull is a magazine (M38); `ModName` is a spawn filter, and a mismatch is
-  the same `Failed to find ship template` as a missing design; when hulls are mismatched, score
-  `dealt/taken` from `DamageByWeaponAndDefence`, not `W-D-L`.
-- **§10b wording** now says resource file / data sheet, and the mod's counts live in the file, not in the
-  skill. Nothing in `~/Code/STSA-Ship` was modified; its dirty docs and untracked designs are older work.
+- **Schema.** `references/mods/SCHEMA.md`: one directory per mod, `<mod>/00-index.md` (the only entry
+  point) plus `ladder.md`, `clusters/<id>-<slug>.md` and `notes.md`. Every file opens with
+  `mod / kind / id / scope` and a pointer to the skill. Split by **cluster** only - the module
+  catalogue a design is built from; races, rungs and systems are sections, never files, because
+  clusters are few and enumerated while per-race files turn routing into a search.
+- **STSA converted** from one 442-line sheet to 14 files (1,032 lines with the schema): index (flags,
+  divergences, paths, commands, inventory, races, file map), ladder (rungs, rung buys, dials, plate,
+  built line), 11 cluster files, notes (loading, dataset caveats, dead content, gaps). Old
+  `references/mods/stsa.md` deleted.
+- **§10b rewritten** to route skill -> mod index -> one cluster file, with the split rule and the
+  no-resources-yet procedure updated. File map row and frontmatter follow it.
+- **Four laws stay in the skill** (unchanged): per-shot weapon power against a zero `PowerDraw`; the
+  pooled ordnance budget; `ModName` as spawn filter with `UseVanillaShips` deciding what loads; and
+  scoring the damage exchange when hulls are mismatched.
 
 ## 2026-12-03 — one skill, one data sheet per mod (policy, written; STSA migrated)
 
