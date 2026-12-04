@@ -1,5 +1,89 @@
 # STSA-Ship
 
+## 2026-12-03 (tech crawl: 17 races to the end of the tree, 594 flights)
+
+- **`tools/tech-crawl.py` is the campaign runner** (`--plan/--build/--spec/--score/--clean
+  /--races/--all`). A rung is a hull that grows the race's maximum affordable combat hull,
+  plus one end-of-tree fit; 114 planned steps deduped to **99 designs** across 17 races.
+  Draugar still has no hull; Remnant is the bench. Corsairs/Orion stop at two rungs.
+- **Bench:** Support Drone + Medium Ancient Bomber + Ancient Frigate, both seats, 60 s,
+  tag `crawl-<race>-<reach>`. Full (non-LITE) duels are used because LITE drops health;
+  `taken/hp` is the per-flight share of the hull lost. Pass = dealt not down >5% and
+  hp share not up >5% vs the rung below.
+- **Result:** 59/82 transitions pass, 17 base rungs, 23 fail. 14 fail `hp share up` at
+  the 380-1,380 jumps (guns eat the extra cells, no armour/PD floor). Top-rung
+  `dealt down` (23,781-23,881) is a **saturation artifact**: the bench dies early, so dealt
+  is capped by the target hull — needs kill time, not more damage.
+- **Two tool fixes worth keeping:** `race-brief.py --all-rungs` (it capped the menu at six
+  bands, so late rungs were offered only early guns) and gun ranking by the compiler's
+  module dps, not the brief's salvo figure (plasma 700/cell vs 140 real).
+- 594 flights in 67 s at 8.9/s; full build 4 min. Campaign doc `specs/tech-crawl.md`,
+  ledger `specs/crawl-ledger.md`, commit `36277c9`; nothing pushed.
+
+## 2026-12-03 (every race filled: three evolutions each, scored on damage)
+
+- **The pass is a tree walk, not one era.** The mod's resource directory
+  (`references/mods/stsa/` in the game repo; commands in `00-index.md`, rungs in
+  `ladder.md`) and core's no-era-cap paragraph now say so: `tech-line.py --race R` prints the ladder,
+  `race-fill.py --hull` builds the next hull up, and `specs/race-lines.md` is the
+  resume point. The 52 designs are the bottom rung of that walk; no era cap.
+- **18 designable races now have a ship.** One era-2 corvette each (rung 480-700) and
+  three fits on it - lean / +drive+more guns / +second family+shield - 51 designs plus
+  the Taurik missile refit = 52, all compiled from generated layouts with 0 errors,
+  100% fill on most hulls, and **rung == hull rung** (no detours). 256 bench flights,
+  spec `specs/bench-races.txt`, tags `<race>-`. Draugar has **no hull at any rung**;
+  Remnant stays the bench.
+- **`tools/race-fill.py`** generates a layout from the brief (menu pick, bow-first
+  placement on the real cell map, explicit 1x1 plant blocks) and compiles it;
+  **`tools/race-record.py`** rolls the flights up per line. Write-up and per-line
+  "needs work": `specs/race-lines.md`.
+- **Traps that cost a rebuild, all now handled in the generator:** the brief's plate
+  menu is the best twelve *per cell* (an unfiltered pick put the whole chain on a
+  1,760/19,330 armour rung); the race's steel UID is not the hull prefix
+  (`Klingon/Kling_*` -> `Kli_SteelArmorSmall`, `FreeBorg/Borg_*` -> `Bor_*`, else
+  DEAD filler); the compiler's plumbing lets a nearer module steal a plant, so the
+  plant has to be reserved and written as a block.
+- **Scoring moved to the damage exchange** (`aar.py` now emits `dealt`/`taken`/ratio
+  from `DamageByWeaponAndDefence`). Best: Ralyeh `Priest` mk1 **8.55x** (550k for
+  64k), FreeBorg `Interceptor` mk2 5.73x (1.2M), Vulfen `Type V` mk2 3.82x. Worst:
+  Corsairs 0.36x, Orion 0.54x, Taurik missiles 0.21x. Second/third fits win on
+  damage in **12 of 17** lines - they buy damage, never range.
+- **Pollops `Coppice` mk2/mk3 fire zero shots.** A weapon spends
+  `PowerRequiredToFire` (800 a shot) and `PowerDraw` is 0 for every weapon, so
+  lighting is not feeding; and every added tube takes a cell and thrust from the
+  drive (67,500 -> 37,500), so a 48-cell hull stops closing.
+- **Taurik mk2** (25 x `MissileLauncher1x3`, 1,312 dps at 13,000, rung 510, build 804,
+  tag `taurik2-`): 69.7% vs the Ancient Frigate where the cannon mk1 ended 40.1%,
+  and **zero damage to either opponent** - 1,312 dps vs 443,743 hp is 338 s.
+- `aar.py` fixes: `dominion` hull folder canonicalised to `Dominion`; Orion flies the
+  same `Corsair/HeavyFrigate` hull so it is scored under `--race Corsairs` with its
+  own tag. Docs rebuilt (`stsa-scan.py` + the four page builders); `docs/lines.html`
+  has the race section with the exchange column.
+
+## 2026-12-03 (C1 and vulcan re-engined, Taurik frigate, first Corsair hull)
+
+- **The engine swap, measured on both corvettes.** `LLM-Hunter Lance mk1` 61,200 -> 89,600 thrust
+  (+46%), rung unchanged at 560; flew `c1-` **2W 0D 2L** (was 0W 2D 2L) - `Support Drone` now ends
+  at 78.9% off 186,733 raw / 156,828 absorbed. `LLM-Minta Vanguard mk1` engine block 122,400 ->
+  179,200 but the hull only 224,000 -> 255,400 (**+14%**: 8 of its 16 E cells were already 1x1
+  `Engine` fillers and two relays take two back), build 261 -> 230; flew **0W 0D 4L** (was
+  0W 1D 3L), shots halved 96-102 -> 40 at 14,680 raw. Thrust does not beat a 10k kite.
+- **Two rung-510 frigates, both 100% fill and 0 compile errors.** `LLM-Taurik Lance mk1`
+  (vulcan/Vul_Taurik, 196 cells, build 1,278, 664,600 thrust, 9 cannons + 2 auto turrets + 2
+  15-degree lances = 5,121 dps) and `LLM-Blackwake Frigate mk1` (Corsair/HeavyFrigate, 200 cells,
+  build 794, 403,200 thrust, 7 x `auto_turets_mk1` = 4,200 dps at 5,000). The bench pairs both with
+  the 144-cell Remnant frigates (rung 4,570-4,700): both **0W 0D 4L**. Taurik 515 shots /
+  235,228 raw vs the bomber, ending 83.4% vs 88.8%; Blackwake 138-156k raw vs the bomber and 0-7
+  connected hits vs the frigate.
+- **The wall is range, not dps.** Every Remnant opponent holds ~10,000, so a mount under 6,600 only
+  fires after the target closes; the only sub-560 answer is `MissileLauncher1x3` (380, 13,000, 52
+  dps). Written into SKILL.md C1/C11/C2-C7 and section 10f, plus `specs/corsair-line-plan.md`.
+- `aar.py` gained `Corsairs: cor` and `Corsair: Corsairs` so a pirate flight scores. Two tool
+  facts: `shiplayout.py` prices a beam as `DamageAmount x Salvo / FireDelay` (3.6 dps for
+  `vul_particalPhasor_beam_mk1`) where the game/era-scan formula is `x 60 x BeamDuration / net`
+  (309); and its `Fill:` inner slot must be a 1x1 plant - put a bulkhead there and the plumbing
+  places zero-radius "plants" that light nothing.
+
 ## 2026-12-02 (STSA class ladder at PD II: bays bind, not magazine)
 
 - **The mod inverts vanilla's class rule.** STSA's big lockers make every hull a magazine, so what

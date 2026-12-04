@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-03 22:05 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-03 22:31 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-02 | 12 | 96 | 2026-12-03 21:31 docs/lines.html |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 1 | 2 | 2026-12-03 22:05 state.html |
+| `~/Code/STSA-Ship` | main | 2026-12-03 | 12 | 94 | 2026-12-03 22:30 specs/tech-crawl.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 3 | 2 | 2026-12-03 22:05 state.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-03 | 21 | 628 | 2026-12-03 22:05 combat-data/skills/llm-ship-construction/SKILL.md |
+| `/mnt/fire/StarDrive` | main | 2026-12-03 | 23 | 628 | 2026-12-03 22:05 combat-data/skills/llm-ship-construction/SKILL.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -33,7 +33,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-03 01:31  docs/klingon-line.html
 - 2026-12-03 01:31  docs/index.html
 - 2026-12-03 01:04  specs/bench-races.txt
-- 2026-12-03 01:03  tools/race-fill.py
 - 2026-12-03 01:03  specs/layouts/LLM-Ward Sitving mk3.layout
 - 2026-12-03 01:03  specs/layouts/LLM-Ward Sitving mk2.layout
 - 2026-12-03 01:03  specs/layouts/LLM-Ward Sitving mk1.layout
@@ -116,7 +115,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-03 00:10  specs/layouts/LLM-Hunter Lance mk1.layout
 - 2026-12-02 23:58  specs/mod-patches
 - 2026-12-02 23:54  specs/bench-c1vul.txt
-- 2026-12-02 23:53  tools/race-brief.py
 - 2026-12-02 23:14  specs/romulan-line-plan.md
 - 2026-12-02 23:13  specs/bench-rom.txt
 - 2026-12-02 23:12  tools/bench.py
@@ -131,9 +129,11 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/stardrive-ship-lab
 
-- 2026-12-03 21:55  skill/references
-- 2026-12-03 21:55  __pycache__
-- 2026-12-03 21:55  build-site.py
+- 2026-12-03 22:05  skill/SKILL.md
+- 2026-12-03 22:05  skill/references
+- 2026-12-03 22:05  skill.html
+- 2026-12-03 22:05  __pycache__
+- 2026-12-03 22:05  build-site.py
 
 ### ~/Code/era-explorer
 
@@ -196,6 +196,8 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-12-03 22:05  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-03 22:05  combat-data/skills/llm-ship-construction/references/mods/stsa/00-index.md
 - 2026-12-03 21:32  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-03 21:31  UnitTests/StarDriveTestContext.cs
 - 2026-12-03 21:31  UnitTests/Ships/CombatDataCollectionTests.cs
