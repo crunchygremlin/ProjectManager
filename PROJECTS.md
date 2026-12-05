@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-03 23:22 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-04 20:25 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-03 | 12 | 94 | 2026-12-03 23:21 specs/orbital-lines.md |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 0 | 2 | 2026-12-03 23:13 skill/references/mods/stsa/00-index.md |
+| `~/Code/STSA-Ship` | main | 2026-12-03 | 168 | 100 | 2026-12-04 20:25 tools/orbital-line.py |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-03 | 1 | 2 | 2026-12-03 23:26 skill/references/strategies/tech-strategies.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-03 | 23 | 633 | 2026-12-03 23:21 game/blackbox.log |
+| `/mnt/fire/StarDrive` | main | 2026-12-03 | 24 | 635 | 2026-12-03 23:26 combat-data/skills/llm-ship-construction/references/strategies/tech-strategies.md |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -20,6 +20,170 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/STSA-Ship
 
+- 2026-12-04 20:25  tools/orbital-line.py
+- 2026-12-04 20:25  specs/orbital-lines.md
+- 2026-12-04 20:25  specs/orbital-doctrine.md
+- 2026-12-04 20:25  specs/orbital-bench.txt
+- 2026-12-04 20:22  specs/layouts/LLM-Rookery Orion Syndicate O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Rookery Orion Syndicate O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Rookery Orion Syndicate O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Rookery Orion Syndicate O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Rookery Draugar O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Rookery Draugar O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Rookery Corsairs O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Rookery Corsairs O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Rookery Corsairs O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Rookery Corsairs O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Vulfen O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Vulfen O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Vulfen O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Vulfen O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion vulcan O5.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion vulcan O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion vulcan O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion vulcan O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion vulcan O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion StarFleet O5.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion StarFleet O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion StarFleet O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion StarFleet O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion StarFleet O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Romulan O5.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Romulan O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Romulan O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Romulan O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Romulan O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Remnant O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Remnant O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Ralyeh O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Ralyeh O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Ralyeh O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Ralyeh O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Pollops O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Pollops O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Pollops O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Pollops O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Opteris O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Opteris O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Opteris O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Opteris O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Kulrathi O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Kulrathi O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Kulrathi O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Kulrathi O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Klingon O5.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Klingon O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Klingon O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Klingon O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Klingon O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Human O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Human O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Human O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Human O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion FreeBorg O5.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion FreeBorg O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion FreeBorg O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion FreeBorg O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion FreeBorg O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Draylok O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Draylok O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Draylok O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Draylok O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Dominion O5.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Dominion O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Dominion O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Dominion O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Dominion O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Cordrazine O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Cordrazine O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Cordrazine O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Cordrazine O1.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Cardassia O5.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Cardassia O4.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Cardassia O3.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Cardassia O2.layout
+- 2026-12-04 20:22  specs/layouts/LLM-Bastion Cardassia O1.layout
+- 2026-12-04 20:22  designs/orbital/LLM-Rookery Orion Syndicate O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Rookery Orion Syndicate O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Rookery Orion Syndicate O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Rookery Orion Syndicate O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Rookery Draugar O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Rookery Draugar O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Rookery Corsairs O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Rookery Corsairs O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Rookery Corsairs O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Rookery Corsairs O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Vulfen O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Vulfen O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Vulfen O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Vulfen O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion vulcan O5.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion vulcan O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion vulcan O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion vulcan O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion vulcan O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion StarFleet O5.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion StarFleet O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion StarFleet O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion StarFleet O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion StarFleet O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Romulan O5.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Romulan O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Romulan O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Romulan O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Romulan O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Remnant O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Remnant O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Ralyeh O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Ralyeh O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Ralyeh O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Ralyeh O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Pollops O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Pollops O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Pollops O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Pollops O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Opteris O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Opteris O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Opteris O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Opteris O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Kulrathi O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Kulrathi O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Kulrathi O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Kulrathi O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Klingon O5.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Klingon O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Klingon O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Klingon O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Klingon O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Human O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Human O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Human O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Human O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion FreeBorg O5.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion FreeBorg O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion FreeBorg O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion FreeBorg O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion FreeBorg O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Draylok O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Draylok O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Draylok O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Draylok O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Dominion O5.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Dominion O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Dominion O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Dominion O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Dominion O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Cordrazine O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Cordrazine O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Cordrazine O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Cordrazine O1.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Cardassia O5.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Cardassia O4.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Cardassia O3.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Cardassia O2.design
+- 2026-12-04 20:22  designs/orbital/LLM-Bastion Cardassia O1.design
+- 2026-12-04 20:07  tools/shiplayout.py
+- 2026-12-04 20:07  specs/mod-patches
 - 2026-12-03 23:20  docs/stsa-data.json
 - 2026-12-03 23:20  docs/status.md
 - 2026-12-03 23:20  docs/status.html
@@ -114,7 +278,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-03 00:11  specs/layouts/LLM-Blackwake Frigate mk1.layout
 - 2026-12-03 00:11  specs/bench-c1.txt
 - 2026-12-03 00:10  specs/layouts/LLM-Hunter Lance mk1.layout
-- 2026-12-02 23:58  specs/mod-patches
 - 2026-12-02 23:54  specs/bench-c1vul.txt
 - 2026-12-02 23:14  specs/romulan-line-plan.md
 - 2026-12-02 23:13  specs/bench-rom.txt
@@ -122,14 +285,14 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-02 23:10  specs/layouts/LLM-Veles Talon mk1.layout
 - 2026-12-02 21:03  specs/cardassia-line-plan.md
 - 2026-12-02 21:02  specs/benchmark-ladder.md
-- 2026-12-02 21:01  tools/shiplayout.py
 - 2026-12-02 20:58  specs/layouts/LLM-V6 GallantWing mk1.layout
 - 2026-12-02 20:57  specs/bench-probe.txt
 - 2026-12-02 20:57  specs/bench-ladder.json
 
 ### ~/Code/stardrive-ship-lab
 
-- 2026-12-03 22:54  skill/references
+- 2026-12-03 23:26  skill/references
+- 2026-12-03 23:25  skill/SKILL.md
 - 2026-12-03 22:05  __pycache__
 
 ### ~/Code/era-explorer
@@ -193,13 +356,16 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-03 23:20  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-03 23:26  combat-data/skills/llm-ship-construction/references/mods/stsa/00-index.md
+- 2026-12-03 23:26  combat-data/skills/llm-ship-construction/references/mods/SCHEMA.md
+- 2026-12-03 23:25  combat-data/skills/llm-ship-construction/SKILL.md
+- 2026-12-03 23:25  combat-data/skills/llm-ship-construction/references/strategies
+- 2026-12-03 23:25  combat-data/skills/llm-ship-construction/references/mods/stsa/tech-strategies.md
 - 2026-12-03 23:17  game/Content/ShipDesigns/Prototypes/LLM E1 Gunline.design
 - 2026-12-03 23:17  game/Content/ShipDesigns/Prototypes/LLM E1 Beam Cruiser.design
 - 2026-12-03 23:16  game/Content/ShipDesigns/Prototypes/LLM E1 Standoff.design
 - 2026-12-03 23:16  game/Content/ShipDesigns/Prototypes/LLM E1 Missile Cruiser.design
 - 2026-12-03 23:16  game/Content/ShipDesigns/Prototypes/LLM E1 Brawler.design
-- 2026-12-03 23:13  combat-data/skills/llm-ship-construction/references/mods/stsa/00-index.md
 - 2026-12-03 23:06  game/StarDrive
 - 2026-12-03 23:05  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-03 21:31  UnitTests/StarDriveTestContext.cs

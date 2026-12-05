@@ -1,5 +1,38 @@
 # STSA-Ship
 
+## 2026-12-04 (orbitals inherit ship tech; 79 designs; station doctrine)
+
+- **Stations now buy ship tech, not an orbital branch.** `specs/mod-patches/0002-orbital-tech-inherit.py`
+  moves every orbital module onto the ship weapon/defence tech of the same tier and zeroes the
+  empty node: defence torpedo -> `PhotonTorpedo_Mk1` (560), launcher mk1 -> `PhotonTorpedo_Mk2`
+  (1,620), launcher mk2 -> `HeavyPhotonTorpedo_Mk1` (4,480), heavy -> `HeavyPhotonTorpedo_Mk2`
+  (5,860); beams/cannons/shields/plate likewise. Station **hulls** stay hull nodes on
+  `Spaceport -> Shipyards -> SmallStations -> Battle_Stations`, like a ship hull. Idempotent;
+  reapply after any reinstall.
+- **The line is 79 designs, 19 races, 0 compile errors, 0 dead modules, 0 rung mismatches,
+  100% fill, every one with a sensor.** Rungs are the union of hull reaches and battery tiers;
+  a step the next one dominates (same hull, harder battery, within 10%) is dropped. Klingon:
+  0 / 560 / 600 / 1,620 / 3,600. `--top` is now 5,860.
+- **Four latent bugs the rebuild exposed, all fixed.** The old "rung 0" platform billed at
+  **2,620** (`FlakAA Cannon`, HeavyPD, placed without a reach test); the legend letter pool
+  filtered UID keys instead of used letters, so a plate took `c` from the command module and 62
+  layouts failed compile; the steel/plate fallback and the reactor tiling ignored reach (generic
+  steel is `ArmorTheory` 210, `Extreme Fusion Reactor` 1,450); and a rung whose 3x3 outer-only
+  gun cannot fit the 8x7 platform's 2-cell-wide interior now gets skipped instead of shipping an
+  empty step.
+- **Doctrine (`specs/orbital-doctrine.md`):** 360° torpedoes first, because a station cannot turn
+  and a 180° beam is a blind side (C1's `station_phasor_beem_mk2` is 77,100 dps but 180°). Sensors
+  do **not** extend ship weapon range (only planets cap range by `SensorRange`); they buy detection
+  and the fighter leash, so one 2x2 `SubspaceSensors` (90,000) - not a huge array. Hangars are a
+  carrier post's job: `FighterBay` gives the station its only mobile element, but the torpedoes are
+  `ExcludesFighters` and a wing does not add to the exchange. PD is 120° per mount, so several arcs.
+  Power is the real ceiling: the O5's ten tubes + four launchers ask 9,000/s and `shiplayout.py`
+  still does not model flow.
+- **Nothing flown.** GLX is broken on this session's Xwayland `:0` (`glxinfo` fails
+  `X_GLXCreateContext`) and `Xvfb` is not installed, so `TestRunner.dll arena` dies at
+  `InitializeStarDriveTests`. `specs/orbital-bench.txt` is the resume point (both directions,
+  90 s, tag `orb-`). Nothing pushed.
+
 ## 2026-12-03 (orbital lines: 77 designs, batteries not hulls)
 
 - **Orbitals do not climb hulls, they climb batteries.** Every people shares one skeleton -
