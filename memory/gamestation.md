@@ -177,3 +177,13 @@ Tilt Left / Tilt Right to keys the keyboard does not have — `F13`/`F14` (or `F
 keyboard events it can bind. Side buttons remapped this way arrive on `event7` (1.2),
 so a keyed tilt will too; re-capture `hidraw4` to confirm no `05 56 0x` report is still
 emitted, otherwise the phantom click may come back alongside the key.
+
+**Side-scroll in browsers is not reproducible from the keyboard.** Horizontal scroll is
+the `REL_HWHEEL` axis, and `event4`/`event6` both declare `REL_HWHEEL`,
+`REL_HWHEEL_HI_RES` in their capabilities — no key in Linux maps to an axis, so a tilt
+remapped to `F13`/`F14` loses browser side-scroll. The cheap substitute is
+**Shift+wheel** (Firefox and Chromium turn it into horizontal scroll); the synthetic
+route needs a tool that can emit `REL_HWHEEL` over uinput (`ydotool`, `wtype`, `dotool`,
+`xdotool` are all absent, and ydotool's wheel is vertical only). Note the open point:
+the earlier capture saw the tilt emit only `0x05` reports with zero kernel events, so
+which Synapse action produces the side-scroll the user observes is still unconfirmed.
