@@ -187,3 +187,17 @@ route needs a tool that can emit `REL_HWHEEL` over uinput (`ydotool`, `wtype`, `
 `xdotool` are all absent, and ydotool's wheel is vertical only). Note the open point:
 the earlier capture saw the tilt emit only `0x05` reports with zero kernel events, so
 which Synapse action produces the side-scroll the user observes is still unconfirmed.
+
+**Confirmed — Synapse's Turbo option is the scroll engine, so fix 1 is dead.**
+Clearing Turbo on Tilt Left stops the browser side-scroll as well as the game input:
+Turbo off, the left tilt scrolls nothing and War Thunder ignores it; Turbo on, it scrolls
+and `aces` reads the `0x05` report as a left click. So the tilt's horizontal scroll *is*
+that vendor report — a firmware feature, not an extra layer on top — and the device
+cannot both scroll and stay invisible to `aces`. The two coherent setups left:
+
+- **Turbo on** (tilt keeps scrolling as the user wants) and fix War Thunder on the game
+  side: `enableRawInput:b=no`. Untested, and it costs raw mouse input in a shooter.
+  Both `machine.blk` copies are CRLF — preserve that when editing, and the game
+  rewrites them on exit, so edit with the game closed and check the value after a launch.
+- **Turbo off** and live with `Shift+wheel` for side-scroll (user has verified it works
+  in Firefox), leaving War Thunder untouched.
