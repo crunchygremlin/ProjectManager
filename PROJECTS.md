@@ -1,6 +1,6 @@
 # Projects
 
-Generated 2026-12-06 03:21 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-06 03:23 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
@@ -10,7 +10,7 @@ Generated 2026-12-06 03:21 by `projects.sh`. Refresh after a session: `~/Code/pr
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-06 | 21 | 650 | 2026-12-06 03:20 combat-data/fleet-lab/data/fb_pace60/12345/planet-fb_pace60-12345-20261206-112012.json |
+| `/mnt/fire/StarDrive` | main | 2026-12-06 | 21 | 647 | 2026-12-06 03:23 Ship_Game/Fleets/Fleet.cs |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -191,6 +191,7 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-12-06 03:23  game/StarDrive
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB G1 Generalist.design
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B4t Flanker.design
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B4s Flanker.design
@@ -200,15 +201,11 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B4 Flanker.design
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B4c Flanker.design
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B4b Flanker.design
-- 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B3w Screen.design
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B3 Screen.design
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B3q Plasma Screen.design
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B3p Plasma Screen.design
-- 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B2p Battery.design
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B2 Battery.design
-- 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B1p Flagship.design
 - 2026-12-06 03:18  game/Content/ShipDesigns/Prototypes/FB B1 Flagship.design
-- 2026-12-06 03:10  game/StarDrive
 - 2026-12-06 03:08  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-03 23:17  game/Content/ShipDesigns/Prototypes/LLM E1 Gunline.design
 - 2026-12-03 23:17  game/Content/ShipDesigns/Prototypes/LLM E1 Beam Cruiser.design

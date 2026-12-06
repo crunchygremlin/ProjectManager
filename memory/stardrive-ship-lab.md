@@ -15,8 +15,12 @@
   9.0 km wide at t=5, and at t=8 the two screens are the closest hulls (9.4 / 10.1 km against the
   wings' 11.6-12.0). Cost: STL 24.3 against 25.1 on B1p, 18.8 against 19.2 on B2p; 465 power on the
   Dreadnoughts.
-- A game-code patch (cap sub-10k hulls, refresh the cap every step) was written and **reverted**: it
-  changed the rule instead of the ships. Skill row F63.
+- **The gate is untouched; the cap still had to be applied.** A patch that put sub-10 km hulls into
+  the cap was reverted - that changed the rule instead of the ships. What remains is a per-step
+  `UpdateSpeedLimit` in `Fleet.Update` (`InFormationMove`): the same compliant fleet without it
+  (`fb_pace60b`) still splits, B1p 21,701 and B3w 19,284 against the screens' 10,914, because
+  `GetFormationSpeedFor` doubles a cap last set in `MoveTo`. With it (`fb_pace60c`) all ten run at
+  10,809-10,993. Skill row F63.
 - Still open: B1p drops out of warp at t=8 (22.9 km, Sublight) while the screens land, so the
   flagship is the straggler now; and the AI fleet is disbanded by its task at contact, so a
   fixed-pace fight comparison needs the contact leg re-cut for an AI-owned fleet.

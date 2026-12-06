@@ -13,8 +13,10 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 - **The new designs comply**: `FB B1p` 24,545, `FB B2p` 10,872, `FB B3w` 19,224 (plus `FB B4p`
   18,898); sort unchanged, `warpRange` unlimited. On a 60 km AI-fleet approach all ten cross at
   10,809-10,993 m/s and the screens are the closest hulls at t=8.
-- A patch to the game code (include sub-10k hulls, refresh the cap per step) was **reverted** - the
-  rule stands and the ships changed. Skill row F63; numbers in `memory/stardrive-ship-lab.md`.
+- A patch that included sub-10 km hulls in the cap was **reverted** - the 10,000 gate stands and the
+  ships were built up to it. A per-step `UpdateSpeedLimit` in `Fleet.Update` stays: with compliant
+  hulls and no refresh the fleet still splits (B1p 21,701 against the screens' 10,914). Skill row
+  F63; numbers in `memory/stardrive-ship-lab.md`.
 - The `owner=ai` lab knob (attack fleet owned by `ThirdMajor`) stays; it is untracked with the rest of
   `UnitTests/Planets/PlanetScenarioTests.cs`.
 
