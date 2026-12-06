@@ -16,3 +16,7 @@
 # noise
 .DS_Store
 *.tmp
+
+# bytecode from anything run inside skills/
+__pycache__/
+*.pyc
