@@ -163,3 +163,17 @@ hidraw node to interface map: `hidraw3` = 1.0 (`event4`), `hidraw4` = 1.1 (`even
    it costs raw mouse input in a shooter. Back up the file; the game rewrites it.
 3. Not viable: hiding the hidraw nodes. `hidraw4` is the control interface OpenRazer
    uses for lighting/DPI, so permissions cannot separate the game from the daemon.
+
+**Update — Unassigned does stop the click, but there is no button left to bind.**
+Tilt set to Unassigned in Synapse Web: the phantom left click is gone and War Thunder
+no longer reacts to the tilt at all. That is expected and confirms the cause — the game
+never saw a tilt *button*, only the `0x05` vendor report, which it translated into a
+click. Unassigning removes the report, so nothing is left for the game to bind.
+
+So the two goals conflict at the device level: the tilt can either stay a report (a
+left click to `aces`) or send nothing. To get a usable, bindable input instead, map
+Tilt Left / Tilt Right to keys the keyboard does not have — `F13`/`F14` (or `F19`/`F20`)
+— since the side buttons already own `F22`–`F24`. War Thunder then receives ordinary
+keyboard events it can bind. Side buttons remapped this way arrive on `event7` (1.2),
+so a keyed tilt will too; re-capture `hidraw4` to confirm no `05 56 0x` report is still
+emitted, otherwise the phantom click may come back alongside the key.
