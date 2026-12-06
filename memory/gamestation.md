@@ -225,3 +225,22 @@ parser. The only image available is 1.04.00 (device reports 1.02.00), a .NET DFU
 no readable changelog, and no Linux recovery path if a flash fails. Not worth the brick
 risk for a macro-recorder label. Practical cost: a macro cannot be recorded on the tilt;
 put it on a side button, or map the tilt to a key while recording.
+
+**OpenRazer and the tilt — what it can and cannot do.** Checked `openrazer-driver-3.12.1`
+and the installed daemon (3.12.1, pid 2359, `raid: /org/razer/device/UNKNOWN_153200E3_0001`):
+
+- The kernel driver does have a `tilt_hwheel` knob (`razermouse_driver.c:6267`, default `1`
+  at `:6776`). With `1` it turns the tilt bits into `REL_HWHEEL ±1` (+ optional 250 ms
+  delay / 33 ms repeat via `tilt_repeat`); with `0` into `BTN_BACK` / `BTN_FORWARD`.
+- That emulation is a hardcoded PID list inside `razer_raw_event` (Mamba Elite, Naga
+  2014/Chroma, Basilisk V2/V3/V3 Pro/35K/Ultimate, Pro Click V2). **0x00E3 is not in it**,
+  and `0003:1532:00E3.000E` has no `tilt_hwheel` file in sysfs — so it cannot be set here.
+- It is not needed either: the V4 Pro descriptor already declares `05 01 09 38` (Generic
+  Desktop / AC Pan), so the dongle reports tilt as a hardware horizontal wheel and the
+  stock HID mapping produces the `REL_HWHEEL` measured above. Nothing is synthesized.
+- The daemon's bus interfaces cover wheel mode/acceleration/smart-reel
+  (`razer.device.scroll`) and scroll-LED lighting only; there has never been a tilt or
+  `REL_HWHEEL` method, so the Python client cannot remap it either.
+- Consequence: OpenRazer is not a lever for the tilt on this mouse. Grabbing `event4` to
+  swallow the HWHEEL would kill the whole pointer, and would not touch the game's phantom
+  click anyway — `aces` reads the `05 56` hidraw report, not the evdev axis.
