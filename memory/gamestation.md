@@ -198,9 +198,17 @@ that vendor report — a firmware feature, not an extra layer on top — and the
 cannot both scroll and stay invisible to `aces`. The two coherent setups left:
 
 - **Turbo on** (tilt keeps scrolling as the user wants) and fix War Thunder on the game
-  side: `enableRawInput:b=no`. Untested, and it costs raw mouse input in a shooter.
-  Both `machine.blk` copies are CRLF — preserve that when editing, and the game
-  rewrites them on exit, so edit with the game closed and check the value after a launch.
+  side: `enableRawInput:b=no`. Both `machine.blk` copies are CRLF — preserve that when
+  editing, and the game rewrites them on exit, so edit with the game closed and check the
+  value after a launch.
+
+  **Applied 2026-12-06** with the game closed: line 787 set to `b=no` in
+  `Saves/13027445/production/machine.blk` (inode 9044175) and `Saves/last/production/machine.blk`
+  (inode 9044176), CRLF preserved, inodes unchanged. Backups sit beside each file as
+  `machine.blk.bak-2026-12-06-rawinput`. *Not yet verified*: the value must still read `no`
+  after a launch and exit (the game may rewrite it), and the phantom click must be gone in a
+  test flight. If the mouse feels filtered or accelerated, restore the backups and fall back
+  to Turbo off + `Shift+wheel`.
 - **Turbo off** and live with `Shift+wheel` for side-scroll (user has verified it works
   in Firefox), leaving War Thunder untouched.
 
