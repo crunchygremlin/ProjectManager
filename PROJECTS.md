@@ -1,6 +1,6 @@
 # Projects
 
-Generated 2026-12-06 02:53 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-06 03:12 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
@@ -10,7 +10,7 @@ Generated 2026-12-06 02:53 by `projects.sh`. Refresh after a session: `~/Code/pr
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-06 | 21 | 647 | 2026-12-06 02:51 combat-data/fleet-lab/data/fb_broadside_r/777/planet-fb_broadside_r-777-20261206-105133.json |
+| `/mnt/fire/StarDrive` | main | 2026-12-06 | 23 | 647 | 2026-12-06 03:11 combat-data/fleet-lab/specs/fb_warpai2-777.txt |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -191,6 +191,10 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-12-06 03:10  game/StarDrive
+- 2026-12-06 03:09  Ship_Game/Fleets/Fleet.cs
+- 2026-12-06 03:08  UnitTests/Planets/PlanetScenarioTests.cs
+- 2026-12-06 03:03  Ship_Game/ShipGroup.cs
 - 2026-12-06 02:50  game/Content/ShipDesigns/Prototypes/FB G1 Generalist.design
 - 2026-12-06 02:50  game/Content/ShipDesigns/Prototypes/FB B4t Flanker.design
 - 2026-12-06 02:50  game/Content/ShipDesigns/Prototypes/FB B4s Flanker.design
@@ -205,13 +209,11 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-06 02:50  game/Content/ShipDesigns/Prototypes/FB B3p Plasma Screen.design
 - 2026-12-06 02:50  game/Content/ShipDesigns/Prototypes/FB B2 Battery.design
 - 2026-12-06 02:50  game/Content/ShipDesigns/Prototypes/FB B1 Flagship.design
-- 2026-12-05 18:02  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-03 23:17  game/Content/ShipDesigns/Prototypes/LLM E1 Gunline.design
 - 2026-12-03 23:17  game/Content/ShipDesigns/Prototypes/LLM E1 Beam Cruiser.design
 - 2026-12-03 23:16  game/Content/ShipDesigns/Prototypes/LLM E1 Standoff.design
 - 2026-12-03 23:16  game/Content/ShipDesigns/Prototypes/LLM E1 Missile Cruiser.design
 - 2026-12-03 23:16  game/Content/ShipDesigns/Prototypes/LLM E1 Brawler.design
-- 2026-12-03 23:06  game/StarDrive
 - 2026-12-03 21:31  UnitTests/StarDriveTestContext.cs
 - 2026-12-03 21:31  UnitTests/Ships/CombatDataCollectionTests.cs
 - 2026-12-03 21:31  StarDrive.csproj

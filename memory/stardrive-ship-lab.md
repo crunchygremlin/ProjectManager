@@ -1,5 +1,27 @@
 # ship lab
 
+## 2026-12-06 (the flanks stopped arriving in front of the screen: the fleet's FTL pace never bound)
+
+- **The bug was the fleet's own speed cap, not the hulls.** `ShipGroup.UpdateSpeedLimit` built the
+  FTL cap only from hulls with `MaxFTLSpeed >= 10_000` (`Ship.CanTakeFleetMoveOrders`, "can it even
+  warp properly?"), so a 1,500 m/s screen and 1,650 m/s batteries were absent from a fleet whose only
+  qualifying hulls were the four 18,627 m/s wings. And the cap was computed in `MoveTo` before any
+  hull was in `FormationMoveTo`, then only once a turn for an AI fleet (`Empire.cs:1261` ->
+  `UpdateFleetsPosAndSpeed`; `turnSeconds` 5) and never for a player's.
+- **Fixed in game code**, `Ship_Game/ShipGroup.cs` (a hull flying the move counts toward the FTL pace
+  even under 10 km/s; its STL stays out) and `Ship_Game/Fleets/Fleet.cs` (`UpdateSpeedLimit` every
+  step while `InFormationMove`). Committed in the StarDrive checkout only, not pushed.
+- **The harness can now fly the attack fleet as an AI empire's** - `owner=ai` in the lab preset gives
+  the ships and the fleet to a second AI empire at war with the planet's owner. The billets are for
+  the AI, and this is the path the fix matters on.
+- **Measured (`fb_warpai2`, `owner=ai`, 3 seeds, 60 km, 900 s):** all ten cross at 1,466-1,511 m/s,
+  body 4.2 km wide at t=5/t=8/t=20, the two screens the closest hulls the whole way in. Before
+  (`fb_warpai`): wings at 18,696 m/s vs the screens' 1,511, three wings on the well edge (7.9 km) at
+  t=8 while the screens were at 52 km. Skill row F63; F58 marked pre-fix, F60's thrust cut moot.
+- Still open: F61/F62 were flown before this fix; `fb_warpai2`'s AI fleet is disbanded by its task at
+  contact (t=36) where the player-fleet arm fights on, so a fixed-pace *fight* comparison needs the
+  contact leg re-cut for an AI-owned fleet.
+
 ## 2026-12-06 (the stance enum has no `Broadside`; `BroadsideLeft` is the flank signal)
 
 - **`DefaultCombatState=Broadside` is not a stance.** The enum is `Artillery`, `BroadsideLeft`,
