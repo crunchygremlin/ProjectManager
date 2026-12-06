@@ -73,6 +73,12 @@ ARMS = [
     ("fb_pace60", "Pace: original hulls, 60 km", 900),
     ("fb_pace60b", "Pace: compliant hulls, stale cap", 900),
     ("fb_pace60c", "Pace: compliant hulls, live cap", 900),
+    # 2026-12-06: is the role-built set worth its roles? The same ten loose billets are the target in
+    # all three: the compliant fleet, a one-design generalist fleet of the same hull count, and the
+    # compliant ten flown loose.
+    ("fb_optfleet", "Fleet-optimised ten vs loose", 900),
+    ("fb_genfleet", "Generalist ten (one design) vs loose", 900),
+    ("fb_optloseloose", "Fleet-optimised ten flying loose", 900),
 ]
 
 

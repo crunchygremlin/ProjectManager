@@ -1,5 +1,28 @@
 # ship lab
 
+## 2026-12-06 (role-built hulls vs one design, same loose target: the fleet pays, the roles do not)
+
+- **Three arms, 3 seeds, the same ten loose billets (323,090 by ship sum) as the target**: the
+  compliant fleet-optimised ten (`fb_optfleet`), ten copies of one generalist (`fb_genfleet`), and
+  the optimised ten flying loose (`fb_optloseloose`). `owner=ai`, 60 km, 900 s, `defendloose=1`.
+- **The fleet-optimised ten: kept 9/10/9, killed 7/10/9, 0-3 defenders alive at the end, cleared in
+  1 of 3 seeds.** The generalist ten: kept 9/9/10, **killed 10/10/10 and cleared in 447/469/659 s**.
+  Same hulls kept, so the role split (2 screen / 4 centre / 2 left / 2 right) buys no survival and
+  costs kills - the one-design fleet finishes the target every seed and the role fleet does not.
+- **The fleet itself is worth more than the roles**: the same optimised hulls with no fleet keep
+  7/8/8 and kill 5/7/7, never clear, and lose the flagship in 3 of 3 seeds. F54's 5.0-against-2.7
+  keeps holding on the compliant hulls; its one-design win (8.0/8.7) is now a clean sweep.
+- **Strength cannot be matched exactly, and the row says so**: `strength` sums module HP, so the
+  generalist (169 armour cells, 9.60M pace thrust) reads 345,078 against the fleet's 296,480 while
+  carrying 13.50M armour against 15.15M. Equal strength and equal defence cannot both hold on one
+  design because four glass `B4p` drag the fleet's strength down.
+- **A one-design fleet can be stamped `ShortRange` by `SetAIDefaultTactics`** (`Fleet.cs:591-606`)
+  when identical hulls fail the `>=` mean-speed test (the first 2x2-warp build did); this build reads
+  `Artillery` in every sample. Always read `combat` back before quoting a one-design arm's range.
+- New design on disk: `FB G2 Generalist` (`build_g1(169, name="FB G2 Generalist", pace=True)`);
+  `FB G1 Generalist` is left as the heavier 198-cell build. Page arms `fb_optfleet`, `fb_genfleet`,
+  `fb_optloseloose` registered; skill row F64.
+
 ## 2026-12-06 (the flanks stopped arriving in front of the screen: the capitals failed the fleet's warp gate)
 
 - **The code's rule is the rule: `CanTakeFleetMoveOrders` requires `MaxFTLSpeed >= 10_000`**
