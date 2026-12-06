@@ -1,26 +1,25 @@
 # ship lab
 
-## 2026-12-06 (the flanks stopped arriving in front of the screen: the fleet's FTL pace never bound)
+## 2026-12-06 (the flanks stopped arriving in front of the screen: the capitals failed the fleet's warp gate)
 
-- **The bug was the fleet's own speed cap, not the hulls.** `ShipGroup.UpdateSpeedLimit` built the
-  FTL cap only from hulls with `MaxFTLSpeed >= 10_000` (`Ship.CanTakeFleetMoveOrders`, "can it even
-  warp properly?"), so a 1,500 m/s screen and 1,650 m/s batteries were absent from a fleet whose only
-  qualifying hulls were the four 18,627 m/s wings. And the cap was computed in `MoveTo` before any
-  hull was in `FormationMoveTo`, then only once a turn for an AI fleet (`Empire.cs:1261` ->
-  `UpdateFleetsPosAndSpeed`; `turnSeconds` 5) and never for a player's.
-- **Fixed in game code**, `Ship_Game/ShipGroup.cs` (a hull flying the move counts toward the FTL pace
-  even under 10 km/s; its STL stays out) and `Ship_Game/Fleets/Fleet.cs` (`UpdateSpeedLimit` every
-  step while `InFormationMove`). Committed in the StarDrive checkout only, not pushed.
-- **The harness can now fly the attack fleet as an AI empire's** - `owner=ai` in the lab preset gives
-  the ships and the fleet to a second AI empire at war with the planet's owner. The billets are for
-  the AI, and this is the path the fix matters on.
-- **Measured (`fb_warpai2`, `owner=ai`, 3 seeds, 60 km, 900 s):** all ten cross at 1,466-1,511 m/s,
-  body 4.2 km wide at t=5/t=8/t=20, the two screens the closest hulls the whole way in. Before
-  (`fb_warpai`): wings at 18,696 m/s vs the screens' 1,511, three wings on the well edge (7.9 km) at
-  t=8 while the screens were at 52 km. Skill row F63; F58 marked pre-fix, F60's thrust cut moot.
-- Still open: F61/F62 were flown before this fix; `fb_warpai2`'s AI fleet is disbanded by its task at
-  contact (t=36) where the player-fleet arm fights on, so a fixed-pace *fight* comparison needs the
-  contact leg re-cut for an AI-owned fleet.
+- **The code's rule is the rule: `CanTakeFleetMoveOrders` requires `MaxFTLSpeed >= 10_000`**
+  (`Ship.cs:306-312`), and `UpdateSpeedLimit` builds the fleet's FTL cap only from hulls that pass
+  it. The billets read 1,500 / 1,650 / 1,500 against the wings' 18,627, so the screens were never in
+  the cap and the wings arrived 40 km ahead of them.
+- **Live speed is `WarpThrust / mass * 35 * P.FTLModifier`, 0.5 in a system** - ~571 thrust per tonne:
+  8.5M on B1's 14,850 t, 10.5M on B3's 18,450 t, against the 56,000 the billets carried.
+- **Built to comply** (`build_human_billet.py`, `warp_pace_fit`): `FB B1p Flagship` 24,545,
+  `FB B2p Battery` 10,872, `FB B3w Screen` 19,224, `FB B4p` 18,898 - all in the cap, sort unchanged
+  2 screen / 4 centre / 2 left / 2 right, `warpRange` unlimited. The originals stay on disk.
+- **Measured** (`fb_pace60`, 3 seeds, 60 km, `owner=ai`): all ten cross at 10,809-10,993 m/s, body
+  9.0 km wide at t=5, and at t=8 the two screens are the closest hulls (9.4 / 10.1 km against the
+  wings' 11.6-12.0). Cost: STL 24.3 against 25.1 on B1p, 18.8 against 19.2 on B2p; 465 power on the
+  Dreadnoughts.
+- A game-code patch (cap sub-10k hulls, refresh the cap every step) was written and **reverted**: it
+  changed the rule instead of the ships. Skill row F63.
+- Still open: B1p drops out of warp at t=8 (22.9 km, Sublight) while the screens land, so the
+  flagship is the straggler now; and the AI fleet is disbanded by its task at contact, so a
+  fixed-pace fight comparison needs the contact leg re-cut for an AI-owned fleet.
 
 ## 2026-12-06 (the stance enum has no `Broadside`; `BroadsideLeft` is the flank signal)
 

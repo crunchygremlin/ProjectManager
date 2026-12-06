@@ -2,23 +2,21 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
-## 2026-12-06 (fleet warp: the pace cap never bound, so the flanks arrived ahead of the screen)
+## 2026-12-06 (fleet warp: the capitals were under the fleet gate, so the wings set the pace)
 
-- **`ShipGroup.UpdateSpeedLimit` only counted hulls with `MaxFTLSpeed >= 10,000`**
-  (`Ship.CanTakeFleetMoveOrders`, `Ship.cs:306-312`), so a 1,500 m/s screen was not in the cap of a
-  fleet whose 18,627 m/s LightCruiser wings were. The cap was also computed once in `ShipGroup.MoveTo`,
-  before any hull was in `FormationMoveTo`, then once a turn for an AI fleet (`Empire.cs:1261`) and
-  never for a player's.
-- **Fixed:** `ShipGroup.cs` lets a hull flying the move (`CanTakeFleetMoveOrders()` or
-  `MovesInFormation`) set the FTL pace even under 10 km/s, and `Fleet.Update` recomputes
-  `UpdateSpeedLimit` every step while `InFormationMove`. The STL cap still comes from the fleet-warp
-  hulls only, or the flagship's 25 m/s would crawl the last 6 km.
-- **Measured on an AI-owned fleet** (lab knob `owner=ai`): all ten cross at 1,466-1,511 m/s, body
-  4.2 km wide through the warp, screens closest all the way in; before, three wings were on the well
-  edge at t=8 while the screens were at 52 km. Skill row F63; details in
-  `memory/stardrive-ship-lab.md`.
-- Committed in the checkout only (origin is upstream StarDrive); the `owner=ai` harness edit sits with
-  the other uncommitted lab changes in `UnitTests/Planets/PlanetScenarioTests.cs`.
+- **`Ship.CanTakeFleetMoveOrders` requires `MaxFTLSpeed >= 10_000`** (`Ship.cs:306-312`), and
+  `ShipGroup.UpdateSpeedLimit` caps the fleet only from hulls that pass it. B1/B2/B3 read
+  1,500/1,650/1,500 in-system against the B4 wing's 18,627, so the screen was never in the cap and the
+  wings arrived 40 km ahead of it.
+- **The gate is ~571 thrust per tonne** (`WarpThrust / mass * 35 * P.FTLModifier`, 0.5 in-system):
+  8.5M on a 14,850 t Dreadnought, 10.5M on the 18,450 t plated screen.
+- **The new designs comply**: `FB B1p` 24,545, `FB B2p` 10,872, `FB B3w` 19,224 (plus `FB B4p`
+  18,898); sort unchanged, `warpRange` unlimited. On a 60 km AI-fleet approach all ten cross at
+  10,809-10,993 m/s and the screens are the closest hulls at t=8.
+- A patch to the game code (include sub-10k hulls, refresh the cap per step) was **reverted** - the
+  rule stands and the ships changed. Skill row F63; numbers in `memory/stardrive-ship-lab.md`.
+- The `owner=ai` lab knob (attack fleet owned by `ThirdMajor`) stays; it is untracked with the rest of
+  `UnitTests/Planets/PlanetScenarioTests.cs`.
 
 ## 2026-12-06 (Broadside is two enum names, and the wrong one flies as Artillery)
 
