@@ -1,0 +1,131 @@
+# gamestation
+
+`danny@gamestation` — the physical machine, not a project. Hardware and desktop
+issues that outlive a chat session live here, not in a project note.
+
+## 2026-12-06 — Basilisk V4 Pro pointer vanishes (OPEN, parked)
+
+**Symptom.** Randomly while working (wireless via dongle; wired never tested, rarely
+used): the cursor is not drawn anywhere on screen and does not appear to follow the
+mouse, yet right-click still opens a context menu. The three side buttons remapped to
+F22/F23/F24 keep working. It is not reproducible on demand.
+
+**Why it is not the mouse.** A sensor or wireless failure leaves the cursor image
+frozen where it was last drawn; here there is no cursor at all while clicks land.
+Kernel side on 2026-12-06: the dongle `1532:00e3` at `1-9` had not re-enumerated
+since 09:53 (`input41/42/43` created then, nothing since), no USB resets, no
+suspend/resume in a day, and a watcher saw `event4` streaming `EV_REL` and `EV_KEY`
+continuously during ordinary use.
+
+**Ruled out**
+- Panel "Dodge Windows" (the trigger in KDE bug 521953): no `panelVisibility` key in
+  `plasma-org.kde.plasma.desktop-appletsrc`; panel is on the default mode.
+- Cursor theme: `breeze_cursors`, size 30, directory present in `/usr/share/icons`.
+- USB autosuspend: dongle `power/control=on`, `runtime_status=active`.
+- OpenRazer: 3.12.1 daemon healthy apart from one burst at 10:57 (~40 kernel
+  `razermouse ... Response doesn't match request` plus `restore_brightness` → `EINVAL`).
+  Not correlated with any freeze.
+- Firmware: 1.04.00 updater downloaded twice and identical —
+  `/mnt/dirt/_incoming/BasiliskV4Pro_00E300E2_FirmwareUpdater_v1.04.00_r1*.exe`,
+  7,032,864 bytes, sha256 `3878a17362907cc2d9ca9a23a2e567a9bb4d2abfdd7e3297ea85f56b80b1d187`,
+  PE32 .NET Framework 4.8 assembly bundling `dfu1620-hid.dll`. Device reports `v1.2`
+  (1.02.00). Never run, and not under Wine/Proton: DFU over HID, no Linux recovery,
+  and it cannot fix a cursor the compositor is not drawing.
+
+**Current hypothesis.** KWin 6.6.7 failing to composite the pointer while input keeps
+being delivered. Upstream KDE bug 521953 ("cursor remains functional (clicks register)
+but is not rendered on screen") is RESOLVED FIXED in Plasma 6.7 by commit `0164cdd`,
+*"scene/workspacescene: don't ignore forced software cursor for direct scanout.
+Otherwise it can end up being wrongly hidden."* Same version family as this machine.
+
+**Workaround applied, NOT yet tested.** `/etc/environment` gained
+`KWIN_DRM_NO_DIRECT_SCANOUT=1` (appended twice, harmless). Backup:
+`/etc/environment.bak-2026-12-06`. It only takes effect after a full Plasma logout and
+login — KWin reads `/etc/environment` once at session start. Verify with
+`systemctl --user show-environment | grep KWIN`.
+
+Pre-existing oddities in the same file, left in place so only one variable changes:
+`KWIN_DRM_USE_MODIFIERS=1` (docs: "breaks some display configurations"),
+`KWIN_FORCE_SW_CURSOR=0` (debugging var, no-op at 0), and `__GL_MaxFramesAllowed=1`
+(caps frames in flight; likely the source of KWin's `client bug: event processing
+lagging behind by 21–36ms` messages for `event4`).
+
+**The display layout is the hostile part.** DP-3 2560×1440@120 at scale 1.25 with HDR
+enabled, plus HDMI-A-1 1920×1080@60 at scale 1.0, laid out as `2048,72` — a 72px strip
+along HDMI's top that no output covers. NVIDIA GTX 1080 Ti, driver 580.196.07,
+Plasma/KWin 6.6.7, Wayland, kernel 7.0.0-44.
+
+**Next steps, in order**
+1. Log out and in, confirm the variable reached KWin, use normally: do freezes stop?
+2. If not, `KWIN_USE_OVERLAYS=0` — 521953 notes overlays being used "even when the
+   hardware cursor is not used", which puts the cursor below the scene.
+3. If not, turn HDR off on DP-3; then drop `KWIN_DRM_USE_MODIFIERS=1`.
+4. For the real fix, check whether Plasma 6.7 is reachable (Backports/PPA) — the fix
+   is upstream but not in 6.6.7.
+5. Capture evidence before changing anything else: run the watcher below and note the
+   clock time of a freeze. If `mv` keeps climbing that minute it is compositing; if it
+   flatlines, the device really did stop and the direction changes.
+
+**Recovery while frozen (untested):** press Super twice; `Ctrl+Alt+F3` then
+`Ctrl+Alt+F1`; toggle HDR in Display settings.
+
+**Watcher** — killed by logout and by reboot, so rebuild it in `/tmp` when needed. It
+counts `EV_REL` (`mv`), `EV_KEY` (`btn`), `EV_SYN` (`key`) per node every 5s, and logs
+`NODE LOST` / `NODE BACK` so a disappearing input device cannot be missed.
+
+```python
+import os, glob, struct, select, time
+FMT='llHHi'; ES=struct.calcsize(FMT)
+def find():
+    nodes={}
+    for p in sorted(glob.glob('/sys/class/input/event*')):
+        try: nm=open(p+'/device/name').read().strip()
+        except Exception: continue
+        if 'Basilisk' not in nm: continue
+        try:
+            fd=os.open('/dev/input/'+os.path.basename(p), os.O_RDONLY|os.O_NONBLOCK)
+            nodes[fd]=os.path.basename(p)
+        except Exception as e:
+            print(f"{time.strftime('%H:%M:%S')} cannot open {p}: {e}", flush=True)
+    return nodes
+nodes=find(); counts={}
+for n in nodes.values(): counts[n]={'mv':0,'btn':0,'key':0,'ax':0}
+print(f"{time.strftime('%H:%M:%S')} START nodes={sorted(nodes.values())}", flush=True)
+lastprint=0; lastscan=time.time()
+while True:
+    fds=list(nodes)
+    if not fds:
+        time.sleep(1); nodes=find()
+        if nodes: print(f"{time.strftime('%H:%M:%S')} NODES RETURNED {sorted(nodes.values())}", flush=True)
+        continue
+    r,_,_=select.select(fds,[],[],1.0)
+    for fd in r:
+        try: data=os.read(fd, ES*128)
+        except BlockingIOError: continue
+        except OSError:
+            print(f"{time.strftime('%H:%M:%S')} NODE LOST {nodes[fd]}", flush=True)
+            nodes.pop(fd,None); continue
+        c=counts.setdefault(nodes[fd],{'mv':0,'btn':0,'key':0,'ax':0})
+        for i in range(0,len(data)-ES+1,ES):
+            _s,_u,t,code,v=struct.unpack(FMT,data[i:i+ES])
+            if t==2: c['mv']+=1
+            elif t==1: c['btn']+=1
+            elif t==3: c['ax']+=1
+            else: c['key']+=1
+    now=time.time()
+    if now-lastprint>=5:
+        lastprint=now
+        print(time.strftime('%H:%M:%S'), ' '.join(
+            f"{n}[mv{v['mv']} btn{v['btn']} key{v['key']} ax{v['ax']}]"
+            for n,v in sorted(counts.items())), flush=True)
+    if now-lastscan>10:
+        lastscan=now
+        if len(nodes)<3:
+            for fd,n in find().items():
+                if n not in nodes.values():
+                    print(f"{time.strftime('%H:%M:%S')} NODE BACK {n}", flush=True)
+                    nodes[fd]=n; counts.setdefault(n,{'mv':0,'btn':0,'key':0,'ax':0})
+```
+
+Input nodes on this machine: `event4` (interface 1.0, mouse motion + BTN_LEFT/RIGHT),
+`event6` (1.1, vendor reports), `event7` (1.2, keyboard — delivers remapped F22/F23/F24).

@@ -32,6 +32,14 @@ is born, delete one when it dies.
 `projects.sh` reads its own `roots` array, so a new project needs a row here and a
 line there. Everything else in `~/Code` is ignored by this repo by design.
 
+## Machine
+
+Not a project: the host itself. Hardware and desktop issues that outlive a session.
+
+| Say | Notes |
+|---|---|
+| gamestation | `gamestation.md` — mouse/display/compositor problems on `danny@gamestation` |
+
 ## Freebuff state
 
 - Chats live in `~/.config/manicode/projects/<basename of the project path>/chats/<ISO time>/`.
