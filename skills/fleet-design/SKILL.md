@@ -1,0 +1,1282 @@
+---
+name: fleet-design
+description: Design StarDrive hulls for the flank the AI will actually sort them into. Reads the sort (Rear, Screen, Centre, Left, Right) out of Fleet.cs, the formation each flank stands in, the stance SetAIDefaultTactics stamps on it, what that stance does to range, how the command ship is chosen and what it drags into combat, and the kill zone that makes a screen a screen - so a hull can be built as a screen tank, a centre gun or a flanker, and the left/right pincer question can be asked without a game-code change. Use when deciding what the AI puts where, before building a hull for a fleet role, when a fleet flight has to be read for where its losses came from, when building a ship set for a fleet rather than a duel (the six billets and the mean arithmetic are in §11); or when filing an enhancement against the fleet/tactic code. The steps are frozen knowledge; the matrix below the footer holds what is not yet earned, and the issue shop under it holds what the game would have to change.
+---
+
+# Fleet design (StarDrive): what the AI puts where
+
+**Hand-read, then measured.** This is the fleet half of the ship lab. The ship skill
+(`llm-ship-construction`) answers what a hull does in a duel; this one answers where the
+AI puts that hull in a fleet, what stance it gets there, what the stance does, and what
+actually gets hit. Every law below is read from the checkout at `/mnt/fire/StarDrive` and
+quoted with its line; every measured row names the campaign that paid for it.
+
+**A design does not pick its flank.** Fleet membership is decided by the hull's own
+numbers - role, `ArmorMax + ShieldMax`, `WeaponsMaxRange`, grid area - compared against
+the mean of the fleet it happens to join. The only thing a design controls is those
+numbers. That is the whole lever, and it is enough: a hull built below the fleet's defence
+mean and below its range mean lands on a flank and is left there, stance and all.
+
+This file is used in this order:
+
+| part | where | what it is |
+|---|---|---|
+| progress and the goal | top | how much of the question is closed, and what "done" means |
+| the three layers | before §1 | design stance, fleet stance, task stance - who writes each and who reads it |
+| the knob index | before §1 | every lever found so far, the layer it belongs to, and where it is written |
+| the sort | §1 | the five flanks, in the order the code tests for them, with the averages they compare against |
+| the formation | §2 | where each flank stands, how big a squad is, what the enemy sees first |
+| the stance | §3 | what each flank flies today, and every path that clears it |
+| range and movement | §4 | what a stance actually means once the fight starts |
+| the command ship | §5 | which hull is the flagship, and what it drags into the fight |
+| building into a flank | §6 | the levers, in cost order, and the flank each one buys |
+| the kill zone | §7 | what stops a shot: beams, shells, missiles, and who gets chosen |
+| the pincer | §8 | the left/right plan, what the code gives it, what has been measured, what is missing |
+| reading a fleet flight | §9 | how a row is read, and the four ways a fleet flight lies |
+| the self-update | §10 | what changes in this file at the end of a run |
+| the build plan | §11 | the six billets, the mean arithmetic that puts each on its flank, and the Human and Klingon fits |
+| the matrix | after the footer | every claim, its evidence, and the probe that would settle the open ones |
+| the issue shop | after the matrix | the changes the game would need, with the number that asks for each |
+
+Nothing enters §1-§9 except through the matrix; §10 is the procedure, and §11 is a plan
+whose every prediction is a matrix row (F22, F35, F39). Nothing leaves the matrix without a
+loss.
+
+## Progress to the answer: **82 %** (2026-12-06)
+
+Work-weighted: the code half is finished, including the command ship and the kill zone;
+the sort is now flown and read back rather than predicted - four billets land in their
+named flanks in all 7 seeds - and the fleet keeps 8 of 10 hulls against the stock
+control's 9, while destroying 9 of the 36 enemies against the control's 34 in the same window - played out
+to 900 s, stock destroys all 36 and the built fleet is wiped in 2 of 5 flights (F49). What is
+left is the pincer itself, which needs a code change (E1), and a fleet that finishes the fight
+(F49). The flank stance gained a third measured option - `BroadsideLeft` - and the arm paid for a
+correction: the stance enum has no `Broadside`, so the first attempt flew as `Artillery` and the
+score did not move (F61, F62).
+
+The weights in the table below sum to **110**, not 100 - a bookkeeping fault found on
+2026-12-04 and left visible rather than rebalanced after the fact. The percentage is
+points over total weight: 91 / 111 = 82 %. Every later pass recomputes it the same way.
+
+| component | weight | now | points |
+|---|---|---|---|
+| the sort - rules, order, averages, the dead branch | 15 | read, `Fleet.cs:371-437` | 15 |
+| the formation - rows, squads, sort orders | 10 | read, plus the slot offsets read back from 138 arms | 10 |
+| the stance stamp - what each flank gets, what clears it | 10 | read, `Fleet.cs:591-613, 2224-2232, 2661` | 10 |
+| stance -> range and entry | 5 | read, `Ship.cs:1153-1164` | 5 |
+| the command ship - who is it, what does it set | 5 | read, `Fleet.cs:3242-3295`, `GroupLeader.cs`, `CombatPreferences.cs` | 5 |
+| the kill zone - beams, shells, missiles, target choice | 10 | read, plus 138 arms of per-ship health | 10 |
+| a built hull landing in a *chosen* flank | 15 | four billets flown 7 seeds, each in its named flank | 15 |
+| which stance pays on which flank | 20 | `GuardMode` measured on the flank *design field*; no per-flank stamp yet | 10 |
+| the screen as the damage sink | 10 | 138 arms: screen 33 % of damage at 33 % of hulls, centre 4 % | 10 |
+| the pincer flown on the shipped code path | 10 | not started | 0 |
+
+## The goal - what "done for now" means
+
+1. A hull family whose members sort into a **named** flank in a fleet they did not
+   choose, at n >= 3 seeds, with the flank read back from the flight rather than assumed.
+2. A measured answer to **which stance each flank should fly**, flown through
+   `SetAIDefaultTactics` (or a task) and not through a harness knob.
+3. A **built screen** - armour above the mean, guns short enough to stand in front of the
+   centre, fast enough to keep `Artillery` - flown against the same pool, so the anvil role
+   is a design result and not a requisition accident.
+
+Until (1)-(3) are written down here, a fleet build is a hypothesis with a spec file.
+
+## The three layers - who writes a stance, and who reads it back
+
+| layer | written by | read by | survives a fight? |
+|---|---|---|---|
+| **design stance** | `DefaultCombatState=` in `Content/ShipDesigns/**/*.design` | every ship at spawn (`Ship_Initialize.cs:620`) | yes, until something overwrites it |
+| **fleet assembly stance** | `Fleet.SetAIDefaultTactics` at every `AutoArrange` (`Fleet.cs:591`) | the screen and centre squads only | yes, while no order clears it |
+| **fleet task stance** | `Fleet.InvadeTactics` (`Fleet.cs:2661`), `ClearOrders` (`:2224`) | every ship on the affected flanks | it *removes* the other two: resets to the design default |
+
+The player's own fleet-design screen and the debug `Ctrl+Z` spawn can also write a
+per-slot stance (`FleetDesign.cs:76`, `:82`, applied at `HelperFunctions.cs:85`), but no AI
+path loads a fleet design, so that layer does not exist for the AI. For an AI fleet there
+are exactly three: the design, the arrange, and the task.
+
+## The knob index - every lever found so far
+
+A **design knob** is a number or a field in a `.design` file. A **test knob** is a harness
+field on a spec line (`UnitTests/Planets/PlanetScenarioTests.cs:1230-1240`). Nothing else
+exists: the fleet's own choices are not addressable from either.
+
+| knob | layer | writes | used for |
+|---|---|---|---|
+| `ArmorMax + ShieldMax` | design | the screen test against the fleet mean (§1) | putting a hull on the screen |
+| `WeaponsMaxRange` | design | the centre test, and the Artillery standoff (§4) | putting a hull in the centre |
+| grid area (`SurfaceArea`) | design | the command-ship pick (§5), and rating in target priority | deciding which hull is the flagship |
+| role modules (bomb bay, hangar, supply, troop) | design | `RoleType` (§1) | the rear |
+| `MaxSTLSpeed` | design | the screen's stance: `Artillery` at/above fleet mean, `ShortRange` below (§3) | choosing whether the screen holds or closes |
+| shortest damage-dealing gun | design | `WeaponsMinRange`, therefore what `ShortRange` means (§4) | a flak turret as the "close" setting |
+| `DefaultCombatState=` | design | the stance of every hull the fleet does not stamp: left, right, rear (§3) | the flank stance, and the pincer |
+| sensor modules | design | `SensorRange`, therefore `MaxSensorRange` and the fleet leash (§5) | reach, and the fleet's operational radius |
+| `fleet=` | test | which pool the defenders requisition | the roster under test |
+| `defend=` | test | a ship pool for the fleet builder | the enemy line |
+| `seconds=` | test | flight length; 180 s is the default, 600 s for attrition | the clock |
+| `wing=` | test | pins every hangar to one design | so a carrier reads as a carrier |
+| `stance=` | test | one attacker's stance | a single hull |
+| `fleetstance=` | test | every defender's stance after the arrange | the blunt version |
+| `designstance=` | test | `DefaultCombatState` on the defenders' designs before spawn | the design layer |
+| `flankstance=` | test | left+right only, after the arrange | the closest thing to a fleet-assembly change |
+| `tactic=` | test | `OffensiveTactic`/`DefensiveTactic` over the defenders | the tactic preset (§5, inert) |
+| `orders=` | test | `OrdersRadius` on every fleet node | the leash |
+
+---
+
+## 1. The sort: five flanks, one pass, first match wins
+
+`Fleet.AutoArrange` (`Fleet.cs:533`) clears the flank lists, recomputes the fleet averages
+and calls `SortIntoFlanks` once per ship, in reverse list order (`:390-394`).
+
+**The averages first**, because every test is against them:
+
+* `ResetFlankLists` (`:371`) sums every ship into `TotalFleetAttributes` and divides by the
+  count (`:388`, `ShipAI.Combat.cs:338`).
+* A ship **in warp is skipped** (`AddTargetValue`, `ShipAI.Combat.cs:317`) - but it is
+  still sorted, so it is compared against the averages of the ships that were not in warp.
+* The mean is over the **whole fleet**, rear included: carriers, support, freighters and
+  troop ships all drag the defence mean up and the speed mean down.
+* `AverageFleetAttributes` is rebuilt every `Fleet.Update` (`Fleet.cs:3306-3307`), so the
+  sort compares against the fleet as it was on the last tick, not as it was built.
+
+Then, in this order (`Fleet.cs:397-437`):
+
+| # | test | flank | line |
+|---|---|---|---|
+| 1 | `DesignRoleType != Warship` | **Rear** | `:402` |
+| 2 | `CommandShip == ship` | **Centre** | `:406` |
+| 3 | `DesignRole == carrier` | Left/Right, alternating | `:410` - **unreachable** |
+| 4 | `ArmorMax + ShieldMax >= mean` | **Screen** | `:421` |
+| 5 | `WeaponsMaxRange >= mean` | **Centre** | `:425` |
+| 6 | otherwise | **Left** if `LeftShips.Count <= RightShips.Count`, else **Right** | `:429` |
+
+**Test 1 is a role test, and it is much wider than "warship".**
+`ShipRoleToRoleType` (`ShipDesign.cs:314-341`) maps `carrier`, `bomber` and `support` to
+`WarSupport`, `troopShip` to `Troop`, `freighter`/`scout`/`colony` to `Civilian`,
+`station`/`platform` to `Orbital`, and only the hull classes (`fighter`..`capital`,
+`prototype`) to `Warship`. So the Rear is not a carrier flank, it is **everything that is
+not a gun hull**.
+
+**Test 2 is the flagship**, and it runs before the screen test, so the biggest hull in the
+fleet is never the screen no matter how tough it is (§5).
+
+**Test 3 is dead code.** A design whose derived role is `carrier` - >10 % of its area in
+non-supply, non-troop hangars (`RoleData.cs:71-73`) - is `RoleType.WarSupport`, so test 1
+has already sent it to the Rear. The left/right alternating branch under test 3 can never
+run. Carriers, bombers and support ships always sit behind the centre.
+
+**Test 4 is the screen, and it is a mean, not a role.** Roughly half of any mixed fleet
+sits above the defence mean, so the screen is usually the biggest hulls plus anything
+over-armoured. `ScreenShip` is exactly `ArmorMax + ShieldMax >= fleet mean`
+(`ShipAI.Combat.cs:307`).
+
+**Test 5 is the centre: longest reach, but only after the screen test has failed.** A hull
+that is both above the defence mean and above the range mean is a **screen**, never a
+centre gun.
+
+**Test 6 is the residual.** Left and Right exist only for warships that are below the mean
+on *both* defence and range. Which side is a coin flip on list order; nothing a design can
+do chooses the left flank over the right.
+
+**Consequences for a designer:**
+
+* There is no "flanker" role. A flanker is defined negatively: the hull the fleet's
+  averages consider unremarkable.
+* The sort re-runs on every `AutoArrange` (`:533`) and on every `AddExistingShip` (`:199`),
+  so adding one hull to the fleet can move an existing hull from Screen to Left. The
+  design is not stable across fleets.
+* A one-design fleet has no differentiation at all: every hull equals the mean, so every
+  hull is either screen (defence `>=` mean is true for all) or centre; the flanks are empty
+  and the design stance is overwritten on all of them.
+
+## 2. The formation: screen in front, centre behind, sides level
+
+Arrangement runs after the sort (`AutoArrange`, `Fleet.cs:533-565`):
+
+| flank | where it stands | how it is ordered | line |
+|---|---|---|---|
+| **Screen** | first row at `y = -1000`, 9 squads wide, rows stack forward | **defence descending** - toughest at the front | `:516`, `:557`, `:709-760` |
+| **Centre** | first row at `y = +1000`, 5 squads wide | speed descending - fastest at the front | `:515`, `:556` |
+| **Left / Right** | beside the centre, offset outward past the centre's own edge | speed descending | `:448-500`, `:560` |
+| **Rear** | behind the centre's last row (`RearFirstRowY`) | utility: support and troop ships first | `:519`, `:673` |
+
+The slots, read back from 138 fleet-lab arms (median `RelativeFleetOffset.Y`):
+screen **-1188 m**, centre **+1162 m**, left and right **+71 m**, rear **+2542 m** (F26).
+So the screen starts about 2.3 km in front of the centre and the sides start level with it.
+
+A squad is **four ships**, and a flank is a list of squads (`SortSquad`, `:661-706`).
+`SquadSpacing = FlockingSeparation + 100` and each ship takes a quadrant of its squad by
+index (`GetShipIndexDirection`, `:3384-3400`), so the four hulls in a squad are always
+within a few hundred metres of each other.
+
+What that means in the fight, before any stance is applied:
+
+* The enemy meets the **screen** first: it is the only flank placed ahead of the centre,
+  and it is the toughest hulls by construction.
+* Left and Right are **level with the centre**, not ahead of it and not out wide. On a
+  Normal fight they are extra centre squads that happen to be sorted differently. The
+  pincer movement (a round around the enemy group) exists only at Brutal and above
+  (`Fleet.Flank.cs`, `PlanRounds`).
+* The Rear is behind everything and holds the carriers, bombers and support. That is why a
+  carrier does not need a screen of its own: it is not in the first volley, and its long
+  reach keeps it out of the kill zone for the whole fight (§7).
+
+## 3. The stance each flank gets
+
+`Fleet.SetAIDefaultTactics` (`Fleet.cs:591-613`), called at the end of every `AutoArrange`
+(`:565`) and skipped entirely for a player fleet (`:593` - note this: the harness's defence
+fleet can be player-owned, see §9):
+
+| flank | stance written | line | what it means |
+|---|---|---|---|
+| **Screen** | `Artillery` if `MaxSTLSpeed >= AverageFleetAttributes.Speed`, else `ShortRange` | `:596-604` | holds at its own max range x 0.9, or closes to min range x 0.9 |
+| **Centre** | `Artillery`, always | `:606-610` | max range x 0.9, face the target |
+| **Left / Right** | **nothing** | - | the design's `DefaultCombatState`, which is `Artillery` (enum 0) unless the `.design` says otherwise |
+| **Rear** | **nothing** | - | same |
+
+The write goes through `Squad.SetSquadTactics` (`:3467`), which calls `s.AI.CombatState = ...`
+per ship. It writes the **runtime stance only** - it never sets `FleetDataNode.StanceChosen`
+(`FleetDesign.cs:28`), so the node still believes its stance was not chosen by anyone.
+
+**What clears it:**
+
+* `Fleet.ClearOrders` (`:2224-2232`) puts every ship back on
+  `ShipDesign.DefaultCombatState` - the design stance, not the arrange stance.
+* `Fleet.InvadeTactics` (`:2661`) does the same for the ships it touches.
+* `AssignExistingOrCreateNewNode` (`:615`) only re-applies a slot stance when the node was
+  empty **and** `StanceChosen` is true (`:633`), which never happens for an AI fleet.
+* No military task writes a stance. `AI/Tasks/*` touches `CombatPreferences` weights and
+  `OrdersRadius` only; `ShipAI.OrderAction.cs:108-115` maps an AI `StandGround` order to
+  `GuardMode`, and `:154-155` resets an attack-specific-target order to the design default.
+
+So the arrange stance lasts exactly as long as nothing clears orders. In the fleet-lab
+flights the defending fleet never clears.
+
+**The three-layer consequence**, which is the answer to "can I set a flank stance without
+touching the game":
+
+* Left, Right and Rear are **never written by the fleet**. Their stance is the `.design`
+  file's `DefaultCombatState`, and that is the only lever that reaches a flank without a
+  code change. Measured: `LLM Intcept PD` flies `AttackRuns` on left and right in every
+  base arm, because that is what its `.design` says (F25).
+* Screen and Centre are **always** overwritten at the arrange, so a stance written in the
+  design for a hull that sorts there is discarded before the first shot.
+* A hull that sorts to Left/Right in one fleet and Screen in another flies two different
+  stances, and the design cannot tell which will happen.
+
+## 4. What a stance means once the fight starts
+
+A stance is a **range plus a movement plan**. The range is derived, never set
+(`Ship.CalcDesiredDesiredCombatRange`, `Ship.cs:1153-1164`):
+
+| stance | `DesiredCombatRange` | movement |
+|---|---|---|
+| `Artillery` | `WeaponsMaxRange x 0.9` | face the target, hold that range |
+| `GuardMode` | `WeaponsMaxRange x 0.9` | hold, engage without chasing |
+| `HoldPosition` | `WeaponsMaxRange` | no movement at all |
+| `ShortRange` | `WeaponsMinRange x 0.9` | close until the shortest gun bears |
+| `AttackRuns` | `WeaponsAvgRange x 0.9` | close, fire, loop out and back |
+| `Evade` | unarmed range | leave |
+| `BroadsideLeft` / `BroadsideRight`, `OrbitLeft` / `OrbitRight`, `AssaultShip`, `OrbitalDefense`, `None` | `WeaponsAvgRange x 0.9` | sit between the two: closer than artillery, further than short range |
+
+**The stance names are exact, and an unknown one is not an error.** The enum is `Artillery`,
+`BroadsideLeft`, `BroadsideRight`, `OrbitLeft`, `OrbitRight`, `AttackRuns`, `HoldPosition`,
+`Evade`, `AssaultShip`, `OrbitalDefense`, `ShortRange`, `GuardMode`, `None`
+(`CombatState.cs:10-40`). There is **no `Broadside`**: a `.design` carrying it spawns at
+`Artillery` with no warning, and the flight is bit-identical to an `Artillery` fleet (F62).
+`CalcDesiredDesiredCombatRange` has no broadside case (`Ship.cs:1157-1172`), so both broadside
+states fall to `default` = `WeaponsAvgRange x 0.9` - the enum's own docstring, "at max weapons
+range", is wrong.
+
+Three facts from that table drive everything in §6-§8:
+
+* **The standoff is the hull's own gun range.** `Artillery` is 90 % of the longest gun; a
+  screen with 9 km guns stands at 8.1 km while a centre with 13 km guns stands at 11.7 km,
+  so the screen is 3.6 km forward of the centre *by design*, before the formation's 2 km.
+  Read from one base arm: `LLM M10R Hellstorm PD4` screen `Artillery` at 8100 m,
+  `LLM Broadside LRM` centre `Artillery` at 11700 m (F34).
+* **`ShortRange` is set by the shortest damage-dealing gun aboard.** `WeaponsMinRange` is
+  taken over offensive weapons only. One flak turret therefore pulls a hull's `ShortRange`
+  aim down to the flak's range.
+* **`Artillery` and `GuardMode` aim at the same range**; they differ in whether the ship
+  chases. That is why `GuardMode` measured as the flank win (§8) without being a new range
+  band.
+
+`GuardMode` and `HoldPosition` also enter combat only inside their own short range
+(`ShipAI.Combat.cs:835`), so a guard ship that is out of reach does not open fire at all.
+
+## 5. The command ship: the biggest hull, and what it drags with it
+
+`Fleet.Update` picks the flagship whenever the slot is empty (`Fleet.cs:3242-3295`):
+
+* it is cleared when the flagship leaves the fleet or cannot move (`:3242-3243`);
+* otherwise it is the ship with the largest **`SurfaceArea`** among ships that can take
+  fleet orders (`:3265-3266`), set once (`:3295`);
+* `SurfaceArea` is the hull's grid slot count (`ShipDesign.cs:52`, `ShipGridInfo.cs:55`) -
+  the number of cells the hull occupies, not its cost, strength or armour;
+* "can take fleet orders" excludes resupply/refit/scrap/scuttle states and EMP-disabled
+  ships (`Ship.cs:306-324`), and stations, platforms, projectors, supply shuttles,
+  constructors, miners and drones never join a fleet at all (`:330-341`).
+
+**It is always a centre ship.** Test 2 of the sort (`Fleet.cs:406`) runs before the screen
+test, so the biggest hull in the fleet is the centre, even if its armour would have made it
+the screen. A designer who wants a screen and a flagship must therefore build **two** hulls,
+and the screen has to be the smaller of the two in cells. A screen tanked by widening the
+hull will take the flag instead of the front row.
+
+**What the flagship drags in, and what it does not:**
+
+* It is the fleet's `GroupLeader` (`ShipGroup.cs:21-29`), and the leader picks
+  **`Offensive` or `Defensive` at random, once, per fleet** (`GroupLeader.cs:26-27`), then
+  applies it (`:33-44`), skipping a player fleet.
+* Those two presets write seven target weights and an `OrdersRadius`
+  (`CombatPreferences.cs:12-63`): defence wants `defender=1, size=0.5, dps=0.25`; attack
+  wants `dps=1, assist=1, size=0.75`; intercept wants `vulture=1, dps=0.5`. Measured: the
+  screen's slots always read `def=1,dps=0.25,size=0.5`, the centre's switch between the
+  attack and defence presets arm by arm.
+* **Nothing reads those six weights.** `DefenderWeight`, `DPSWeight`, `SizeWeight`,
+  `AssistWeight`, `VultureWeight`, `ArmoredWeight` and `AttackShieldedWeight` appear in
+  `Ship_Game` only in `CombatPreferences.cs` (writing them) and
+  `FleetDesignScreen_HandleInput.cs:78-83` (the UI sliders). `GetTargetPriority`
+  (`ShipAI.Combat.cs:638-729`) computes its own weights and never consults the node. The
+  offensive/defensive preset is **cosmetic**.
+* The preset's `OrdersRadius` write is also a no-op: `ChangeNodeWeight` only overwrites a
+  value that is already `0.5` (`CombatPreferences.cs:66-70`), and `OrdersRadius` starts at
+  `500000` (`FleetDesign.cs:29`) and is overwritten by the arrange with the fleet's
+  **max sensor range** (`Fleet.cs:612`, `:2442-2447`). In the samples every ship's
+  `radius` reads 0, so in the fleet-lab flights not even that lands.
+* The one place the flagship's own sensor is meant to matter is the tactic call:
+  `SetTacticAttack(CenterShips, CommandShip?.SensorRange ?? 150000)` (`:3353`) and the
+  defensive twin (`:3363`). Since the preset is inert, a big sensor on the flagship buys
+  **nothing** a ship can feel. The leash every ship actually gets is the **fleet's** max
+  sensor (`:612`), which any sensor module on any hull can raise.
+
+**Consequence for design:** flagship = biggest grid, nothing else. Building the biggest
+hull buys the centre slot and the fleet's icon, not extra reach, damage or protection. The
+"range = sensor" idea holds only at the fleet level: `MaxSensorRange` is the max over every
+hull's sensor modules (`ShipAI.Combat.cs:333`, `ShipStats.cs:96`), and it sets every ship's
+operational radius - so one cheap sensor platform in the fleet extends everyone's leash.
+
+## 6. Building a hull into a flank
+
+The levers, cheapest first. Each one is a number on the design, not a field in a file.
+
+| target flank | the lever | how much it costs | risk |
+|---|---|---|---|
+| **Rear** | change the **role** the modules imply: one bomb bay in the spare cells (>5 % area) makes it a bomber, two hangars (>10 %) a carrier, a supply or troop bay (>10 %) a support (`RoleData.cs:69-76`) | a bay and its cells | it stops being a gun hull: no line slot |
+| **Screen** | raise `ArmorMax + ShieldMax` above the fleet mean, and keep the **grid smaller than the biggest hull** so test 2 does not steal it (§5) | armour and shield cells - the most expensive cells on the hull | a screen that grows too big becomes the flagship, not the anvil |
+| **Centre** | raise `WeaponsMaxRange` above the mean **and keep defence below it** | one long-reach gun | if the defence is high too, test 4 wins and it becomes a screen |
+| **Left / Right** | keep **both** below the mean: no shields, no long gun | nothing - it is the cheap hull | the side is not selectable; the same hull may sort to screen in a tankier fleet |
+
+**The screen wants to hold, not to close.** Two numbers decide where it ends up standing:
+
+1. **Its own longest gun** sets the `Artillery` standoff (§4). Short guns put the screen in
+   front of the centre without any code change, and long guns put it behind the centre's
+   line - a screen with the fleet's longest reach is no screen at all.
+2. **Its speed decides whether it gets `Artillery` at all** (`Fleet.cs:598-604`). A screen
+   **at or above the fleet speed mean** holds; a **slow** screen is stamped `ShortRange`
+   and closes to min-gun range - through the kill zone it was supposed to hold, and past
+   the centre's line. So the anvil's speed is a requirement, not a detail: keep the screen
+   at or above the mean (the mean includes the carriers, so it is a low bar).
+
+That inverts the earlier note in this file ("a screen meant to be the anvil has to be slower
+than the fleet mean"). Wrong way round: slow means `ShortRange` means leave the line. The
+anvil is a **fast, short-gunned, heavily armoured, small-grid** hull.
+
+**The stance a flanker flies is a design field.** `DefaultCombatState=` in the `.design`
+reaches the ship at spawn (`Ship_Initialize.cs:620`) and nothing in the fleet overwrites it
+on Left/Right/Rear. Today `LLM Intcept PD` carries `AttackRuns`, and the flanks are the
+flank that gets wiped most often (§7). `GuardMode`, `BroadsideLeft` or `ShortRange` are all one
+field away; `BroadsideLeft` is the one that has moved the fight (F61), and it holds 4,590 m on
+the B4's guns - between the plasma screen's 900 m and the centre's 11,250-13,500 m.
+
+## 7. The kill zone: why the screen screens
+
+The screen is not a tank in the sense of drawing fire by being tough. It is a **wall
+between two firing lines**, and three separate mechanisms make that true.
+
+**Beams stop at the first module on the line.** A beam is a spatial object; when it
+overlaps several ships, the narrow phase collects every overlap, sorts by distance, and
+collides only the **closest** one (`NarrowPhase.cs:74-133`), then the beam's destination is
+reset to that hit point (`Beam.cs:298-312`). Whatever hull stands on the line between a
+firing ship and its target eats that beam - the target behind it is never tested.
+
+**Shells hit the first ship they meet; locked missiles do not.** `Projectile.PassesBy`
+(`Projectile.cs:268-282`, called at `NarrowPhase.cs:127`) lets a shot pass a hull only if
+the shot is locked on to some other ship, or it is already among ships it was passing. A
+shell or an unlocked missile therefore bursts on the first hull in its path; a shot that
+rolled a lock-on flies through the screen and hits its target.
+
+**Target choice prefers the nearest in-range hull.** `GetTargetPriority`
+(`ShipAI.Combat.cs:638-729`): value is firepower density plus troop/hangar value, divided
+by the **angle** off the nose (up to 3x for a target behind), doubled if that target is
+shooting us within its own range, and then divided by **distance / our combat range**
+inside range, or the cube of it outside range. Size preference peaks at 2x our area: a
+frigate prefers a carrier over an equal frigate, and a fighter prefers small craft. A hull
+3 km nearer is chosen ahead of the gun line behind it unless the gun line is in the fleet's
+focus clump (3x).
+
+**Measured, from the 138 fleet-lab arms that have both a screen and a centre** (per-ship
+`health` at 1 Hz; a ship that disappears is booked at its last health - a derived number,
+not a harness column):
+
+| flank | share of hulls | share of all damage taken | hp lost per hull | first damage (median) | flank wiped |
+|---|---|---|---|---|---|
+| screen | 33 % | **33 %** | 0.93 | 5 s | 16 of 138 |
+| centre | 33 % | **4 %** | 0.01 | 13 s | 12 of 138 |
+| left | 12 % | 20 % | 0.96 | 6 s | 35 of 82 |
+| right | 12 % | 21 % | 0.70 | 19 s | 29 of 82 |
+| rear | 25 % | 1 % | 0.02 | 24 s | 0 of 44 |
+
+So: the screen takes its **own share** of the damage and nothing more, the centre behind it
+is hit at **one eighth** of the screen's rate per hull, and the rear is untouched. The
+screen is first into the fight in **80 of 138** arms, and where both are hit the centre
+starts a median **9 s** later. This is what makes a glass cannon survivable: the hull with
+the long guns loses 0.01 of its health per hull per fight, so its armour cells are cells
+spent on nothing. (F23, F26)
+
+**And the flanks are the fragile arm, not the screen.** Left and right are wiped in 43 % and
+35 % of the arms they start in, against 12 % for the screen - and in these arms they fly
+`AttackRuns`, the design default (`F25`). Whatever the flanks are for, they are the part of
+the fleet that dies, so they are the part worth either armouring into `GuardMode` or giving
+the cheap hull.
+
+**What this means for the screen design, in one line:** armour above the mean, grid below
+the flagship, guns shorter than the centre's, speed at or above the fleet mean. That is the
+F22 hull, and it has not been flown yet.
+
+## 8. The pincer: left and right closing while the screen holds
+
+The plan under test: screen tanks hold the line and take the first volley, the centre pounds
+from long range, and the left and right flanks close from the sides - so the enemy is
+engaged from three directions while the glass cannon is never touched. The kill zone (§7)
+is what makes it plausible: the centre already loses 0.01 hp per hull, so only the screen's
+line and the flanks' approach are in question.
+
+**What the shipped code gives the plan.**
+
+* Left and Right fly whatever the design says, which by default is `Artillery` - the same
+  stance as the centre (`Fleet.cs:591-613` never touches them). **As shipped there is no
+  pincer**: both sides hold max range beside the centre. The idea needs a design stance on
+  the flank hulls or a code change.
+* The sides stand **level with the centre** (§2), so a flank's approach to the enemy is
+  not a wide arc unless the fight is at Brutal or above, where `PlanRounds`
+  (`Fleet.Flank.cs`) sends the Left/Right ships round the group - and at Insane keeps them
+  off any side an enemy planet's guns reach. Below Brutal, "closing from the sides" is a
+  stance and a starting offset, not a movement.
+* The screen's stance is decided by **speed, not by role** (`:598-604`), so a slow screen
+  closes instead of holding (§6).
+
+**What has been measured, and how.** 106 flights, 2026-12-03, through a harness knob
+(`flankstance=`) that writes `AI.CombatState` on the left and right ships after the
+arrange and re-applies it when orders clear. That is the *shape* of a
+`SetAIDefaultTactics` change, not the change itself:
+
+* **`GuardMode` on the flanks is the one stance that pays.** PD-wall pool 9.0 of 9 hulls
+  kept at 8.20 hp against 6.7 / 5.79 for the fleet's own stances, with all four flankers
+  alive; swarm pool 4.7 against 1.7; heavy +0.7; flat in the other three pools. Over seven
+  seeds the PD wall keeps 79 % shipped against 95 % guard, worst seed 89 %, at the cost of
+  about one attacker kill; the swarm goes 14 % to 43 %.
+* **`Artillery` on the flanks loses**, and loses worst: it wiped the four-tank pool and the
+  swarm pool and cost 1.7 hulls in the PD wall.
+* **`AttackRuns` on the flanks orbits them out to 24 km and one gets caught** - and
+  `AttackRuns` is what the requisitioned flankers actually fly (§7). `ShortRange` holds
+  them at 9-11 km with the fleet and they are still firing at 180 s.
+* **`BroadsideLeft` is the only flank stance that has moved the fight, and it is a signal at
+  3 seeds (F61).** Against the `Artillery` baseline, same ten hulls and same pool: **kept
+  7/7/5 (median 7.0) and killed 7/9/2 (median 7)** against 7/6/5 and 7/5/3, hp 6.22 against
+  5.05. `BroadsideRight` reads 7/6/5 and 7/5/2 - the baseline. It aims at the average gun range
+  (`WeaponsAvgRange x 0.9` = 4,590 m here), so it holds the middle band a pincer wants; the
+  whole difference is one seed, and the flanks' losses did not change.
+* **Composition beats stance.** Six fleets flown on their own stances spanned 0-79 % kept
+  and 5.7-11.7 of 12 attacker kills; PD hulls in numbers were the best, LRM-only wings were
+  wiped in all five arms.
+* **A one-design fleet has no design stance**, because every hull is the average: all
+  screen, all `Artillery`.
+
+**What is missing, in order.**
+
+1. The same 106 flights through the real path: a three-line branch in
+   `SetAIDefaultTactics` stamping Left/Right (candidate: `GuardMode`) plus `KeepStance` on
+   the node so `ClearOrders` does not revert it. Until that is flown, every flank-stance
+   number above is a harness result. Filed as **E1**.
+2. The F22 screen - armour above the fleet mean, guns short, grid below the flagship, speed
+   at or above the mean - flown against the same pool, to see whether the anvil role
+   survives the first volley.
+3. ~~`Broadside` on the flanks against the shipped stance~~ - flown 2026-12-06 as
+   `BroadsideLeft`/`BroadsideRight` design fields: left is +1 kept / +2 kills at 3 seeds,
+   right is the baseline (F61). What is left is 7 seeds and the `GuardMode` comparison in the
+   same arm.
+4. A pincer arm: screen anvil + long-range centre + `GuardMode` flanks, against the shipped
+   all-`Artillery` fleet, 7 seeds.
+
+**What cannot be done without a code change**, so it is not worth a spec: choosing the
+side (Left vs Right is list order), making the flanks fly anything the design does not say,
+keeping any stance across a `ClearOrders`, and a per-flank stance in a fleet design.
+
+## 9. Reading a fleet flight, and the four ways it lies
+
+The instrument is `UnitTests/Planets/PlanetScenarioTests.cs` driven by
+`combat-data/fleet-lab/run.sh`; one line per spec file, because the file's line count sets
+the battle position (`Grid`, and the fight is not translation-invariant). The knobs are
+indexed at the top of this file.
+
+Three scripts read it, and each answers one question:
+
+* `flank_losses.py` - a flown arm, split by flank and by side: hulls sent, lost, survival %, the
+  median first loss, and the enemy hulls each flank lost. Reads `attackFleetSamples` (a dead hull
+  leaves the fleet list, so a loss is the fall in head count) and `defenderSamples` (all 36 spawned
+  defenders every second, dead ones included - F47). It also prints enemies destroyed per flight,
+  which is the number the old `fleetShipsEnd` counter could not produce.
+* `sortcheck.py` - a 3 s flight (`seconds=3`, same pools): prints every hull's `flank`
+  beside the four numbers the sort compared - `armor` (`ArmorMax + ShieldMax`), `maxRange`,
+  `maxSpeed`, `area` - plus the fleet means and the test each hull passed. **Check the sort
+  here before spending a battle on it.**
+* `billet_report.py` - a flown arm, one row per seed: hulls kept, kills, hp, and the flank
+  and stance each design read at sample 0 and held.
+* `build_human_billet.py` - writes the billets from the `FULL` prototypes, each stripped to
+  an armour budget (`BUDGET`), the flank stance (`FLANK_STANCE`) and the anvil's gun swap.
+
+A fleet row is read as **fleet hulls kept**, **attacker hulls kept**, **fleet hp** and
+**attacker kills**. The four ways it lies:
+
+* **A carrier arm is read in ships in the air, not in `escortsEnd`** - a survivor counted
+  once is a loss.
+* **A wiped fleet kills nobody.** Survival and kill count are two numbers, and an arm that
+  keeps more hulls at the price of a kill is a trade, not a win.
+* **The seed spread inside one arm is as large as the spread between arms.** 3 seeds is a
+  signal, 7 is a claim; the fleet lab's stance campaign used 7 for exactly this reason.
+* **A stance read back from a sample may be the design, not the arrange.** The defending
+  fleet in these scenarios can be player-owned, and `SetAIDefaultTactics` returns early on
+  a player fleet (`Fleet.cs:593`; the harness says so itself at
+  `PlanetScenarioTests.cs:421-423`). Screen and centre read `Artillery` either way, so a
+  sample cannot tell a stamped stance from a `DefaultCombatState`. Claim a §3 stance only
+  from a flight whose fleet is AI-owned, and check the `combat` column against the design
+  before believing it.
+
+## 10. The self-update - what changes in this file at the end of a run
+
+1. **Every flown claim becomes a matrix row**, or an existing row gains an `n`. A result
+   that exists only in the chat did not happen.
+2. **A claim that clears its noise floor is promoted** into the step it belongs to, with
+   its `(F#)` at the end; the row's status becomes `frozen -> §N` and the row stays.
+3. **A claim the code already answers is LAW, not OPEN.** If a probe was written for a
+   question a file on disk settles, the probe is dropped and the row is promoted with its
+   line number - an OPEN row with an answer in the code is a lie about the state of the
+   file.
+4. **A failed probe stays OPEN** with the observation attached, and a probe that the
+   instrument cannot answer says which instrument is missing.
+5. **A requirement the game cannot meet becomes an issue**, in the shop under the matrix,
+   with the number that asks for it. A `flankstance=` result is E1's evidence, not a
+   design rule.
+6. **Recompute the header percentage** and update the date. If the number did not move, say
+   so and move on.
+7. **A code change re-opens every LAW row it touches.** `Fleet.cs` line numbers are the
+   evidence for half this file; a patch that moves them is a content update.
+8. **A plan is not a claim.** §11 is allowed to predict; each prediction is OPEN in the
+   matrix (`F22`, `F35`, `F39`) until a spec flies it. A plan that is not in the matrix is
+   a wish with a diagram.
+
+Never: hand-edit a flight json, soften a claim to keep it, or write a step sentence the
+matrix cannot trace to a file on disk.
+
+---
+
+## 11. The build plan: six billets, two races
+
+This turns the levers into a fleet: one design per billet, each steered only by its own
+numbers. It started as a **plan** and the Human half is now a **result** - B1-B4 were built,
+sorted and flown for 7 seeds (below, F39-F46), and what is still a plan is the Klingon fit,
+B5, B6 and the pincer.
+
+**The six billets.**
+
+| id | billet | sorts to | holds | the number that puts it there | what it is for |
+|---|---|---|---|---|---|
+| **B1** | flagship | Centre | `Artillery` | largest grid in the fleet (F27) | the fleet's reach and its leash (F30) |
+| **B2** | centre battery | Centre | `Artillery` | `WeaponsMaxRange` above the fleet mean | damage from behind the screen |
+| **B3** | screen anvil | Screen | `Artillery` | defence above the mean, speed at/above the mean, grid below B1 | the wall (F22, F35) |
+| **B4** | flanker | Left/Right | `GuardMode` (design field) | range **and** defence below the mean | the pincer's arm (F19, F25, F44) |
+| **B5** | flank support | Left/Right | `Broadside` | range below the mean, PD-heavy, defence below the mean | long guns and flak that still sort to the side |
+| **B6** | hangar escort | Left/Right | `AttackRuns` | one bay **under 10 %** of the hull's cells | a wing without a carrier role |
+
+B6 is role arithmetic, not a trick. `RoleData` calls a design a carrier above 10 % hangar
+cells, a carrier is `WarSupport`, and `WarSupport` goes to the Rear in test 1 (F2, F3).
+One `FighterBay` is 12 cells (3x4) and one `Raider Bay` 15 (3x5): 12/310 = 3.9 % on a Human
+`LightCruiser` and 15/438 = 3.4 % on a Klingon `FekLhr` stay cruiser/frigate, while the
+same `FighterBay` on a 94-slot `HeavyGunboat` is 12.8 % and sends the hull to the Rear.
+Launch range follows the role: a non-carrier's bay launches at 7,500 m
+(`CarrierBays.cs:41`), and a carrier on `ShortRange`/`AttackRuns` is pulled in to weapons
+range (`:779`) - so a hangar escort on `AttackRuns` puts its wing out at the flank's gun
+range, not over the fleet's kill zone.
+
+**The one equation that decides the sort.** Every flank test is against a mean, and a mean
+lies between the lightest and the heaviest hull. Two consequences follow, and they are the
+whole plan:
+
+* A hull **above every other hull** in defence is always the screen, and one above every
+  other hull in range is always the centre, whatever the mix (F37).
+* A hull in the **middle** is sorted by arithmetic. An escort's longest gun must sit
+  **strictly below** the fleet's mean max range, so the fleet's reach is set by its
+  **centre**, never by its escorts (F38). With k centre hulls at `Rc` and N-k escorts at
+  `Rf`: `mean = (k*Rc + (N-k)*Rf) / N`.
+
+That is the answer to "long-range guns and heavy PD on the flank": it sorts to the side
+only when the centre out-reaches it by enough to lift the mean over it. A PD-heavy LRM
+escort in an 8,000 m fleet is a **centre** ship, not a flanker. Build the centre longer
+first, then the escort.
+
+**Vanilla Humans.** The stock set is an 8,000 m culture. Read over all 134 Human military
+designs (module UIDs against the weapon XML, 2026-12-04), no design mounts the 11,000
+`Disintegrator`, the 12,500 `BigCannon`, the 15,000 `LRMmk3` or the 18,000 torpedo: the
+ceiling is `HVTurret_3x3` at 8,000, and the only entries above 10,000 are the two
+`IronMaiden` fits' `RepairDrone`, which is not a gun. So no stock Human design can be B2 at
+15,000 and none can be a long-reach flank support; this fleet has to be **re-fitted**, which is what
+"modify" means here. Hulls and slots: `Hunter` 42, `Gunboat` 70, `HeavyGunboat` 94,
+`LightCruiser` 310, `LightCarrier` 420, `Battleship` 780, `Dreadnought` 1378.
+
+| billet | hull (n) | fit | reach | sorts by |
+|---|---|---|---|---|
+| B1 | Dreadnought 1378 (1) | `BigCannon` 12,500 x3, PD, thin armour, `Artillery` | 12,500 | command ship (F27) |
+| B2 | Battleship 780 (2) | `LRMmk3` 15,000 x4, PD, medium armour, `Artillery` | 15,000 | range > mean, defence < mean |
+| B3 | `Battleship` 780 (3) | `HVTurret_3x3` 8,000 x5, full armour + shield, thrusters to hold speed | 8,000 | defence > mean (test 3 runs before range) |
+| B4 | LightCruiser 310 (2-4) | `HVTurret_3x3` 8,000 x2 + `VulcanCannon` 3,200 x2, 30 armour cells, `GuardMode` | 8,000 | both below mean |
+| B5 | LightCruiser 310 (2) | `HVTurret_3x3` 8,000 + `FlakAA Cannon` 4,000 x6-8, `Broadside` | 8,000 | both below mean |
+| B6 | LightCruiser 310 (replaces one B4) | B4's fit + one `FighterBay` (3.9 %) | 8,000 | as B4; role stays cruiser |
+
+The `LightCarrier` hull is `Role=cruiser` (not a carrier), it takes the 3x8 `BigCannon` at 420
+slots, and with no hangar nothing in `RoleData` moves it out of the line. Ten hulls:
+1 + 2 + 3 + 2 + 2, with B6 swapping in for one B4 in the hangar arm.
+
+**Grid order is promotion order.** The command pick is sticky and re-picks the largest
+remaining grid (F27), so the billets are sized **flagship > centre > screen > flank**: Human
+1378 / 780 / 420 / 310, Klingon 1665 / 1188 / 1124 / 758 / 438. A dead flagship then
+promotes a centre battery; if the screen shared the centre's grid, the anvil would be the
+thing that walked into the middle of the fight.
+
+The range mean for that fleet is (12,500 + 30,000 + 24,000 + 32,000) / 10 = **9,850 m**, so
+every escort at 8,000 is under it, and the screen is safe at 8,000 because the screen test
+runs first. A 12,500 m screen stands 11,250 m out against a 15,000 m centre's 13,500 m;
+the flown fit uses 8,000 m turrets instead, which put the anvil at 7,200 m - on the fleet's
+line, at the flanks' range, not 2 km ahead of it (F43).
+
+**Armour is a budget, not a coating.** The screen test is `ArmorMax + ShieldMax >= mean`, so
+with N hulls and a screen of A armour cells the mean sits at `(A + rest) / N` and **every
+other hull has to carry fewer armour cells than that mean**. One `Crystal Armor Small` cell
+is 7,600 hp and armour is outer-hull cells only, so the screen's own ceiling counts: a
+`LightCarrier` has 37 outer cells and caps at 287,000 defence, a `Battleship` refills to
+229 cells and 1,780,000 (F41, F42). The flown budgets are 229 (screen) against 40 (B1),
+45 (B2) and 30 (B4), a mean of 802,000 with every escort 45-55 % under it.
+
+Research order: `Point Defense` 520 -> kinetic turret 400 -> `FrigateConstruction` 480 ->
+`Cruisers` 1,680 -> `Battleships` 5,180 -> `BigCannon` chain to 6,390 -> `LRM3` chain to
+8,700 -> `FighterBay` 960 -> `Titans` 11,680. B4/B5 are flyable at 520+480, B3 at 5,180,
+B2 at 8,700, B1 at 11,680.
+
+**Klingons (STSA).** The mod's Klingon gun ranges (XML, this install): disruptor cannon
+4,000 / 5,000 / 7,000, disruptor beam 5,400 / 7,200 / 9,000, kinetic disruptor 10,800,
+trifocused 12,600, photon torpedo 4,500 / 7,200, heavy photon 10,000 / 11,000, tri-torpedo
+12,600 / 13,500, cloaked torpedo 15,300. Hulls by cells: `D12Brel` 48, `D11OneWing` 70,
+`D4Predator` 108, `L24KomoVal` 130, `Kvek` 158, `D10Riskadh` 170, `Kvort` 258, `D7Ktinga`
+262, `SuQJagh` 280, `VoDleh` 280, `Vorcha` 358, `FekLhr` 438, `BirdOfDeath` 725, `Kron`
+758, `C9Warblood` 1124, `QehRal` 1188, `NeghVar` 1665.
+
+| billet | hull (n) | fit | reach |
+|---|---|---|---|
+| B1 | `NeghVar` 1665 (1) | cloaked torpedo 15,300 or tri-torpedo 13,500, PD, `Artillery` | 15,300 |
+| B2 | `QehRal` 1188 (2) | tri-torpedo Mk2 13,500, PD, `Artillery` | 13,500 |
+| B3 | `C9Warblood` 1124 (3) | kinetic disruptor 10,800 + full armour/shield, `Artillery` | 10,800 |
+| B4 | `FekLhr` 438 (2) | cannon Mk3 7,000 + cannon Mk1 4,000 (mean 5,500), `AttackRuns` | 7,000 |
+| B5 | `Kron` 758 (2) | kinetic disruptor 10,800 + PD x6, `Broadside` | 10,800 |
+| B6 | `BirdOfDeath` 725 (swap) | B4's fit + one `Raider Bay` (2.1 %) | 7,000 |
+
+Range mean = (15,300 + 27,000 + 32,400 + 14,000 + 21,600) / 10 = **11,030 m**: B4 at 7,000
+and B5 at 10,800 both sort to the side, B3's 10,800 does not matter because its defence is
+above the mean. B4's `AttackRuns` aim is the **average** gun range x 0.9 (F13), so the
+4,000 m cannon is deliberate: it puts the run's aim at 4,950 m, not at 6,300 m.
+
+The Klingon line already carries candidates, so audit before building:
+`LLM-D7 Anvil mk1` (G10b, 2,650) is a screen fit, `LLM-D7 Aegis mk1` (G10c, 8,600) a PD
+wall, `LLM Intcept PD` the current `AttackRuns` flanker (F25). Rung to billet: 0-600 B4
+only - with no hull bigger than the flank, a would-be screen becomes the command ship and
+sorts Centre (F28); 1,280-1,600 B4 + B5 (`D7Ktinga` 262 / `SuQJagh` 280 as the line);
+2,600-4,780 B3 can exist but is still the largest hull, so it is the command ship until a
+`Kron`/`C9` arrives; 11,280 B3+B2; 23,781 B1. A Klingon pincer is a late-tree fleet by
+construction.
+
+**How a billet is proved.** One spec per fleet, 7 seeds, 180 s, the fleet lab's six-hull
+KIN/PD/LRM pool as the attackers, tags `fb_hum_*` and `fb_kl_*`. Read four columns per seed:
+`flank` (the harness writes each ship's actual flank, so placement is read back, not
+inferred), `combat` at the last sample, `health`, and `speed`. A billet passes when (a) its
+design is in the named flank in >= 6 of 7 seeds, (b) `combat` is the intended stance at the
+last sample in >= 6 of 7, (c) its median hp loss is no worse than the stock hull it
+replaces, and (d) the fleet's kept hulls and kills are not worse than the all-stock
+control. A billet that sorts correctly and dies is a failed design, not a failed sort.
+
+**The first flight (2026-12-05): the sort prediction fails, the fleet loses, and the fault is
+the instrument.** Two billets were built and the 10-hull Human fleet flew it against 36 `LLM`
+hulls (12 KIN, 12 Hellstorm, 12 Broadside), 180 s, 7 seeds, tags `fb_hum_billet` /
+`fb_hum_stock`. The fleet flew as a **player** fleet (`fleet=clear`): the AI requisition
+stops at a strength target and kept 4 of the 10, so the AI-fleet path cannot fly this fleet
+whole.
+
+| arm | kept of 10 | enemy killed of 36 | fleet hp | screen / centre / left / right |
+|---|---|---|---|---|
+| billets B1-B4 as built | 6, 7, 7, 7, 7, 6, 7 (**6.7**) | 4, 12, 7, 7, 8, 7, 11 (**8.0**) | 0.88-0.93 | 7 / 3 / 0 / 0 |
+| stock Human control | 9, 8, 8, 8, 9, 10, 10 (**8.9**) | 34, 32, 35, 34, 36, 35, 35 (**34.4**) | 0.94-1.00 | 3 / 0 / 4 / 3 |
+
+* **The sort is not what this section predicted.** In all 7 seeds the four `B4` flankers, the
+  `B1` dreadnought and both `B2` battleships landed in the **screen**; only the three `B3`
+  12,500 m anvils reached the **centre**; **no hull reached Left or Right**, so the pincer
+  never formed. B3 was predicted screen and flew centre, B1/B2 predicted centre and flew
+  screen, B4 predicted flank and flew screen.
+* **The mechanism is the one this section already states, applied to the fit.** The screen
+  test is `ArmorMax + ShieldMax >= mean` and it runs before the range test (F4, F5, F37), so
+  "defence above the mean" is not B3's alone: the prototype bases are plated end to end
+  (B3 394 of 420 cells, B4 244 of 310) and one `Crystal Armor Small` cell is 7,600 hp, which
+  is more than any slot allocation can offset. **"No shield" is not "below the mean" - the
+  armour cell count is the lever**, and a hull only reaches a flank by carrying *fewer*
+  armour cells than the fleet average.
+* **The centre had no command ship in it.** The stock arm flew a 2,560-cell dreadnought and
+  still read `centre 0`: on this arrange the command-ship branch caught nothing, and the only
+  centre hulls the billets had were the three that cleared the *range* mean (F40).
+* **What the two billets did do:** B3 (2 x `BigCannon` 12,500, full plating, shields, 394
+  cells) held `Artillery` and 0.90-0.97 hp while the enemy was light, and died in 6 of 7 seeds
+  once it was strength-matched - the hull the fleet lost, `centre 0` at the end. B4 kept
+  `AttackRuns` on every seed (`range` 5,040) at 0.86-0.96 hp; it survived and did almost no
+  work (8 kills for the whole fleet). F39 is **falsified**: the built fleet kept fewer hulls
+  and killed a quarter as much as stock.
+* **The enemy has to be strength-comparable or nothing is measured.** A first pass against a
+  12-hull pool ended with both fleets disengaged (`attackFleetTask none`, enemy
+  `fleetShipsEnd 0`) and 10 of 10 hulls at 0.98 hp: it reads as a win and it is an empty arm.
+
+**And half of that first flight's diagnosis was wrong.** The harness arranged the fleet
+before `Fleet.Update` had ever run, so `CommandShip` was null at the sort and test 2 could not
+fire - which is why the stock arm read `centre 0` with a 2,560-cell dreadnought aboard. The
+instrument now ticks the fleet once and arranges again (`PlanetScenarioTests.cs`, the attack
+fleet block), and the fleet sample carries `armor`, `area`, `maxSpeed` and `maxRange` beside
+`flank`, so an arrange can be read without a battle: `sortcheck.py` flies 3 s and prints each
+hull's flank against the four numbers the sort compared (F40).
+
+**The second flight (2026-12-05): the sort lands, and four knobs take the fleet from 6.7 to
+8.0 kept.** Built by `build_human_billet.py`, which now strips every billet to an armour
+budget instead of plating it end to end; read by `sortcheck.py` before each flight and
+`billet_report.py` after. Same pool, same 7 seeds.
+
+| arm | kept of 10 | destroyed of 36 | hp | what moved |
+|---|---|---|---|---|
+| first flight, plated hulls | 6.7 | 8.0 | 0.93 | every billet sorted to the screen |
+| armour budget (B1 40, B2 45, B4 15) | 4.0 | 4 | 3.18 | sort correct: 3 screen / 3 centre / 4 flank |
+| anvil from `LightCarrier` to `Battleship` | 6.0 | 7 | 5.35 | the anvil can hold 229 armour cells instead of 37 |
+| anvil guns 12,500 -> 8,000 | 7.0 | **15** | 5.42 | the screen stands on the line, not 2 km ahead of it |
+| flank stance `AttackRuns` -> `GuardMode` | 7.0 | 9 | 6.07 | the flankers hold instead of orbiting to 24 km (F17) |
+| flanker armour 15 -> 30 cells | **8.0** | 9 | **6.45** | the flankers stop dying |
+| control: stock Human fleet | 9.0 | **34** | 8.23 | 2 screen / 1 centre / 4 left / 3 right |
+
+The destroyed column is the planet's own living-defender count (`defenderShipsEnd`), not
+`fleetShipsEnd` - that field counts a fleet list that empties two seconds into every flight, so
+it read 36 of 36 destroyed in **every** arm including the ones that destroyed three (F47). Before
+that was fixed, this table claimed the billets killed all 36; they kill **9** (5-16 per seed).
+
+**The control is a different fleet at a different price, and the kept column hides most of the
+gap.** Measured on the lab's cost basis (module `Cost` summed per design - it reads Dreadnought
+7,553 against the arena's 7,578, Hades mk1-a 3,278 against 3,302 and Apollo mk1-a 1,639 against
+1,656, all within 1 %), the stock fleet is **30,770 production** against the billets' **21,530**:
+43 % more fleet. Per 1,000 production the billets keep **0.37 hulls and 0.30 hp** against stock's
+0.28 and 0.26. Read raw, stock is ahead on **hp in all 7 seeds** (7.4-8.7 against 5.1-7.4, its
+worst seed equal to the billets' best) and on kept by **0.7 of a hull** on the mean (8.57 against
+7.86: 3 seeds lost, 1 won, 3 tied), which is inside the 3-hull seed spread of both arms. Both
+fleets do **not** kill the same: stock destroys 34 of 36 and the billets destroy 9 (F47), so the
+cost argument covers hulls and hp only - the built fleet is still fighting when the clock runs out.
+F39's one-hull deficit is the honest raw number and is **not** like-for-like.
+
+Two knobs were tried and reverted, and both are worth the row: stripping the anvil's 78
+`Fighter Shield` cells for armour cells (defence +25 %, kept 8.0 -> **3.0**, destroyed 9 -> 3) and
+trading two of its turrets for flak (8.0 -> 6.0, destroyed 9 -> 5). Shield is regenerating health and a gun the anvil faces
+the enemy with is worth more than the flak that defends it (F45, F46).
+
+**What the fixed arm says.** All four billets sorted to their named flank in **7 of 7 seeds**
+and held their stance: B1 centre `Artillery` (command ship, 1378 cells), B2 centre
+`Artillery` (15,000 m), B3 screen `Artillery` (defence 1,780,000 against a fleet mean of
+802,000, speed 106 against a mean of 50, so it holds rather than closes - F35's closing arm
+was not flown), B4 left and right `GuardMode`. The losses are the anvil's: **12 of 21 screen hulls** die, against 3 of 28
+flankers, 0 of 14 batteries and 0 of 7 flagships. The screen is the fleet's only forward
+hull and target choice is firepower over distance (F15, F33), so the role costs hulls even
+when it works; the fleet keeps 8 and destroys **9 of the 36**. **F39 is measured, not
+falsified, and the kills half of it was wrong until 2026-12-05**: the built fleet is one hull
+behind the stock control on kept (8.0 against 9.0, hp 6.45 against 8.23) and **five times behind
+on enemies destroyed** (9 against 34) - the stock fleet wipes the pool, the built fleet fights it
+to a standstill in 180 s. The control is also a 43 % more expensive fleet, so the raw row is not
+a like-for-like loss (the cost paragraph above), but on this pool the built fleet does not close
+the fight it picks.
+
+**What stands where, and what each flank paid.** The sort is the same in every seed, both
+arms - 10 of 10 hulls land in the same slot in 7 of 7 flights:
+
+| flank | built fleet | stock fleet |
+|---|---|---|
+| screen | 3 x `FB B3 Screen` (`Artillery`) | 2 x `Hades mk4` (`ShortRange`) |
+| centre | 1 x `FB B1 Flagship` + 2 x `FB B2 Battery` (`Artillery`) | 1 x `Dreadnought mk1-a` (`ShortRange`) |
+| left | 2 x `FB B4 Flanker` (`GuardMode`) | 2 x `Apollo mk4-e` (`ShortRange`) + 2 x `Blockade buster mk5-c` (`AttackRuns`) |
+| right | 2 x `FB B4 Flanker` (`GuardMode`) | 1 x `Apollo mk4-e` + 2 x `Blockade buster mk5-c` |
+
+The control is **not** the billet shape: it sorts 2 / 1 / 4 / 3 with the `Apollos` split
+across both flanks, so the two arms do not put the same number of hulls where.
+
+**The stock screen was never tested.** Its two `Hades mk4` keep `Combat` in 96 % of samples
+and lose **0.5 %** of their health in 180 s (1.000 -> 0.995, 0 of 14 lost); the built screen
+spends **49 %** of its samples in `Combat` (the rest `AwaitingOrders`) and loses **21 %**
+(1.000 -> 0.791, 12 of 21 lost). The stock fleet's contact hulls are its `Apollo` and
+`Blockade buster` flanks at 5.4-7.4 km while the `Hades` stands at 7.8-9.6 km, so "0 screen
+losses" measures where that fleet puts its cheap hulls, not how tough its anvil is.
+
+**The right flank is where the stock control bleeds, and it is mostly one hull.** Right is
+3 hulls (one `Apollo`, two `Blockade buster`) against left's 4: the single right-hand
+`Apollo mk4-e` dies in **5 of 7 seeds** (5 of 7 hull-flights) while the same design dies
+**2 of 14** on the left - right 8 of 21 lost against left 2 of 28. The `Apollo` is the
+frailest hull in that fleet (548,300 armour against the `Blockade buster`'s 814,000), so the
+thin flank's one light hull is the bill. The built flankers' 2 of 14 is the other half of
+the same fact: the `B4`s are in `Combat` in only 15-24 % of samples at `GuardMode` standoff,
+so the fleet loses fewer flankers **and** destroys fewer hulls (9 of 36 against 34).
+
+**Played to the end (2026-12-05): 180 s is a window, and the fight does not stay a standstill.**
+The same two fleets flew 900 s on 5 seeds (`fb_hum_billet_end` / `fb_hum_stock_end`, same 36-hull
+pool), long enough that the stock arm's fight resolves in every seed; `endgame.py` reports the
+second each side's last hull stopped being in `Combat`.
+
+| seed | built: ours alive / enemy alive / killed | built: fight ends | stock: ours alive / enemy alive / killed | stock: fight ends |
+|---|---|---|---|---|
+| 12345 | 5 / 17 / 19 | still fighting at 900 s | 8 / 0 / 36 | enemy done 167 s |
+| 777 | 0 / 26 / 10 | ours wiped 360-420 s | 9 / 0 / 36 | 151 s |
+| 1111 | 2 / 27 / 9 | still fighting at 900 s | 9 / 0 / 36 | 153 s |
+| 2222 | 7 / 11 / 25 | still fighting at 900 s | 9 / 0 / 36 | 184 s |
+| 3333 | 0 / 26 / 10 | ours wiped 780 s | 9 / 0 / 36 | 154 s |
+| median | 2 alive, 10 killed of 36 | 3 of 5 unresolved | 9 alive, 36 killed of 36 | enemy 154 s |
+
+* **The stock arm's 34 of 36 was a clock artifact.** Given the time, it destroys **36 of 36 in 5 of
+  5 seeds** by 151-184 s and keeps 8-9 of 10 hulls. The 180 s window sat on the last two kills.
+* **The built fleet never finishes.** In the 2 flights that resolved, **all ten of our hulls die**
+  with 26 enemies still standing; the other 3 are still trading at 900 s with 9-25 killed. Median
+  killed **10 of 36 over 900 s** against 36 in 180 s. This is a loss, not a tie.
+* **Under-firing is what the numbers support, not a mechanism claim.** No sampled minute of a built
+  flight has more than **6 of the 10** hulls in `Combat` (often 2-4), while stock has **8-9 of 9** in
+  contact through its first two minutes. The `B1 Flagship` ends two flights in `AwaitingOrders` at
+  4.6 km and 22 km with 17 and 11 enemies alive - F48's open question, now with the end state on it.
+* Cost-matched over the full fight, kills per 1,000 production: billets **0.46**, stock **1.17**.
+
+**What the fleet itself is worth, and what the flanks cost (2026-12-05).** Same ten billets, same
+315,103 strength, same ten loose billets as the enemy: in a fleet they **keep 5.0 of 10 and kill
+5.3**, flying loose they **keep 2.7 and kill 0.7** (3 seeds, `fb_sortloose` against
+`fb_billetloose`, `defendloose=1`). The losses are the same two designs both ways - 2 of 2 `B2` and
+3 of 4 `B4` with a fleet, all 4 `B4` plus the flagship without one - so the fleet is not making the
+hulls better, it is giving them flanks, stamped stances and one arrival. A ten-hull **one-design**
+fleet at the same total strength and defence (`FB G1 Generalist`, 31,833 and 1,517,600 per hull,
+which sorts 9 screen / 1 centre and forms no flank at all) does better than either: **8.0 kept,
+8.7 killed**. That is a hull-coverage result before it is a sorting result - G1 is a fully plated
+stock Dreadnought and the `B2`/`B4` are the hollow billets of F50/F51 - so it does not say "do not
+build for the flanks"; it says the billet fleet's weak hulls, not its flanks, are what costs it the
+fight (F54).
+
+**The screen's problem is its guns, not its stance (2026-12-05).** `Artillery` is already what a
+screen flies - it is what `SetAIDefaultTactics` stamps (§3) and every B3 sample in the sorted arm
+reads `combat=Artillery` - and it holds at `WeaponsMaxRange * 0.9` (`Ship.cs:1166`), so an 8,000 m
+turret means a 7,200 m standoff. Measured, that is not a screen: the anvil sat ~9.7 km from the
+planet for the whole 900 s and the closest it ever came to a target was 1.9-3.5 km, behind the
+fight instead of in front of it. Replacing the whole battery with six 1,000 m `PlasmaThrower`
+(66 damage x 2 every 0.05 s, 1,320 dps against the turret's 443) on `FB B3p Plasma Screen` puts the
+same stance at a **900 m** standoff: the flight reads `desired=900`, closest approach **673-1,001 m**,
+and the screen now takes the fire - **0.25 hp lost per screen hull against 0.08**, centre+B1 0.05
+against 0.06 - while the fleet **keeps 7.0 of 10 against 5.0** but kills **4.7 against 5.3**
+(3 seeds, `fb_plasmoloose`). Two things move with the guns and are worth knowing before copying it:
+the short battery drops the fleet's **range mean from 9,850 m to 7,750 m**, which lets every 8,000 m
+`B4` pass the centre test (0 left / 0 right - the pincer is gone), and the game's own `strength`
+falls 31 % (315,103 to 216,941) although `armor` rises 228,000, because strength counts the six
+turret modules' own 7,830 hp, now 2,500 each. Both hulls are kept so the older arms stay
+reproducible: `build_b3()` writes the 8,000 m anvil, `build_b3("FB B3p Plasma Screen", B3_GUN)`
+writes the brawler (F55).
+
+**The screen can be short only if the flanks are longer, and `GuardMode` is what parked them
+(2026-12-05).** With the 1,000 m screen aboard the fleet's range mean is 7,350 m, so an 8,000 m
+`B4` passes the centre test and has no flank at all - the pincer disappears by arithmetic (F55).
+`GuardMode` finishes the job: its combat-entry range is the constant `Ship.GuardModeRange = 5,000`
+(`Ship.cs:1030`, read at `ShipAI.Combat.cs:869`), not sensor range, so a flanker flies to its slot and
+waits while the fight happens in front of it. `FB B4p Flanker` - the same LightCruiser, a 7,000 m
+`PhotonTurret3x3` (1,200 damage / 3 s = 400 dps) in the old 3x3 recesses and `Artillery` in the
+design field - sorts **2 left / 2 right**, stands at **6,300 m** between the screen's 900 m and the
+centre's 11,250-13,500 m, and moves: median speed 8-31 m/s through the fight, target range walking
+5.7-9.9 km. The fleet goes **kept 7/7/8 and killed 7/8/8** against the plasma arm's 6/7/7 and 3/5/6
+with the identical enemy pool (3 seeds, `fb_flankarty`). One thing the numbers do not show is a
+balanced pincer: hp lost per hull is left 0.33, screen 0.12, right 0.02, centre 0.01, because both
+flanks fly the same stance and target priority collapses onto one side (F56).
+
+**The fleet walks over the enemy, and the hull mix was never what did it (2026-12-05).** Flown with
+**the same ten designs on both sides** - `B1`, 2 `B2`, 3 `B3p`, 4 `B4p` - the fleet keeps **6.0 of
+10** and kills **7.7 of 10**, and the loose side is wiped to 1 hull in 2 of 3 seeds. The kill count
+is the same 7.7 as against the older, parked-hull pool, so the walkover is the fleet and its formation,
+not the enemy's design: the loose ten are spread round the `defendring` spiral and met in detail while
+the fleet arrives as one body, the screen eats the fire (screen hp 0.73-0.86, centre and flagship
+0.94-1.00) and the surviving hulls are all centre. What the older pool was worth is visible in the
+damage: attacker hp lost is 0.31/0.28/0.34 against it and 0.37/0.66/1.02 against the mirror, i.e. the
+parked `GuardMode` flankers were worth about 0.5 of a hull between them (F57).
+
+The two sides are the same **designs**, not the same **stats**: `ActualMaxHealth = TemplateMaxHealth
+* Bonuses.HealthMod` (`ShipModule.cs:268`, "this depends on Empire-Hull-Bonuses"), so the AI-owned
+defenders carry **18,936,420 armour and 202,922 strength** against the player fleet's **15,834,100
+and 196,722** for the same ten `.design` files. The fleet wiped them from a **20 % armour deficit**,
+which is worth knowing before quoting any fleet-vs-AI number in this lab: the enemy is the tougher
+side of every arm, not the fleet.
+
+**Arrival order decides who screens, and the wings land first (2026-12-05).** The fleet has two moves
+and both go through one path: `GatherAtAO` is `MoveOrder.Regular` and `CombatMoveToAO` is
+`MoveOrder.Aggressive` (`Fleet.cs:2274-2279`), and both reach `ShipGroup.MoveTo` (`ShipGroup.cs:424`),
+which orders each ship separately. Warp is per-ship and `FTL = WarpThrust / mass` (`ShipStats.cs:248`),
+so on a 60 km approach the 310-cell LightCruisers are **at 7.9 km from the planet at t=10 s while the
+7,400 t screens are still at 49 km and the centre at 52 km**. The warp exit itself is exact: at t=8 s
+three wings are at **11.0-11.4 km along the approach axis** and both screens at **52.1-52.8 km**, and
+the wings take their first damage at **t=17-19 s** against the screens' **t=62-89 s** - the same in all
+three seeds. The wings are the front line for the first minute whichever flank they were sorted into,
+and the screen arrives last. A hull that loses its
+weapons in that window makes it worse - with no active weapons `DesiredCombatRange` becomes
+`UnarmedRange` = 10,000 m (`Ship.cs:1166`) and, with no target, `Artillery.ExecuteAttack` returns
+`Error`, so it stops inside the ring and is shot to death (measured: a `B4p` at 47 % hp at t=60 s
+reading `desired=10,000`, no target). Making the wing survive the arrival is worth real hulls: `FB B4q
+Flanker` - the same 7,000 m guns and `Artillery`, but 145 armour cells, its own 2x2 warp, a reactor and
+a powered bridge - goes **kept 8/7/9 against 7/7/8** and **wing damage 0.26 against 0.37 hp/hull**
+(3 seeds, `fb_flankq`). It cannot make the wing a screen: the sort's defence test (`Fleet.cs:421`)
+runs before the range test (`:425`), so every hull above the fleet defence mean is claimed by Screen
+first and a Left/Right hull is capped under that mean - 145 armour cells, a quarter of a 4.57M screen
+(F58).
+
+**Warp speed is a floor, not a choice (2026-12-05).** `MaxFTLSpeed` is `WarpThrust / mass x 35` with
+`Ship.LightSpeedConstant` (3,000 m/s) as a **floor**, so every capital in the fleet reads exactly
+3,000 however much warp thrust it carries - a 2x2 warp on the screen (741,000 thrust) changed its jump
+by not one kilometre - and a LightCruiser carrying three 422,400-thrust plants reads 21,496 and lands
+40 km past its own screens. The wing has to be brought *down* to 3,000, and that is where the hull
+fights back: `Main Engineering` also carries `PowerRadius` 9, which is what lights the engines and the
+bridge, so swapping plants for radius-1 reactors leaves `thrust=0 stl=0` (all three) or `cmd=True` with
+no sublight (one kept). Measured in four arms: `fb_warpfit`, `fb_warp3`, `fb_warp4`, `fb_warp5`. Also
+measured in `fb_warp3`: no hull is in `Warp` when the first shot goes off - the wings fire at 8 km while
+the screens are still at 45-48 km (F60).
+
+**The GuardMode enemy is gone, and it was worth 2 hulls (2026-12-05).** Every wing sample in the
+recent arms is `Artillery` - the `GuardMode` rows were the **enemy** `FB B4 Flanker` that every
+`defend=` list still carried, and a parked enemy is not a fair enemy. With four `B4p` on the enemy
+side instead, the same fleet goes from **8.0 kept / 7.0 killed** to **6.0 kept / 5.0 killed**, and
+the damage per hull moves to screen 0.15, left 0.19, right 0.01, centre 0.07 - the screen now nearly
+carries its share. So F55-F58 are numbers against a handicapped pool; the arm to quote is
+`fb_wingarty`, and no active spec should list `FB B4 Flanker` again (F59).
+
+**Why the screen dies first, and what the plates are for (2026-12-05).** The kill rule is not hit
+points: a hull dies when **half its internal slots** are destroyed (`Ship_Events.cs:39-42`,
+`ShipDestroyThreshold = 0.5`; the ratio is live internal cells over total internal cells,
+`Ship.cs:1187-1192`). In seed 777's 900 s flight 20 ships died and **none at 0 % hull** - 33-89 %,
+median 57 % - against 2,939 modules destroyed. Damage itself is spatial, as §7 has it: the narrow
+phase hands `Projectile.Touch` the module at the impact point, that module takes the hit, and only
+the damage left over walks on along the flight line (`Projectile.cs:1185-1215`), so a plate on an
+outer cell **is** in front of the internals and armour piercing is what goes through it. The billets
+do not fail the model; they fail coverage:
+
+| hull | outer (O) cells filled | of those armour | IO cells filled | I cells filled |
+|---|---|---|---|---|
+| `FB B3 Screen` | 248 / 248 (100 %) | **181 (73 %)** | 188 (100 %) | 338 (98 %) |
+| `FB B2 Battery` | 115 / 248 (46 %) | 45 (18 %) | 186 (99 %) | 292 (85 %) |
+| `FB B1 Flagship` | 72 / 161 (45 %) | 40 (25 %) | 427 (87 %) | 489 (67 %) |
+| `FB B4 Flanker` | 38 / 98 (39 %) | 30 (31 %) | 55 (50 %) | 36 (35 %) |
+| `LLM KIN R6 Dual` | 98 / 98 (100 %) | 56 (57 %) | 110 (100 %) | **102 (100 %)** |
+| `LLM M10R Hellstorm PD4` | 98 / 98 (100 %) | 42 (43 %) | 110 (100 %) | 49 (48 %) |
+
+- **Only the screen is actually plated, and it is the one hull that screens.** 73 % of its outer
+  cells are armour and all 248 are filled, so a shot at it spends itself on a 7,600 hp plate first.
+  B2, B1 and B4 leave **54-61 % of their outer cells empty**: a shot down one of those lines meets
+  nothing until an internal module, which is a lost slot on the bar.
+- **The screen pays for being the wall.** It loses 11 of 15 with its first death at 57 s; the other
+  flanks lose 10/15, 7/10 and 8/10 with first deaths at 209, 241 and 282 s - **not untouched, 2.5-5
+  minutes behind**. It is also the least-named target (enemy `AI.Target` share: B2 50.9 %, B1
+  26.7 %, B3 11.8 %, B4 10.7 %), because a plate is not what `GetTargetPriority` values; the fire
+  arrives anyway, since it stands on every line.
+- **The enemy is armoured through, not just rimmed.** `LLM KIN R6 Dual` fills 100 % of O, IO and I
+  cells, with `SteelArmorSmall` on 57 % of outer, 82 % of IO and 85 % of inner cells. Our fire
+  destroyed **830 `SteelArmorSmall` cells for 3 KIN kills** in the same flight.
+- **Engines are the first loss and they end the fight.** `Engine` is 1x1 at 400 hp; the first module
+  deaths in the log are engines **2 s** in, and **61 % of all our alive samples have `maxSpeed` 0**
+  (every engine gone). A hull with no engines cannot hold the line or close, so it fights out of
+  range or drops into `AwaitingOrders` - 43 % of the `AwaitingOrders` samples are engine-dead. That
+  is the concrete half of F48.
+- **`FB B4 Flanker` is a shell and the game says so at every start:** `BaseHull mismatch: Slots=129
+  != 310, Broken Design=FB B4 Flanker` - 68 modules on a 310-cell hull, 242 cells empty (61 % of its
+  outer cells too), and 48 of its 75 internal cells in three 4x4 `Main Engineering` reactors, so two
+  reactor deaths put it under the half-bar and it dies at 42-47 % hull on every seed.
+- **How many plates are actually in the way (2026-12-05).** For every internal cell, the mean run of
+  armour modules between it and the outside, over 8 directions, counting from the surface inwards
+  until the first non-armour module: `FB B3 Screen` **2.21**, `FB B2 Battery` **0.34**, `FB B1
+  Flagship` **0.25**, `FB B4 Flanker` **0.39**; enemy legal designs `LLM M10R Hellstorm PD4`
+  **1.19**; `LLM KIN R6 Dual` **5.39**. Only 7 % of the anvil's internal cells are plated from all 8
+  directions and **49 % can be reached through a hull notch with no plate at all** in at least one
+  direction - the Battleship outline is 780 cells of a 26x48 rectangle, and a ray out of an internal
+  cell crosses the notch. So the screen is the only plated hull **and still only two cells deep**.
+- **The KIN's five layers are not buildable.** Its `.design` is 374 modules on the whole 20x28
+  rectangle (`BaseHull mismatch: Slots=560 != 310`), **250 of them on cells the LightCruiser hull
+  does not have**, and the sim keeps them: 279 of its 919 module deaths in seed 777 are at off-hull
+  coordinates. Measured on the legal enemy screen (Hellstorm, 257 on-hull slots) the depth is less
+  than ours. Do not chase the KIN as a target.
+- **A plate is a skin by construction.** `Crystal Armor Small` is `Restrictions=O`, 1x1, 7,600 hp
+  (log) - one cell per layer, so a second layer has to be the IO layer. The anvil has **48 armour on
+  IO against 140 other modules there**: the stock prototype fills IO with lockers, shields and
+  conduits first and `fill()` only takes the leftovers, so the design cannot plate a second layer
+  without carving those IO modules out first. That is a change of fill order, not of `BUDGET`.
+- **The plates are not what runs out.** The anvil loses 68 of its 229 armour cells by the time it
+  dies (10 % of its 659 module deaths, at 70-82 % hull) - the same shape as the code-findings entry
+  "a Dreadnought dies with 144 of its 191 plates still alive". Its death is the half-bar of internal
+  slots, reached through the notches and past the one plate, on 200-hp wiring.
+
+- **A 7-cell frontal plate band does not pay (measured 2026-12-05).** The bow band was built
+  (229 -> 296 armour cells; 7 deep on 13 of 26 columns, 3-6 on the rest where a turret, reactor or
+  cockpit had to stay), and 5 seeds at 900 s went **worse, not better**: kills 6 / 10 / 28 / 4 / 9
+  (median **9**, was 10), hulls kept 13 of 50 (was 14), screen losses **13 of 15** (was 11), first
+  screen loss 64 s (was 57). It is not the band that failed - the coverage check passed and the
+  plates load (`armor` 2,363,600 against 1,778,900) - it is the trade: 9 of the 57 ordnance lockers
+  and 29 of the 133 conduits went to make room, and the fire comes from all round the planet, so a
+  plate that is 7 deep at the bow is 1 deep everywhere the shots actually arrive. A first build
+  carved each 2x2 locker for a single 1x1 plate and left three holes per cell, which lost 5 of 5
+  seeds at 4-5 kills; that was a bug in the band, fixed by plating the module's whole footprint.
+- **Where the armour would have to go instead.** The KIN's advantage is depth on *every* face (its
+  rectangle fill), so the equivalent legal move is to plate the IO layer all round - 140 other
+  modules on the anvil's IO cells - not to thicken one arc.
+
+- **A bigger hull for the anvil breaks the sort and the fight (2026-12-05).** `FB B3 Screen` rebuilt on
+  the Dreadnought (1,378 cells, 652 O/IO, IO filler carved first) with **568 armour cells**, `armor`
+  4,347,300 against 1,778,900, bow 7 deep on 14 of 38 columns and 6 turrets: 5 seeds at 900 s give
+  **kills 4 / 4 / 3 / 4 / 4** (median **4**, was 10) and **45 of 50 hulls lost** (was 36), screen
+  losses 6 of 10 (60 %, better) but **one of the three anvils per seed sorts to the centre**
+  (`center 20` = B1 + 2 B2 + 1 B3, screen 10 = 2 anvils), so the formation is no longer 3/3/4. The
+  plates are not the problem - the hull is: a 1,378-cell anvil outweighs the fleet it screens and
+  the extra cells cost lockers and conduits without adding reach. Same five seeds, same pool: the
+  Battleship anvil at 229 plates (10 killed, 36 lost) still beats it.
+- **The formation is the thing to check before any hull change.** A hull swap can pass the coverage
+  test, load the plates and still lose the fight because the sort moved it: read `flank=` per hull
+  before quoting kills.
+
+- **Which numbers here are safe to quote.** A `MODULEDIED` tally is repair-adjusted (224 conduits
+  died on a 133-conduit hull), so it is not a hit-location histogram; the coverage table is read off
+  the `.design` + `.hull` files and is exact. An earlier reading of this section blamed
+  `Weapon.cs:587`'s random module pick for hits; that call picks the **aim** module - the impact is
+  the narrow-phase hit. Withdrawn.
+
+**Order of work.**
+
+1. ~~B4 first, `AttackRuns` against `GuardMode`~~ - done, `GuardMode` as the design field
+   (F17 confirmed off the harness knob, on the shipped path).
+2. ~~B3~~ - done, and the hull was the answer: the anvil must be a hull with outer cells to
+   plate, not the cheapest one that fits the gun.
+3. ~~B2~~ - done: centre reach is what lets the 8,000 m escorts sort to the side (F38).
+4. **B1** - built, and it never dies: the flagship is a grid, not a gun.
+5. **B6** next - one bay is a 12-cell change to a passing B4, and the only billet never flown.
+6. **The pincer** after E1: with `GuardMode` on the flanks and the screen holding, the fleet
+   already fights three lines, but the *movement* needs the code branch.
+
+Nothing here needed a game-code change: the sort, the stance and the budget are all design
+fields. Everything it cannot do - pin a flotilla to a flank, give the screen `HoldPosition`,
+stamp the flanks from the fleet - is E1/E4/E6, and the missing pin is **E8**.
+
+---
+
+<!-- FOOTER. Everything below is the learning matrix: open questions and their evidence.
+     Nothing below this line is a build instruction until it is promoted into §1-§9 with an ID. -->
+
+# The learning matrix
+
+## 12. The approach: the gate a hull must pass to reach the fight
+
+A fleet that cannot arrive is not a fleet. Three mechanics decide the arrival, and a design can fail
+any of them without a single shot being fired. Read with
+`combat-data/skills/llm-ship-construction/references/movement/` (M1 warp end, M2 planet inhibition,
+M3 jump budget).
+
+**Only a fleet move warps as a body.** `ShipGroup.MoveTo` (`ShipGroup.cs:420-470`) puts every hull in
+`AIState.FormationMoveTo`, which is what makes the surface-weighted `Fleet.ReadyForWarp`
+(`Fleet.cs:3304`) and each hull's `GetFormationWarpReadyStatus` decide the jump. The task's own
+`EscortingToPlanet`/`EngageCombatToPlanet` (`Fleet.cs:2726-2749`) instead clears orders and puts each
+hull in `AIState.Pursue`, so every ship jumps on its own - correct for a brawl, useless for an
+approach test. Spawn a fleet the way the game does, too: at `position + node.RelativeFleetOffset`
+(`HelperFunctions.cs:68`), on its own slots, facing the planet.
+
+**The gate is surface, not count.** `ReadyForWarp = readySurface >= 0.95 * totalSurface`, and a hull
+refuses for three reasons (`ShipEngines.cs:71-87`): engines disabled (`EnginesKnockedOut` is set when
+`Stats.Thrust <= 0`, `Ship_Movement.cs:255-262`), no warp drive (`MaxFTLSpeed < 1`), or a one-jump
+range under 10 km. Measured on the billets (`fb_warpgate`, 2026-12-05):
+
+| hull | `MaxFTLSpeed` | one jump | thrust | `cmd` | verdict |
+|---|---:|---:|---:|---|---|
+| B1 Flagship | 1 500 | 9.0 km | 190 500 | **false** | never ready |
+| B2 Battery | 3 000 | 9.0 km | 114 300 | true | never ready (range) |
+| B3 Screen | 1 500 | unlimited | 863 600 | **false** | never ready |
+| B4 Flanker | 37 253 | unlimited | 38 100 | true | ready |
+
+Six of ten hulls ineligible: `ReadyForWarp` stayed false for 900 s and the fleet crawled the whole way
+at `MaxSTLSpeed`. A design that cannot pass the gate is dead weight in an approach, whatever its duel
+numbers are.
+
+**The two Dreadnoughts were disabled, not slow.** `engines=Disabled` with 190 kN and 864 kN of thrust
+is `!HasCommand` (`ShipEngines.cs:65`), and `HasCommand` needs an `Active` **and Powered** command
+module (`ShipStats.cs:87`). Power is reachability, not a budget (`Ship_PowerCalc.Recalculate`): the
+`FULL` prototypes put the 1x1 `Cockpit` at (14,49) with the nearest powered conduit four cells away,
+so the bridge was dark - on the prototype as shipped, not only on the billets built from it. The fix
+is one module: put the command module orthogonally next to a plant (plant `PowerRadius` 1 lights it
+by construction). The gate's 10 km is the other half: it is `PowerDuration(Warp) * MaxFTLSpeed`, and
+`MaxFTLSpeed` is multiplied by `WarpPercent` in flight, so B1's 12 km on paper was **5.9 km in the
+air** and still refused - one more reactor (turning the duration division negative, i.e.
+`float.MaxValue`) is what made it single-jump capable, with a `WarpEngine_2x2` doing the same job
+from the thrust side. Read the sample's `warpRange` at t>=1, never the spawn line.
+
+**A fixed fleet flies, and the body arrives as one jump but not as one arrival.** Same 60 km spawn,
+900 s, seed 3333: after bridge + reactor, all ten spool at t=2 and **all ten are in warp at t=4**; the
+body is 6.9 km wide at t=4, 37 km at t=6 and 45 km at t=10 as the 18.6 km/s Flankers leave the 1.5
+km/s Dreadnoughts behind; the first hull is put down on the well edge (7.9 km) at t=10, the slow half
+arrives at 33.5 s. The fight then runs in formation: **7 of 10 kept, 36 of 36 defenders destroyed**.
+
+The leg that reaches the fight is the harness's, and it mirrors an assault: a staging `Fleet.MoveTo`
+to a ring outside the well, then - once the clear-area task has ended itself at the ring - a contact
+`Fleet.MoveTo` onto a ring inside the well, in `MoveOrder.Aggressive`. The well clips that jump at
+its edge and the fleet crosses the last 6 km at sublight, in its slots, where the defence ring's
+hulls meet it. `fb_stockform60` / `fb_stockform25` / `fb_billetform60` are that shape.
+
+**The jump ends at the hostile well, and only the well.** A warp step is clipped at
+`GravityWellRadius = GravityWellRange * (1 + ln(Scale)/1.5)` (8 000 m at scale 1), the hull lands
+inhibited for 1 s (`Ship_Warp.cs:112-122`), and inside the well it cannot spool at all
+(`Ship_Warp.cs:145-153`). So the last 8 km into a planet is sublight - 26 to 176 m/s for the stock
+hulls - and a fleet ordered at the planet arrives there in pieces, on the rim, at its own speed.
+
+**A jump is a power budget.** One jump reaches `PowerDuration(Warp, PowerCurrent) * MaxFTLSpeed`
+(`Ship_Warp.cs:240-245`) while the gate only tests 10 km, so a 44.5 km leg is flown in hops: the stock
+fleet's Hades (2 s, 41 km) and Blockade busters (1 s, 42 km) fell out of warp at t=5 while the
+unlimited Dreadnought and Apollos reached the ring at t=10, leaving the body 33 km wide
+(`fb_stockform60`). Inside every budget it is FTL speed that separates them instead
+(`fb_stockform25`: 11 km leg, 15.7-42.3 km/s). A mixed fleet has no leg length that keeps it
+coherent - the body is released together and arrives individually.
+
+## Tiers
+
+| tier | meaning | how it got there |
+|---|---|---|
+| **LAW** | true by reading the code. Reproducible without flying | quote the file and line |
+| **MEASURED** | flew, paid, replicated | the numbers and the evidence path |
+| **OPEN** | a question with a probe attached | the probe names the baseline and the one knob |
+
+## Noise floor, before any claim
+
+* Inside one arm the seed spread is as large as the spread between arms: 3 seeds is a
+  signal, 7 is a claim.
+* A fleet arm is compared on **hulls kept, hp and kills together**. A hull kept for a kill
+  is a trade, and the trade is the finding.
+* Any `flankstance=` result is a harness result. It becomes a game result only when it is
+  re-flown through `SetAIDefaultTactics`.
+* A damage figure derived from per-ship `health` samples is a derivation, not an
+  attribution: it cannot say who dealt the damage or which shot landed.
+
+## The matrix, as it stands (2026-12-05)
+
+| id | tier | claim | probe / input | numbers | n | status |
+|---|---|---|---|---|---|---|
+| F1 | LAW | the sort is one pass, first match wins: non-warship -> Rear, command ship -> Centre, screen -> Screen, long reach -> Centre, else Left/Right | `Fleet.cs:397-437` | - | - | frozen -> §1 |
+| F2 | LAW | "non-warship" means every role that is not a hull class: carrier, bomber and support are `WarSupport`, troop ships `Troop`, freighters `Civilian`, stations `Orbital` - all Rear | `ShipDesign.cs:314-341` | - | - | frozen -> §1 |
+| F3 | LAW | the `RoleName.carrier` Left/Right branch is dead code: a carrier is `WarSupport`, so test 1 has already sent it to the Rear | `Fleet.cs:410-420` vs `ShipDesign.cs:327` | - | - | frozen -> §1 |
+| F4 | LAW | the screen is a mean, not a role: `ArmorMax + ShieldMax >= fleet mean` | `ShipAI.Combat.cs:307`, `Fleet.cs:421` | - | - | frozen -> §1 |
+| F5 | LAW | a hull that is above the mean on both defence and range is a **screen**, never a centre gun - test 4 runs before test 5 | `Fleet.cs:421-427` | - | - | frozen -> §1 |
+| F6 | LAW | the fleet averages cover the whole fleet, rear included, and skip ships in warp - which are still sorted | `ShipAI.Combat.cs:317`, `Fleet.cs:371-388` | - | - | frozen -> §1 |
+| F7 | LAW | the sort re-runs on every `AutoArrange` and every `AddExistingShip`, so one hull added to the fleet can move another between flanks | `Fleet.cs:533`, `:199` | - | - | frozen -> §1 |
+| F8 | LAW | the formation puts the screen at `y=-1000` (ahead), the centre at `y=+1000`, the sides level with the centre, the rear behind the centre; squads are four ships, screen 9 wide, the rest 5 | `Fleet.cs:448-533, 661-772` | - | - | frozen -> §2 |
+| F9 | LAW | the screen is ordered by defence descending, the centre and sides by speed descending - the toughest screen squad is the front row | `Fleet.cs:523-526` | - | - | frozen -> §2 |
+| F10 | LAW | the arrange stance is: screen `Artillery` if at fleet speed else `ShortRange`; centre `Artillery`; left, right and rear untouched | `Fleet.cs:591-613` | - | - | frozen -> §3 |
+| F11 | LAW | the arrange stance never sets `StanceChosen`, so `ClearOrders` and `InvadeTactics` revert every ship to the design stance | `Fleet.cs:2224-2232`, `:2661`, `FleetDesign.cs:28` | - | - | frozen -> §3 |
+| F12 | LAW | no military task writes a stance; tasks touch weights and `OrdersRadius` only | `AI/Tasks/*`, `CombatPreferences.cs` | - | - | frozen -> §3 |
+| F13 | LAW | a stance is a range plus a movement plan; `Artillery`/`GuardMode` = max x 0.9, `ShortRange` = min x 0.9, `AttackRuns`/`Broadside` = avg x 0.9, `HoldPosition` = max | `Ship.cs:1153-1164` | - | - | frozen -> §4 |
+| F14 | LAW | `WeaponsMinRange` is over damage-dealing guns only, so one flak turret sets a hull's `ShortRange` aim; a zero-damage EMP mount does not | `Ship.cs:1130-1140`; ship skill M55 | - | - | frozen -> §4 |
+| F15 | LAW | target choice has no taunt and no defence term: firepower density over distance, doubled if it is shooting back, biased to bigger hulls and to the fleet's focus clump - the screen is shot because it is nearest | `ShipAI.Combat.cs:638-729` | - | - | frozen -> §7 |
+| F16 | LAW | below Brutal the sides get no round: the flanking movement exists only at Brutal+ (and a planet-gun side is barred at Insane) | `Fleet.Flank.cs`, `PlanRounds` | - | - | frozen -> §8 |
+| F17 | MEASURED | `GuardMode` on the left and right is the one flank stance that pays: PD wall 9.0 of 9 at 8.20 hp against 6.7 / 5.79, swarm 4.7 against 1.7, heavy +0.7, flat elsewhere; over 7 seeds 95 % kept against 79 % at the cost of about one attacker kill | fleet lab, 106 flights, 2026-12-03, `flankstance=` | as stated | 7 seeds | measured **through the harness knob**, not `SetAIDefaultTactics`; evidence for E1 |
+| F18 | MEASURED | `Artillery` on the flanks loses worst: two pools wiped and 1.7 hulls lost in the PD wall | same campaign | as stated | 3 seeds | open as a game-path claim; re-fly with the code branch |
+| F19 | MEASURED | `AttackRuns` orbits the flankers to 24 km and loses one; `ShortRange` holds them at 9-11 km with the fleet, still firing at 180 s | same campaign | 9-11 km against 24 km | 3 seeds | open as a game-path claim. Matches §7: the requisitioned flankers fly `AttackRuns` and are the most-wiped flank |
+| F20 | MEASURED | composition beats stance: six fleets on their own stances spanned 0-79 % kept and 5.7-11.7 of 12 kills; PD hulls in numbers best, LRM-only wiped in all five arms | same campaign | as stated | 3-5 arms | measured |
+| F21 | MEASURED | a one-design fleet has no design stance: every hull is the average, so all screen or all centre | fleet lab, 3 flights, 2026-12-03 | 0 of 3 kept a design stance | 3 | measured |
+| F22 | OPEN | a hull built **as** a screen (defence above the mean, guns shorter than the centre's, grid below the flagship, speed at or above the fleet mean) survives the first volley better than the requisition's screen | one hull, one knob (the screen build), same pool, 180 s, 7 seeds, fleet hp and first loss time | - | 0 | open. No screen built to the role has been flown |
+| F23 | MEASURED | the screen takes its own share of the damage and the centre behind it is close to untouched: 33 % of damage at 33 % of hulls against 4 % at 33 %; 0.93 hp lost per screen hull against 0.01 for the centre | 138 fleet-lab arms with both flanks, per-ship `health` at 1 Hz, dead ships booked at last health | as stated; left 20 %, right 21 %, rear 1 % | 138 arms | measured by derivation, not attribution; a real column is E5 |
+| F24 | OPEN | the pincer works: left and right on `GuardMode`/`Broadside` with a long-range centre and a screen anvil beats the shipped all-`Artillery` fleet | the three-line `SetAIDefaultTactics` branch + `KeepStance` (E1), then the 106-flight ladder re-flown on the game path | - | 0 | open. The harness shape is measured (F17-F19); the code path is not |
+| F25 | LAW | a design stance on a flank hull is what the flank flies: left, right and rear are never written by the fleet, and `ClearOrders` reverts *to* the design stance, so it survives the fleet it joins | `Fleet.cs:591-613`, `:2224-2232`; observed: `LLM Intcept PD` flies `AttackRuns` on both flanks in every base arm | - | - | frozen -> §3, §6. Promoted from OPEN 2026-12-04: the code answered it |
+| F26 | MEASURED | the formation's lead is enough to draw the first volley: screen slot `-1188 m` against centre `+1162 m`, screen first to damage in 80 of 138 arms, centre a median 9 s behind where both are hit | 138 arms, `RelativeFleetOffset.Y` and first health drop per flank | as stated | 138 arms | measured |
+| F27 | LAW | the command ship is the ship with the largest grid area among ships that can take fleet orders; the pick is sticky until the hull leaves the fleet or cannot move | `Fleet.cs:3242-3243`, `:3265-3266`, `:3295`; `ShipDesign.cs:52` | - | - | frozen -> §5 |
+| F28 | LAW | the command ship always sorts to the centre, because test 2 runs before the screen test - the toughest hull in the fleet can never be the screen | `Fleet.cs:406` | - | - | frozen -> §1, §5 |
+| F29 | LAW | the offensive/defensive tactic is inert: its six target weights have no reader outside `CombatPreferences.cs` and the fleet-design sliders, and its `OrdersRadius` write needs a starting value of 0.5 that the field never has | `CombatPreferences.cs:12-70`, `FleetDesign.cs:29`, `Fleet.cs:612`; `GetTargetPriority` `ShipAI.Combat.cs:638-729` | sampled weights change arm by arm, `radius` reads 0 | - | frozen -> §5 |
+| F30 | LAW | the leash a ship actually gets is the fleet's max sensor range, not the flagship's; the flagship's sensor only enters through the inert tactic | `Fleet.cs:2442-2447`, `:612`, `:3353`, `:3363`; `ShipAI.Combat.cs:333` | - | - | frozen -> §5 |
+| F31 | LAW | a beam collides only with the closest module on its line and stops there, so a hull in front is cover for everything behind it | `NarrowPhase.cs:74-133`, `Beam.cs:298-312` | - | - | frozen -> §7 |
+| F32 | LAW | an unlocked shell hits the first ship in its path; a shot that rolled a lock-on passes every hull but its target - the screen stops shells, not locked missiles | `Projectile.cs:268-282`, `NarrowPhase.cs:127` | - | - | frozen -> §7 |
+| F33 | LAW | target priority divides by distance/range inside range (cubed outside), so a hull 2-3 km nearer wins over the gun line behind it unless that line is in the focus clump | `ShipAI.Combat.cs:660-712` | - | - | frozen -> §7 |
+| F34 | LAW | a stance's standoff comes from the hull's own guns: 8.1 km screen against 11.7 km centre in the same flight, so the screen fights 3.6 km forward before the formation's lead is counted | `Ship.cs:1153-1164`; `fw_pd4_base` 12345, mid-flight `combat`/`range` columns | 8100 m / 11700 m | 1 arm | frozen -> §4, §6 |
+| F35 | OPEN | a screen that holds (`Artillery`, speed at or above the mean) survives better than one that closes (`ShortRange`, speed below it): the line is what the screen is for | one hull, one knob (its `MaxSTLSpeed` across the mean), same pool, 180 s, 7 seeds, fleet hp, first loss time and damage share | - | 0 | open. §6 was corrected to this on reading; unflown |
+| F36 | MEASURED | a broadside stance on the flanks is the pincer's middle band and **`BroadsideLeft` is the one that pays, at 3 seeds**: `WeaponsAvgRange x 0.9` puts the `B4` flanker at **4,590 m** (2 x 7,000 m + 2 x 3,200 m = 5,100 mean), between the plasma screen's 900 m and the centre's 11,250-13,500 m - and the fleet keeps **7/7/5 (median 7.0)** and kills **7/9/2 (median 7)** against the `Artillery` baseline's 7/6/5 and 7/5/3, hp 6.22 against 5.05. `BroadsideRight` is the baseline (7/6/5, 7/5/2, 5.12). Only one seed (777: 7 kept / 9 killed) separates the two, and the flanks' losses are identical in every arm, so this is a signal, not a rule | `fb_broadside` / `fb_broadside_r` against `fb_wingarty`, 3 seeds (3333/777/12345), 900 s, `defendloose=1`, identical pools; `build_b4("...", B4_GUN, "BroadsideLeft")`; `billet_report.py`, `flank_losses.py`, `endgame.py` | kept 7/7/5 vs 7/6/5; killed 7/9/2 vs 7/5/3; hp 6.22 vs 5.05; BroadsideRight 7/6/5, 7/5/2, 5.12; left flank wiped 6 of 6 in all three arms, right 3 of 6; stance 100 % `BroadsideLeft` (1,090+1,071+1,354 samples) | 3 | measured 2026-12-06. Both sides fly the same standoff, so side and range are separate knobs. 7 seeds before it is a rule; `GuardMode` (which parks) is not the comparison any more - `Artillery` is |
+| F37 | LAW | the flank tests are relative: a mean lies between the lightest and heaviest hull, so the hull above every other hull in defence is always the screen and the one above every other in range is always the centre, whatever the mix | `Fleet.cs:371-388`, `:421-427`; `ShipAI.Combat.cs:307-320` | with N identical hulls `def >= mean` holds, so a mono-design fleet is all screen plus one command hull in the centre (F21) | - | frozen -> §1, §11 |
+| F38 | LAW | an escort's longest gun must be strictly below the fleet's mean max range, so the fleet's reach is set by its centre: a long-reach PD support cannot be pinned to a flank without lengthening the centre first | F37, `Fleet.cs:421-427` | Human mean 11,200 m with a 15,000 centre and 8,000 escorts; Klingon 11,030 m with 13,500 and 10,800 | - | frozen -> §1, §11 |
+| F39 | MEASURED | the built fleet (B1-B4, §11) sorts and flies, and lands **one hull behind** the stock control on kept but **far behind on the fight**: 8.0 of 10 kept and 9 of 36 destroyed against stock's 9.0 and 34, fleet hp 6.45 against 8.23 | built billets from `build_human_billet.py`, 10-hull Human fleet vs 36 LLM hulls, 180 s, 7 seeds, `fb_hum_billet` vs `fb_hum_stock`, `fleet=clear` | 8.0 / 9 / 6.45 against 9.0 / 34 / 8.23; 21,530 against 30,770 production, and per 1,000 the billets keep 0.37 hulls / 0.30 hp against 0.28 / 0.26 | 7 | measured 2026-12-05, after the sort fix (F41-F45) and the kills-counter fix (F47). The hull gap is the anvil's 12 of 21 losses; the kill gap is the whole fleet's |
+| F40 | MEASURED | the harness arranged a player fleet **before** `Fleet.Update` ever ran, so `CommandShip` was null at the sort and test 2 could not fire - the stock arm's 2,560-cell dreadnought landed in the screen and `centre` read 0. One fleet tick then a second `AutoArrange` is what the game does on a reinforcement, and the same stock fleet then sorts 1 centre / 2 screen / 4 left / 3 right - 2 x `Hades mk4` screen, 1 x `Dreadnought mk1-a` centre, the 3 `Apollo` and 4 `Blockade buster` split 4 left / 3 right (F48) | `PlanetScenarioTests.cs` attack-fleet block (one `attackFleet.Update(TestSimStep)` before the second `AutoArrange`), `sortcheck.py`, `fb_hum_stock` re-flown | centre 0 -> 1; command ship named in the console line | 7 | measured and fixed 2026-12-05; the instrument now prints `command=[...]` |
+| F41 | MEASURED | armour is a **budget**: with the screen at 229 cells the fleet mean is 802,000, so B1 (40 cells, 370,000), B2 (45, 376,500) and B4 (30, 252,000) all sort to their designed flanks - plating a billet end to end sends it to the screen, which is what the first flight did | `build_human_billet.py` `BUDGET`, `sortcheck.py` per ship `armor` against `mean` | 3 screen / 3 centre / 4 flank, 7 of 7 seeds | 7 | measured 2026-12-05, frozen -> §11 |
+| F42 | MEASURED | the anvil's hull is its armour ceiling: outer-hull cells only, `LightCarrier` 37 cells / 287,000 defence (kept 4.0, 17 of 21 dead), `Battleship` 229 cells / 1,780,000 (kept 6.0, 12 of 21 dead) - same pool, same seeds, only the hull changed | `FB B3 Screen` on two hulls, 7 seeds | 4.0 -> 6.0 kept; 302,200 -> 1,780,000 defence | 7 | measured 2026-12-05, frozen -> §11 |
+| F43 | MEASURED | the screen's guns set where it stands: 12,500 m `BigCannon` put the anvil at 11,250 m, 2 km ahead of the centre and alone in the enemy's range (kept 6.0); 8,000 m turrets put it at 7,200 m on the fleet's line (kept 7.0), with the sort unchanged because the screen test runs first | same hull, gun swap only, 7 seeds | 6.0 -> 7.0 kept; standoff 11,250 -> 7,200 m | 7 | measured 2026-12-05; F34 confirmed on the build side |
+| F44 | MEASURED | `GuardMode` as a `.design` field on the flankers beats `AttackRuns`: 6.07 hp against 5.42 at equal kept and kills. This is F17 off the harness knob and onto the shipped path, which is where it counts (E1 is only about the fleet writing it) | `FLANK_STANCE` in `build_human_billet.py`, 7 seeds | hp 5.42 -> 6.07; kept 7.0 both | 7 | measured 2026-12-05, frozen -> §6 |
+| F45 | MEASURED | shield is worth more than its `ArmorMax + ShieldMax` share on a hull that gets hit: stripping the anvil's 78 `Fighter Shield` cells for 25 more armour cells raised defence 1.78M -> 1.96M and cost five hulls (8.0 -> 3.0 kept). A defence number read only from the screen test understates a shielded hull | one knob, 7 seeds | 8.0 -> 3.0 kept, every seed | 7 | measured 2026-12-05; the screen test is not a health model |
+| F46 | MEASURED | guns beat flak on the anvil: trading two of its five 8,000 m turrets for two 2x2 flak mounts cost two hulls (8.0 -> 6.0 kept). The anvil is shot because it is the forward gun hull, so it has to kill what it faces | one knob, 7 seeds | 8.0 -> 6.0 kept | 7 | measured 2026-12-05 |
+| F47 | MEASURED | `fleetShipsEnd` counts `defenceFleet.Ships`, and that list empties two seconds into **every** flight, so every arm in this lab read "36 of 36 destroyed" - including the arms that destroyed three. The planet sample's own `defenderShips` is the living-defender count, and the same flights read 4 / 7 / 15 / 9 / 9 down the ladder and 34 for stock. A win read off `fleetShipsEnd` is a win read off a disbanded list | `PlanetScenarioTests.cs` `SamplePlanet` `defenderShips`; `billet_report.py` and `flank_losses.py`; 70 stored flights re-read | destroyed 36 -> **9** (billets) and 36 -> **34** (stock) | 7 | measured and fixed 2026-12-05. New `defenderSamples` (every spawned defender every second, dead ones included, with the flank it was last sorted into) makes per-flank losses readable |
+| F48 | MEASURED | the stock control's screen is not the fleet's contact hull: 2 x `Hades mk4` at 7.8-9.6 km take 0.5 % of their health in 180 s (1.000 -> 0.995, 0 of 14 lost, `Combat` in 96 % of samples) while the built screen at 8.5-8.8 km takes 21 % (1.000 -> 0.791, 12 of 21 lost, `Combat` in 49 %). Its losses land on the `Apollo`/`Blockade buster` flanks at 5.4-7.4 km, and the right flank's 8 of 21 is 5 of 7 hull-flights of the one `Apollo mk4-e` it holds there (2 of 14 for the same design on the left) | `attackFleetSamples` `health`/`distance`/`state`/`combat`/`flank`, `fb_hum_billet` vs `fb_hum_stock`, 180 s, 7 seeds; sort identical in 7 of 7 | screen health lost 21 % against 0.5 %; right flank 8 of 21 lost against built 2 of 14; stock sort 2/1/4/3 | 7 | measured 2026-12-05. Why the built screen sits in `AwaitingOrders` for half the flight is open - it is the same question as F47's 9-of-36 kill gap. Played to 900 s the flagship ends 2 of 5 flights in `AwaitingOrders` at 4.6 km and 22 km with 17 and 11 enemies alive (F49) |
+| F50 | LAW | a hull dies when **half its internal slots** are destroyed, not at 0 % hull (`InternalSlotsHealthPercent` is live internal cells over total, threshold 0.5), and damage is spatial as §7 has it: the module at the impact point takes the hit and only the leftover walks deeper (`Projectile.cs:1185-1215`), so a plate on an outer cell is real cover. What the billets lack is **coverage**, not armour: `FB B3 Screen` fills 248 of 248 outer cells with 181 armour (73 %), `FB B2 Battery` 115 of 248 (45 armour), `FB B1 Flagship` 72 of 161, `FB B4 Flanker` 38 of 98 - while `LLM KIN R6 Dual` fills 100 % of O, IO and I cells and puts `SteelArmorSmall` on 82 % of its IO and 85 % of its inner cells | `Ship_Events.cs:39-42` + `GlobalStats.ShipDestroyThreshold = 0.5`; `Ship.cs:1187-1192`; `Projectile.cs:1185-1215`; `NarrowPhase.cs:127`; §7 / F31-F32; coverage from the `.design` + `.hull` files | 20 deaths at 33-89 % hull (median 57 %); 2,939 modules vs 20 ships; 830 `SteelArmorSmall` for 3 KIN kills; 61 % of our alive samples have `maxSpeed` 0 | 1 log + 5 seeds | measured 2026-12-05. Corrects an earlier version of this row that blamed `Weapon.cs:587`'s random module pick for the impact; that is the aim point. The `MODULEDIED` tally is repair-adjusted, so it is not a hit histogram |
+| F51 | MEASURED | the anvil is plated two cells deep, not enough to matter, and the enemy benchmark is not a legal build: mean armour modules in front of an internal cell (8 directions, surface inwards to the first non-armour) is **2.21** on `FB B3 Screen`, 0.34 / 0.25 / 0.39 on B2/B1/B4 and 1.19 on the legal `LLM M10R Hellstorm PD4`, while `LLM KIN R6 Dual` shows 5.39 only because its design puts 250 modules on cells the LightCruiser hull does not have (`Slots=560 != 310`; 279 of its 919 module deaths are at off-hull coordinates). 49 % of the anvil's internal cells can be reached through a hull notch with no plate in at least one direction, and its IO layer is 48 armour against 140 other modules because the stock prototype fills IO first | geometry from the `.design` + `.hull` files (8 directions, run of `*Armor*` from the surface to the cell); `BaseHull mismatch` warnings + `MODULEDIED at=x,y` in `data/fb_hum_billet_end/777/blackbox.log`; `Crystal Armor Small` `Restrictions=O`, 7600 hp | 2.21 vs 0.34/0.25/0.39; 49 % reachable through a notch; 68 of 229 plates lost at death | 5 seeds + 1 log | measured 2026-12-05. The lever is fill order (plate IO before filling it with lockers), not `BUDGET`; `fill()` on the stock prototype only gets leftover IO cells |
+| F52 | MEASURED | a 7-cell **frontal** plate band on the anvil costs more than it buys: 229 -> 296 armour cells (7 deep on 13 of 26 bow columns, 3-6 where a turret/reactor/cockpit had to stay) and `armor` 1,778,900 -> 2,363,600, 5 seeds at 900 s: kills 6/10/28/4/9 (median 9 against 10), hulls kept 13 of 50 against 14, screen losses 13 of 15 against 11. The band spent 9 of 57 ordnance lockers and 29 of 133 conduits, and the enemy surrounds the planet, so vertical depth at one bow is not depth where the fire arrives | `plate_front()` in `build_human_billet.py`; `fb_hum_billet_end` re-flown 5 seeds; `endgame.py`, `flank_losses.py`, first-sample `armor`; `build_human_billet.py` report | 296 armour cells; kills 9 median vs 10; kept 13/50 vs 14/50; screen 13/15 vs 11/15 | 5 | measured 2026-12-05. The first attempt carved each 2x2 locker for one 1x1 plate (three holes per carve) and lost 5 of 5 seeds at 4-5 kills; fixed to plate the whole footprint. Depth on every face (the KIN's own trick) is the untested next move, not a thicker bow |
+| F53 | MEASURED | a bigger anvil hull is a regression: `FB B3 Screen` on the Dreadnought (1,378 cells, 568 armour cells, `armor` 4,347,300, bow 7 deep on 14 of 38 columns, 6 turrets) gives **kills 4/4/3/4/4** (median 4 against 10) and **45 of 50 hulls lost** (against 36) at 5 seeds / 900 s, and the sort degrades to `center 20 / screen 10` - one of the three anvils per seed lands in the centre. The coverage test passes and the plates load; the hull is what costs | `build_b3()` on `Terran/Dreadnought`, `fb_hum_billet_end` 5 seeds; `endgame.py`, `flank_losses.py`, first-sample `armor`/`flank` | kills 4 vs 10; kept 5/50 vs 14/50; screen 6/10 lost vs 11/15; sort 3/3/4 -> 2/4/4 | 5 | measured 2026-12-05. Read `flank=` before quoting any hull change; the Battleship anvil at 229 plates remains the best measured configuration |
+| F54 | MEASURED | at equal strength (315,103 against 318,335) and equal defence (15.15M against 15.18M), **the fleet itself is worth 2.3 hulls and 4.6 kills**: the ten billets in a fleet keep 5.0 of 10 and kill 5.3 of 10 loose identical billets, while the same ten hulls flying loose keep 2.7 and kill 0.7. A ten-hull **one-design** fleet (`FB G1 Generalist`, 9 screen / 1 centre, no flank at all) beats the flank-built fleet against the same defenders: 8.0 kept, 8.7 killed. The losses are the same two designs either way - 2 of 2 `B2` and 3 of 4 `B4` in the fleet arm, all 4 `B4` and the flagship in the loose one | `fb_sortloose` / `fb_billetloose` / `fb_genericloose`, 3 seeds (3333/777/12345), 900 s, `defendloose=1`, the same 10 loose billets as defenders in every arm; `build_g1()` writes the generalist | sort: kept 5.0 against 2.7, killed 5.3 against 0.7; one-design 8.0 / 8.7; G1 31,833 strength and 1,517,600 defence per hull against the billets' fleet mean 31,510 and 1,515,010 (means armour 1,515,010 / range 9,850 read back from the first sample) | 3 | measured 2026-12-05. **The confound is named in the row, not hidden**: the generalist is a fully plated stock Dreadnought (1,058 of 1,378 cells), the billets are the hollow `B2`/`B4` of F50/F51 - so the one-design win is hull coverage, not proof that flank roles are worthless. What the fleet buys is flanks, stamped stances and one arrival; the loose arm loses the flagship in 3 of 3 seeds |
+| F55 | MEASURED | a screen's standoff is its **longest gun** and nothing else, so `Artillery` was never the fault: with a 1,000 m battery the same stance holds 900 m and the screen finally takes the fire - **0.25 hp lost per screen hull against 0.08**, centre+B1 0.05 against 0.06, closest approach 673-1,001 m against 1,860-3,474 m - and the fleet **keeps 6/7/7 against 5/5/5** while killing **3/5/6 against 3/9/4**. Shortening the battery also drops the fleet range mean 9,850 -> 7,750 m, which promotes every 8,000 m `B4` into the centre (0 left / 0 right) and costs the pincer | `fb_plasmoloose` against `fb_sortloose`, 3 seeds (3333/777/12345), 900 s, `defendloose=1`; 6 x `PlasmaThrower` (1,000 m, 66 x 2 / 0.05 s = 1,320 dps) on `FB B3p Plasma Screen` replacing 6 x `HVTurret_3x3` (8,000 m, 443 dps); `desired`/`targetDist`/`health` from `attackFleetSamples` | kept 6/7/7 against 5/5/5; killed 3/5/6 against 3/9/4; screen hp lost 0.25 vs 0.08; standoff 900 vs 7,200; range mean 7,750 vs 9,850; strength 216,941 vs 315,103 while B3 armour went 4,339,700 -> 4,567,700 | 3 | measured 2026-12-05. `strength` fell 31 % because it counts the turret modules' own 7,830 hp (now 2,500), not because the hull got weaker - check `armor` beside it. This arm has no flanks (the short battery moved the range mean under the `B4`), so it tests the screen alone. `plate_front` plates over any gun missing from `FRONT_KEEP`: the first build lost 4 of 6 plasma modules to it |
+| F56 | MEASURED | `GuardMode` parks a flanker and a short screen steals its flank: with the 1,000 m battery aboard, an 8,000 m `B4` fails the centre test (0 left / 0 right), and `GuardMode`'s `GuardModeRange = 5000` combat entry (`Ship.cs:1030`) means it reaches its slot and never joins the fight. The same LightCruiser with **7,000 m** guns and **`Artillery`** (`FB B4p Flanker`) sorts **2 left / 2 right**, holds 6,300 m between the screen's 900 m and the centre's 11,250-13,500 m, moves (median speed 8-31 m/s, target range 5.7-9.9 km), and the fleet goes **kept 7/7/8, killed 7/8/8** against 6/7/7 and 3/5/6 against the same enemy | `fb_flankarty` against `fb_plasmoloose`, 3 seeds (3333/777/12345), 900 s, `defendloose=1`; defenders identical in both (`FB B3p Plasma Screen` + `FB B4 Flanker`), attacker B4 -> `FB B4p Flanker` (`PhotonTurret3x3`, 7,000 m, 1,200 / 3 s = 400 dps, `DefaultCombatState=Artillery`) | sort 2 screen / 2 left / 2 right vs 0 left / 0 right; desired 900 / 6,300 / 11,250 / 13,500; kept 7/7/8 vs 6/7/7; killed 7/8/8 vs 3/5/6; hp lost per hull left 0.33, screen 0.12, right 0.02, centre 0.01 | 3 | measured 2026-12-05. 7,000 m and not 7,400 m: the range mean is 7,350 and the centre test is `>=`, a 350 m margin. The pincer is one-sided - left 0.33 hp/hull against right 0.02 - because both flanks fly one stance and target priority collapses onto one side; per-side stances are still E1 |
+| F57 | MEASURED | at **the same ten designs on both sides** (B1, 2 B2, 3 B3p, 4 B4p; the AI side carries 18.94M armour / 202,922 strength against the fleet's 15.83M / 196,722 because `ActualMaxHealth` multiplies by the empire `HealthMod`, `ShipModule.cs:268`) the fleet keeps **6/7/7** and kills **5/9/9**, and the loose ten are wiped to one hull in 2 of 3 seeds - the same 7.7 kills as against the older parked-hull pool, so the walkover is the fleet and its formation, not the enemy's designs. Attacker hp lost rises from 0.31/0.28/0.34 against the old pool to 0.37/0.66/1.02 against the mirror: that gap is what the parked `GuardMode` flankers were worth | `fb_mirrorloose` against `fb_flankarty`, 3 seeds (3333/777/12345), 900 s, `defendloose=1`, identical `escort=`/`defend=` lists, `fb_mirrorloose` differs from `fb_flankarty` only in the four defender `B4p` replacing `B4` | kept 4/7/7 vs 7/7/8; killed 5/9/9 vs 7/8/8; attacker hp lost 0.37/0.66/1.02 vs 0.31/0.28/0.34; loose side 1 hull standing in 2 of 3 seeds; screen hp 0.73-0.86, centre 0.94-1.00 | 3 | measured 2026-12-05. The arm is still attacker-vs-fixed-enemy, so it can no longer discriminate by *winning* - the discriminating number is hulls kept, and the next rung for a contested fight is a defending **fleet** (drop `defendloose=1`), not a tougher hull |
+| F60 | MEASURED | **the screen cannot be made to warp first by giving it more warp, and every thrust cut on the wing so far breaks its power.** `MaxFTLSpeed = WarpThrust/mass x 35`, floored at `Ship.LightSpeedConstant` = 3,000 m/s: capitals read 3,000 and the battleship 3,300 however much thrust they carry (a B3 at 341,600 and at 741,000 both read exactly 3,000), while the LightCruiser wing with three 422,400-thrust `Main Engineering` reads 21,496 and covers 49 km to the well edge against the screens' 8 km. At the first shot (t=13-15 s) **no hull is in warp at all** - the wings fire alone at 8 km with the rest of the body at 44-48 km, so the orphaning is spatial, not a warp overlap | `fb_warpfit` (B3q, 2x2 warp on the screens), `fb_warp3` (B4r, 8,000 m guns), `fb_warp4` (B4s, all plants -> reactors), `fb_warp5` (B4t, one plant kept), seed 3333, same enemy as `fb_wingarty` | B3q exit identical at 52 km, FTL still 3,000; B4r at 8 km by t=12, FTL 21,496; B4s `cmd=False thrust=0 stl=0`; B4t `cmd=True` but `thrust=0 stl=0`, FTL 6,854; first shot t=13-15 s by 2-3 wings at 8 km, 0 hulls in warp, screens 45-48 km | 4 | measured 2026-12-05. `Main Engineering` is both the warp thrust and the hull's power coverage (`PowerRadius` 9 against a reactor's 1), so cutting it costs sublight and command. Next move: a conduit pass, or a Battleship-hull wing at 3,300 (10 % over the floor, ~1.5 s spread) |
+| F59 | MEASURED | **no flanker in an active arm flies `GuardMode` any more, and the enemy that did was worth 2 hulls and 2 kills.** Every `B4p`/`B4q` sample in `fb_flankq`/`fb_wingarty` reads `Artillery` (18,278 of 18,278); the `GuardMode` samples in the earlier arms were the *enemy* `FB B4 Flanker` still sitting in the `defend=` list. With the enemy's four `B4p` (7,000 m, `Artillery`) replacing them and nothing else changed: **kept 6/6/5 (6.0) against 8/7/9 (8.0), killed 7/5/3 (5.0) against 8/7/6 (7.0)**. Damage per hull is now screen 0.15, left 0.19, right 0.01, centre 0.07 - the screen is close to carrying its share. Read F55-F58 as measured against a handicapped enemy | `fb_wingarty` against `fb_flankq`, 3 seeds (3333/777/12345), 900 s, `defendloose=1`; only the four defender `B4` -> `B4p` changed; stance read from every attacker sample | attacker stances `{Artillery: 18278}`, zero `GuardMode`; kept 6.0 vs 8.0; killed 5.0 vs 7.0; hp lost screen 0.15, left 0.19, right 0.01, centre 0.07 vs screen 0.12, left 0.24 | 3 | measured 2026-12-05. `FB B4 Flanker` (the `GuardMode`/8,000 m original) stays on disk only so arms before `fb_wingarty` reproduce; no active spec may list it. Kill counts across arms still spread 3-9 over 3 seeds, so only `kept` is quotable at this seed count |
+| F58 | MEASURED | **arrival order decides who screens**: on a 60 km approach the 310-cell wingers are at **7.9 km** from the planet at t=10 s while the 7,400 t screens are at **49 km** and the centre at 52 km, because warp is per-ship (`FTL = WarpThrust/mass`) and both fleet moves (`GatherAtAO` = Regular, `CombatMoveToAO` = Aggressive, `Fleet.cs:2274-2279`) go through `ShipGroup.MoveTo` (`ShipGroup.cs:424`). A wing that loses its guns then reads `desired = UnarmedRange 10,000` with no target and `Artillery` returns `Error`, so it idles in the ring and dies. Armouring the wing (`FB B4q`: 145 armour cells, own 2x2 warp, 7,000 m guns, `Artillery`) gives **kept 8.0 against 7.3** and **0.26 against 0.37** hp/hull on the wings, but the screen still takes only 0.13 because it arrives last. A Left/Right hull can never match a screen's 4.57M: the defence test (`Fleet.cs:421`) claims every hull above the mean before the range test (`:425`) | `fb_flankq` against `fb_flankarty`, 3 seeds (3333/777/12345), 900 s, `defendloose=1`, same enemy pool; arrival read at t=10 from `distance`; `desired`/`target`/`health` from `attackFleetSamples` | warp exit (t=8 s): wings 11.0/11.0/11.4 km vs screens 52.1/52.8 km and centre 55.2-55.9 km; first damage t=17-19 s on the wings (at 7.9 km) against t=62-89 s on the screens (at 8.3-9.7 km), identical in all 3 seeds; kept 8/7/9 vs 7/7/8; killed 8/7/6 vs 7/8/8; hp lost wing 0.26 vs 0.37, screen 0.13 vs 0.12; unarmed hull `desired=10,000`, target `-`, hp 0.47 at t=60 | 3 | measured 2026-12-05. The next rung is a **bigger wing hull** (Battleship 780) that can carry ~250 armour cells under the mean - not more armour on the LightCruiser, which has only 145 fillable outer cells. The formation slot itself is correct (screen `offY -1000/-1704`, wings `+211/+587`), so this is arrival timing, not placement |
+| F49 | MEASURED | played out, the stock control wipes the 36-hull pool in 5 of 5 seeds by 151-184 s while the built fleet loses: in the 2 of 5 flights that resolve all 10 hulls die, and the other 3 are still trading at 900 s | `fb_hum_billet_end` / `fb_hum_stock_end` - the same fleets and pool as F39 at 900 s, 5 seeds; `endgame.py` reads the last `inCombat` second per side | stock 36 of 36 killed, 8-9 of 10 kept, enemy done 154 s median; billets median 10 killed, 0-7 kept, 3 of 5 unresolved; never more than 6 of 10 built hulls in `Combat` in a sampled minute | 5 | measured 2026-12-05. F39's kept/kills row is a 180 s window; this is the same fight without the clock |
+| F61 | MEASURED | **`BroadsideLeft` in the design field is the flank stance that moves the fight, and `BroadsideRight` is the `Artillery` baseline.** Same ten hulls, same enemy pool, only the four flankers' stance changed: **kept 7/7/5 (median 7.0), killed 7/9/2 (median 7), hp 6.22** against the baseline's 7/6/5, 7/5/3 and 5.05; the right-hand variant reads 7/6/5, 7/5/2, 5.12. Every sample holds its stance on the shipped spawn path (`Ship_Initialize.cs:620`), so this is a design-field result and not a harness knob. It is **one seed** (777: 7 kept / 9 kills against 6/5) and the flank losses do not move - **left is wiped 6 of 6 in all three arms, right loses 3 of 6** - so the stance is not what costs the flank its hulls | `fb_broadside` / `fb_broadside_r` against `fb_wingarty`, 3 seeds (3333/777/12345), 900 s, `defendloose=1`; `FB B4b Flanker` (`BroadsideLeft`) and `FB B4c Flanker` (`BroadsideRight`) built by `build_b4`; `billet_report.py`, `flank_losses.py`, `endgame.py` | kept 7/7/5 vs 7/6/5; killed 7/9/2 vs 7/5/3; hp 6.22 vs 5.05; right 7/6/5, 7/5/2, 5.12; stances 100 % (`BroadsideLeft` in 1,090 + 1,071 + 1,354 samples); flank losses left 6/6, right 3/6 in every arm | 3 | measured 2026-12-06. Standoff 4,590 m (`WeaponsAvgRange x 0.9`, 5,100 m mean over 2 x 7,000 + 2 x 3,200). A signal at 3 seeds: 7 before it is a rule, and the `GuardMode` comparison is superseded - `Artillery` is the baseline |
+| F62 | MEASURED | **the stance enum has no `Broadside`, and an unknown `DefaultCombatState=` flies as `Artillery` with no warning.** The enum is `Artillery`, `BroadsideLeft`, `BroadsideRight`, `OrbitLeft`, `OrbitRight`, `AttackRuns`, `HoldPosition`, `Evade`, `AssaultShip`, `OrbitalDefense`, `ShortRange`, `GuardMode`, `None` (`CombatState.cs:10-40`); the first `FB B4b` carried `DefaultCombatState=Broadside` and the arm came back **bit-identical to its own baseline** (kept 7/6/5, kills 7/5/3, hp 6.3/5.1/4.1 in both) with every sample reading `combat=Artillery`. The rename to `BroadsideLeft` changed the flight. Broadside also has **no range case of its own**: `CalcDesiredDesiredCombatRange` (`Ship.cs:1157-1172`) falls to `default` = `WeaponsAvgRange x 0.9`, despite the enum's docstring saying "at max weapons range" | `CombatState.cs:10-40`, `Ship.cs:1157-1172`; `fb_broadside` first build vs second build, same hull and seed | `combat=Artillery` in 100 % of the `B4b` samples and identical kept/kills/hp before the rename; `BroadsideLeft` in 100 % after | 1 arm + code | measured 2026-12-06. A design-field stance is proved by reading `combat` back from the first sample, not by the name in the file. F36's old name was this row's cost |
+
+## The enhancement issues (the game would have to change)
+
+Each one is a claim the code cannot satisfy, with the number that asks for it. They are
+written to be filed as-is against the StarDrive repo; **none has been filed**, because that
+is a remote write. Store a custom-stance experiment here when it needs a code change to
+become a rule.
+
+`status` is the column that makes the shop a ledger and not a list. It is one of
+**unfiled** / **filed #n** / **merged** / **rejected**, and it changes only when someone
+actually touches the StarDrive repo. `last` is the date it was re-checked. Every row below
+is `unfiled` as of 2026-12-04.
+
+| id | issue | why | evidence | cost | status | last |
+|---|---|---|---|---|---|---|
+| **E1** | `Fleet.SetAIDefaultTactics` should stamp a stance on Left and Right, and the slot should keep it (`KeepStance`) so `ClearOrders` does not revert it | the flanks are the only arm whose stance a player cannot choose, and they are the arm that flies `AttackRuns` and dies most | F17, F19, F25, §7 | 3 lines in `Fleet.cs:591`, 1 in `FleetDataNode.KeepStance`; re-fly 106 rungs | unfiled | 2026-12-04 |
+| **E2** | wire the six tactic weights (`Vulture`, `Defender`, `DPS`, `Size`, `Armor`, `AttackShielded`) into `GetTargetPriority`, or delete the sliders | the offensive/defensive preset changes nothing a ship can see; the fleet-design UI sells a control that does not exist | F29 | one function, `ShipAI.Combat.cs:638`; risks rebalancing everything | unfiled | 2026-12-04 |
+| **E3** | `ChangeNodeWeight` should write unconditionally (or the tactic should not go through it) | it only overwrites a value that is already 0.5, so `OrdersRadius` from the preset never lands, and the tactic's radius is dead by construction | `CombatPreferences.cs:66-70`, `FleetDesign.cs:29` | 1 line; changes every AI fleet's leash | unfiled | 2026-12-04 |
+| **E4** | the screen's stance should not be decided by speed: give the screen `GuardMode`/`HoldPosition`, or add a per-flank stance field to the fleet design | a screen built to hold is forced into `ShortRange` by being slow, which sends it through the line it was meant to hold | F35, §6 | small; needs F35 first | unfiled | 2026-12-04 |
+| **E5** | the scenario JSON should carry per-ship damage taken (and, if cheap, the dealer), not just `health` | the screen's share of the damage is the load-bearing number of this whole file and it is currently a derivation from health deltas | F23 | harness only, `PlanetScenarioTests.cs:1444-1500`; no game change | unfiled | 2026-12-04 |
+| **E6** | a `DefaultCombatState` per flank, or a `FlankStance=` field in the `.design` | one stance per design cannot express "hold on the screen, close on the flank"; today that needs two designs or a C# change | §3, §6 | design-format change plus loader; larger than E1 | unfiled | 2026-12-04 |
+| **E7** | a `CommandShip=` flag in the `.design` | the flagship is currently "biggest grid", which steals the centre slot from any large screen and makes the flagship a size accident | F27, F28, §5 | design-format field plus the `Fleet.Update` pick; medium | unfiled | 2026-12-04 |
+| **E8** | a billet pin in the `.design` (`FleetRole=`), or an explicit flank field the pilot can set | the sort couples every hull through the fleet mean, so a PD-heavy long-reach support cannot be sent to a flank without first lengthening the whole fleet's centre; and Left vs Right is still list order | F37, F38, §11 | design-format field plus a branch at `Fleet.cs:427`; medium | unfiled | 2026-12-04 |
+
+### What the open cells say in order
+
+1. **F35 first still**: the flown anvil held `Artillery` (speed 106 against a mean of 50) and
+   died in 12 of 21 anyway, so "holds better than closes" is untested - the A/B is a slow
+   screen and nothing else.
+2. **F22** is answered for the sort and half answered for survival: the built screen sorts in
+   7 of 7 and is the hull the fleet loses. The open half is whether any anvil survives a
+   strength-matched pool, which is a hull question (F42) before a stance one.
+3. **F36 measured, not closed**: `BroadsideLeft` is +1 kept / +2 kills at 3 seeds and
+   `BroadsideRight` is the baseline (F61). The remaining work is 7 seeds and the
+   `GuardMode` comparison in the same arm - both are design fields, no code change.
+4. **B6 next**: the only billet never flown, and one bay is a 12-cell change to a passing
+   B4 (F61 is the baseline it has to beat now, not F44).
+5. **F24 last and gated on E1**: the pincer on the game path needs the three-line branch,
+   which is a code change and therefore a decision, not a measurement.

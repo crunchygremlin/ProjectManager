@@ -2,6 +2,174 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-06 (Broadside is two enum names, and the wrong one flies as Artillery)
+
+- **There is no `CombatState.Broadside`** - only `BroadsideLeft`/`BroadsideRight`
+  (`Ship_Game/AI/ShipAI/CombatState.cs:10-40`). A `.design` naming `Broadside` spawns on
+  `Artillery` with no warning; the arm was bit-identical to baseline until the field was renamed.
+- **`BroadsideLeft` on the B4 flankers: kept 7/7/5 and killed 7/9/2 against 7/6/5 and 7/5/3** for
+  `Artillery` (3 seeds, 900 s, same pool); `BroadsideRight` is the baseline. The left flank is wiped
+  6 of 6 in every arm, so the stance is not what costs the flank its hulls.
+- Broadside stands at `WeaponsAvgRange x 0.9` (4,590 m here), not max range - the enum docstring is
+  wrong.
+- Skill rows F61/F62; numbers in `memory/stardrive-ship-lab.md`.
+
+## 2026-12-05 (GuardMode belongs to no flanker; a parked enemy cost it 2 hulls)
+
+- **No active arm flies `GuardMode`.** Every `B4p`/`B4q` sample reads `Artillery` (18,278 of 18,278);
+  the `GuardMode` rows were the enemy `FB B4 Flanker` still in the `defend=` list. Flank stances in
+  use are `Artillery`; `GuardMode`/`HoldPosition` are the stationary ones to avoid on a flank.
+- **With the enemy no longer parked** (four `B4p` instead of four `B4`): kept 6.0 vs 8.0, killed 5.0
+  vs 7.0 on the same fleet. Earlier fleet-vs-loose numbers in F55-F58 were against a handicapped
+  pool; `fb_wingarty` is the corrected arm.
+- Damage per hull corrected: screen 0.15, left 0.19, right 0.01, centre 0.07.
+- Skill row F59; numbers in `memory/stardrive-ship-lab.md`.
+
+## 2026-12-05 (warp arrival order: the light hulls land 40 km ahead of the fleet)
+
+- **`GatherAtAO` vs `CombatMoveToAO`** (`Fleet.cs:2274-2279`) are just `MoveOrder.Regular` vs
+  `.Aggressive` into the same `ShipGroup.MoveTo` (`ShipGroup.cs:424`), which orders every ship
+  separately - so on a 60 km approach each hull warps at its own `FTL = WarpThrust/mass`. At t=10 s
+  the 310-cell wingers are at 7.9 km from the planet and the 7,400 t screens at 49 km: **the wings
+  take the first volley in every fleet**, whatever the sort says.
+- **A hull with no weapons goes to `UnarmedRange`** (`Ship.cs:1166`, 10,000 m) and `Artillery` returns
+  `Error` without a target, so a disarmed wing idles in the enemy ring. Armour is what keeps the guns.
+- **`FB B4q Flanker`** (145 armour cells, own warp, 7,000 m guns, `Artillery`) lifts kept 7.3 -> 8.0
+  and cuts wing damage 0.37 -> 0.26, but cannot make the wing a screen: the defence test caps every
+  Left/Right hull under the fleet mean. Bigger wing hull is the next step.
+- Numbers and the arrival table in `memory/stardrive-ship-lab.md`; skill row F58.
+
+## 2026-12-05 (fleet vs loose at identical hulls: 6.0 kept, 7.7 killed)
+
+- A player fleet of ten against the **same ten designs loose** keeps 6.0 of 10 and kills 7.7 of 10
+  (3 seeds). The loose side is down to one hull in two seeds; every attacker survivor is a centre
+  hull, and the screen carries the damage at 0.73-0.86 hp.
+- **Same designs, not same stats:** `ActualMaxHealth` multiplies by the owning empire's `HealthMod`
+  (`ShipModule.cs:268`), so the AI defenders carried 18.94M armour / 202,922 strength against the
+  player fleet's 15.83M / 196,722 - the fleet won from a 20 % armour deficit.
+- The kill rate is the same as against the older parked-hull pool, so the walkover is the fleet and
+  its arrival, not the enemy's hulls; the old pool only cost the fleet 0.5 of a hull more damage.
+- The arm has hit its ceiling: hulls kept is the discriminating metric, and a contested fight needs
+  a defending fleet (`defendloose=1` removed), not a tougher design.
+- Skill row F57; numbers in `memory/stardrive-ship-lab.md`.
+
+## 2026-12-05 (a parked flanker is a stance problem: `GuardModeRange`)
+
+- `GuardMode` and `Artillery` share the `max range x 0.9` standoff and the same movement tactic
+  (`CombatAI.cs:64`); `GuardMode` differs in **combat entry**, a flat `Ship.GuardModeRange = 5000`
+  (`Ship.cs:1030`), so a flanker on it reaches its slot and never joins the fight. `Artillery`
+  enters at sensor range and moves to hold its range.
+- **A flanker must out-reach the screen and under-reach the fleet's range mean.** With the 1,000 m
+  screen aboard the mean is 7,350 m, so 7,000 m guns keep `FB B4p Flanker` on Left/Right; measured
+  7.3 kept / 7.7 killed against 6.7 / 4.7 for the same fleet with `GuardMode` 8,000 m flankers.
+- `fleet.html` playback tags each attacker **flank + billet** on the map and in the roster
+  (`sB3`, `cB1`, `LB4p`), no hover required.
+- Numbers and caveats in `memory/stardrive-ship-lab.md`; skill rows F55/F56.
+
+## 2026-12-05 (a screen's standoff is its longest gun)
+
+- **The stance is not the lever.** `Artillery` (what `Fleet.SetAIDefaultTactics` stamps on a screen)
+  holds at `WeaponsMaxRange * 0.9` (`Ship.cs:1166`), so an 8,000 m gun makes a 7,200 m standoff no
+  matter what the ship is for. A screen that has to close needs its **longest** weapon short.
+  `FB B3p Plasma Screen` (6 x `PlasmaThrower`, 1,000 m) holds 900 m on the same stance and takes the
+  damage the fleet used to: 0.25 hp lost per screen hull against 0.08.
+- **`GuardMode` is not a range band.** It has the same `DesiredCombatRange` as `Artillery` and the
+  same tactic (`CombatAI.cs:64`), and differs in **when combat starts**: `Ship.GuardModeRange = 5000`
+  (`Ship.cs:1030`), so a GuardMode hull only enters combat at 5 km instead of sensor range.
+- **`strength` counts module hp**, so swapping six 7,830 hp turrets for 2,500 hp plasma throwers cut
+  `strength` 40,704 -> 7,984 per hull while `armor` rose. Compare `armor` before believing a strength
+  drop means a weaker hull.
+- **`plate_front()` in `build_human_billet.py` plates over any gun not in `FRONT_KEEP`** - add new
+  guns there or most of a battery vanishes silently at build time.
+- Numbers, arms and caveats in `memory/stardrive-ship-lab.md`; skill row F55.
+
+## 2026-12-05 (later) - `defendloose`: the control arm that removes the fleet, not the hulls
+
+- **The planet harness can now fly a defender pool with no fleet at all** (`defendloose=1`,
+  `UnitTests/Planets/PlanetScenarioTests.cs`): the hulls still spawn in the `defendring=` spiral and
+  are ordered `OrderToOrbit(planet, clearOrders: true, MoveOrder.Aggressive)` individually, but
+  `CreateTaskFleet` is never called - so no ship is sorted into a flank and no arrange stance is
+  stamped. That makes "same hulls, same strength, no sorting" a flight instead of an assumption.
+- **Loose attackers too:** an escort spawned at `spawnat=` with no `fleet=` used to sit still (the
+  orbit order was only given when `approach <= 0`), which would have made a loose-attacker arm
+  measure nothing. The order now also fires when `preset.Fleet` is empty.
+- **Per-ship `strength`** (`ship.GetStrength()`) is in the fleet sample, so two sides can be matched
+  on the game's own metric. The generalist control `FB G1 Generalist` (one design, ten copies, built
+  by `build_g1()` in `build_human_billet.py`) landed at 31,833 per hull against the billet fleet's
+  31,510 and 1,517,600 defence against 1,515,010 after one trim (a spare HVTurret).
+- Numbers and the caveat are in `memory/stardrive-ship-lab.md` and F54 of the `fleet-design` skill.
+
+## 2026-12-05 (late) - a dark bridge disables warp, and a jump is measured in the air
+
+- **`engines=Disabled` is not always thrust.** `GetEngineStatus` (`ShipEngines.cs:65`) also refuses on
+  `!owner.HasCommand`, and `HasCommand` comes from `Active` **and Powered** command modules
+  (`ShipStats.cs:87`). Power is reachability, not a budget (`Ship_PowerCalc.Recalculate`): a plant
+  lights its footprint plus `PowerRadius`, and only a plant seeds a conduit. The `FULL Dreadnought`
+  prototypes in `Content/ShipDesigns/Prototypes` put the 1x1 `Cockpit` at (14,49), four cells off any
+  powered conduit - so B1/B3 read `cmd=False engines=Disabled` with **190 kN / 864 kN of thrust**, and
+  so does the unmodified prototype. Fix: move the cockpit orthogonally beside a reactor, one 1x1
+  module (`move_command_to_plant()` in `build_human_billet.py`); a bridged hull is powered by
+  construction (plant `PowerRadius` 1).
+- **The gate's 10 km is measured in flight, not on paper.** A jump is
+  `PowerDuration(Warp) * MaxFTLSpeed` and `MaxFTLSpeed` carries `WarpPercent`
+  (`Ship_Movement.SetMaxFTLSpeed`): B1 read 12 km / ftl 3000 at spawn and **5.9 km / ftl 1500** flying,
+  so it was still refused at t>=1. One more reactor makes `store / (draw - flow)` negative and
+  `PowerDuration` returns `float.MaxValue` - the jump is then limited only by the 10 km test. A
+  `WarpEngine_2x2` (468 kN warp thrust) does it from the thrust side but draws 35 power, which
+  shortens the duration, so on a hull short of flow the reactor is the stronger fix. B1: reactor. B2:
+  2x2 warp engine + reactor (the reactor cost one `LRMmk3` cell).
+- **Result, `fb_billetform60`** (seed 3333, 60 km spawn, 900 s): all ten spool at t=2 and are **all ten
+  in warp at t=4**; the body is 6.9 km wide at t=4, 37 km at t=6, 45 km at t=10 as the 18.6 km/s
+  Flankers leave the 1.5 km/s Dreadnoughts behind; the first hull is put down on the well edge at
+  7.9 km by t=10, the slow half arrives at 33.5 s. **7 of 10 kept, 36 of 36 defenders destroyed**,
+  the fight running from ~40 s. One warp, not one arrival - the gate releases the body, each hull's
+  speed decides where it lands (M3).
+- **The approach now has a contact leg** (`PlanetScenarioTests.cs`): when the body reaches the well
+  edge (`GravityWellRadius + fleetSpan`, or 120 s fallback), the harness ends the clear-area task at
+  the ring and gives the fleet a second `Fleet.MoveTo` to `planet.Radius + 6000` with
+  `MoveOrder.Aggressive`. The well clips that jump and the last 6 km is sublight, in formation, where
+  the defence ring meets it. New sample fields `engines`, `hasCommand`, `ftl`, `warpRange` (clamped at
+  1e9 so the JSON stays valid - `MaxValue` duration used to abort the write).
+
+## 2026-12-05 - a planet has a well only if something sets one, and a jump is a power budget
+
+- **`GravityWellRadius` is a renderer side effect.** It is `{ get; internal set; }` and is assigned
+  only in `InitializePlanetMesh()` (`SolarSystemBody.cs:356-362`), which the game calls only from the
+  universe screen (`UniverseScreen.cs:462`). A planet built by a unit test therefore has radius **0**:
+  no warp-step clip, no inhibition, nothing for `GravityWellRouter` to route around - every fleet
+  flight in the lab before 2026-12-05 ran with gravity wells effectively switched off. The scenario
+  harness now sets the same formula from `Universe.P.GravityWellRange * (1 + ln(Scale)/1.5)` in
+  `MakePlanet`, and logs it (scale 1 -> 8 000 m).
+- **M2, planet inhibition** (`references/movement/m2-planet-inhibition.md`): the well is an inhibitor
+  through `IdentifyGravityWell` (`SolarSystem.cs:363-381`) and `UpdateHyperspaceInhibited`
+  (`Ship_Warp.cs:141-179`) - 1 s on the rim, and no spooling while inside. `HoldingWellRadius`
+  (`SolarSystem.cs:400-411`) returns 0 in friendly projector range, so "a well" and "the enemy's well"
+  are different things. Measured: Dreadnought/Apollo held at 7 558-7 818 m, Hades not held at 23.9 km.
+- **M3, the jump budget** (`m3-warp-power.md`): one jump reaches
+  `PowerDuration(Warp, PowerCurrent) * MaxFTLSpeed` (`Ship_Warp.cs:240-245`) but the gate only tests
+  10 km (`ShipEngines.cs:71-87`), so a longer leg is flown in hops. Stock numbers: Dreadnought and
+  Apollo unlimited, Hades 2 s = 41.4 km, Blockade buster 1 s = 42.3 km. A 44.5 km leg put the four
+  unlimited hulls at the ring by t=10 and left the six finite ones 30 km back, re-spooling.
+- **The fleet gate refuses a class, not a ship:** `EnginesKnockedOut` is set whenever `Stats.Thrust
+  <= 0` (`Ship_Movement.cs:255-262`), so a hull with no engine modules can never be part of the 0.95
+  surface. The billets are in that state (B1, B3) or under the 10 km range test (B1, B2).
+
+## 2026-12-05 - `references/movement/` is the third register, and the warp end is a clip
+
+- **New resource directory**, same shape as `references/strategies/`: `SCHEMA.md` plus one file per
+  mechanism, `m<N>-<slug>.md` (mechanism / status / topic, then engine, trigger, design, evidence,
+  open). The skill's `references/strategies/` paragraph now points at it (SKILL.md:2291).
+- **M1 is the warp end** (`references/movement/m1-warp-end.md`): a warp step is clipped where it
+  crosses either a gravity well entry (`SolarSystem.GravityWellEntry`) or the AI's own exit circle
+  (`ShipAI.WarpExitPos/Radius`), whichever is nearer, and the ship is put down at the crossing
+  (`Ship_Warp.cs:93-115`). A well clip also inhibits warp for 1 s; the ship drops to `MoveState.
+  Sublight` with its own `MaxSTLSpeed`, and the stop margin is `3200 + MaxSTLSpeed*3`.
+- **The fleet gate is 95 % of surface** (`ShipGroup.cs:581`, `Fleet.cs:3304`), and a hull already
+  within 1,000 m of its slot reports ready so the rest can go (`ShipEngines.cs:100-158`) - that is
+  how half a fleet can jump and half crawl. Inhibition: global event 5 s, unfriendly well 1 s, enemy
+  inhibitor 5 s. A friendly projector range cancels the well entirely (`SolarSystem.cs:405-411`).
+- **Copied to the published mirror**: `~/Code/stardrive-ship-lab/skill/references/movement/`.
+
 ## 2026-12-03 — mod resources are a directory with a schema, one file per cluster
 
 - **Schema.** `references/mods/SCHEMA.md`: one directory per mod, `<mod>/00-index.md` (the only entry
@@ -18,6 +186,14 @@ Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarD
 - **Four laws stay in the skill** (unchanged): per-shot weapon power against a zero `PowerDraw`; the
   pooled ordnance budget; `ModName` as spawn filter with `UseVanillaShips` deciding what loads; and
   scoring the damage exchange when hulls are mismatched.
+- **The mod is checked per call, not remembered.** Core §10b opens with the check: `ls <game>/Mods`,
+  then `grep -A9 '^  Mod:' <mod>/Globals.yaml` for `Name:` and `UseVanilla*`, then
+  `grep -i '^ActiveMod' ~/.config/StarDrive/StarDrive.user.config` (`GlobalStats.SaveActiveMod`
+  writes `Mods/<folder>/`; empty = vanilla). Pristine checkout: `Mods/` = `ExampleMod` only -> vanilla,
+  no directory. STSA install `stardrives/stardrive1`: `Star Trek`, `UseVanillaShips/Techs: false`.
+  Each index opens with the same `**Loads when:**` line, so the folder and the directory it routes to
+  can be compared in one look. The site build copies `references/mods/` whole to
+  `skill/references/mods/` and links each `*/00-index.md` from the page header.
 
 ## 2026-12-03 — one freighter per station is the whole shortfall lever (published)
 
