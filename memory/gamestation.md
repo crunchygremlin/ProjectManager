@@ -129,3 +129,37 @@ while True:
 
 Input nodes on this machine: `event4` (interface 1.0, mouse motion + BTN_LEFT/RIGHT),
 `event6` (1.1, vendor reports), `event7` (1.2, keyboard — delivers remapped F22/F23/F24).
+
+## 2026-12-06 — tilt wheel acts as left click in War Thunder (cause found, no fix applied)
+
+**Symptom.** Both tilt-wheel directions register as a left click, in War Thunder only.
+
+**Measured** (`/tmp/razer-tilt.log`, raw `hidraw4`/`hidraw5` plus `event4/6/7`, 11:48–12:11):
+the tilt emits *only* vendor reports on interface 1.1 (`hidraw4`) —
+`05 56 04` … `05 56 02` … `05 56 03`, 28 of them — and the kernel turns none of them
+into an input event (the three evdev lines in the same window are the deliberate
+BTN_LEFT clicks from the test). So libinput, KWin and gamescope never see the tilt at all.
+
+**Why War Thunder still sees a click.** It is not Wine: Steam launches the *native*
+Linux client `linux64/aces` (Dagor engine) inside gamescope
+(`~/.local/share/Steam/logs/console-linux.txt` around 11:34:14, `pApplicationName:
+WarThunder`, `Executable name: aces`). That binary carries its own raw-HID reader —
+strings `hidraw`, `/dev/%s`, `/sys/class/input/%s/device/device/hidraw` and
+`[INPUT@%s] skip %04X:%04X '%s': hid_dspad_pc reads it over hidraw` — so it opens the
+hidraw node itself and parses the raw report, where report id `0x05` is apparently
+read as a button. The empty `compatdata/236390` on `/mnt/fire` is a Proton leftover,
+not the runtime.
+
+hidraw node to interface map: `hidraw3` = 1.0 (`event4`), `hidraw4` = 1.1 (`event6`),
+`hidraw5` = 1.2 (`event7`), `hidraw6` = a further Razer interface.
+
+**Fixes, best first**
+1. *At the mouse* — in Razer Synapse (Web), set Tilt Left / Tilt Right to Unassigned
+   (or to a key that is not bound in the game). The mouse then sends nothing on tilt,
+   so no app can misread it, and War Thunder keeps its raw mouse input.
+2. *At the game* — `~/.config/WarThunder/Saves/13027445/production/machine.blk` (and the
+   `Saves/last/...` copy, separate inode) has `debug{ enableRawInput:b=yes }` at line 787.
+   Setting `b=no` may make `aces` fall back to ordinary pointer events — untested, and
+   it costs raw mouse input in a shooter. Back up the file; the game rewrites it.
+3. Not viable: hiding the hidraw nodes. `hidraw4` is the control interface OpenRazer
+   uses for lighting/DPI, so permissions cannot separate the game from the daemon.
