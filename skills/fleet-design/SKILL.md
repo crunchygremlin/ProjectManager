@@ -538,14 +538,19 @@ Four scripts work off it, and each answers one question:
   and stance each design read at sample 0 and held.
 * `build_human_billet.py` - writes the billets from the `FULL` prototypes, each stripped to
   an armour budget (`BUDGET`), the flank stance (`FLANK_STANCE`) and the anvil's gun swap.
-* `fleet_view.py` - every arm/seed on disk into one self-contained page,
-  `~/Code/stardrive-ship-lab/fleet.html` (published; `--arms`/`--seeds` to narrow, `--step` for scrub
-  resolution). Our fleet is real geometry: `escorts` carries x/y per hull per second, and the planet
-  centre is a least-squares fit of each hull's `distance` (~8 m residual). Flanks are read back from
-  `attackFleetSamples[i].ships[].flank`, with the four numbers that fired printed beside each hull.
-  The enemy carries no x/y - head count, deaths and hp are exact, its positions are rings at true
-  range. **A new arm is a line in `ARMS` (tag, label, seconds) before it can be seen on the page**,
-  and the page is the fastest read of a warp or formation claim before a fight is spent on it.
+* `fleet_view.py` (in this skill's `scripts/`) - every arm/seed on disk into one self-contained
+  page, `~/Code/stardrive-ship-lab/fleet.html` (published; `--arms`/`--seeds` to narrow, `--step` for
+  scrub resolution, `--data` or `FLEET_LAB_DATA` for a lab other than
+  `/mnt/fire/StarDrive/combat-data/fleet-lab/data`). Our fleet is real geometry: `escorts` carries
+  x/y per hull per second, and the planet centre is a least-squares fit of each hull's `distance`
+  (~8 m residual). Flanks are read back from `attackFleetSamples[i].ships[].flank`, with the four
+  numbers that fired printed beside each hull. The enemy carries no x/y - head count, deaths and hp
+  are exact, its positions are rings at true range. **A new arm is a line in `ARMS` (tag, label,
+  seconds) before it can be seen on the page**, and the page is the fastest read of a warp or
+  formation claim before a fight is spent on it. Read the numbers as: the side panel is live at the
+  scrubbed second; `What each arm did` pools one arm's own flights and nothing else (kept % with the
+  seed spread); and the page opens on the newest log's date, every older flight labelled `pre-fix`
+  and one click away under `all dates` - so an old arm is never read as the baseline for a change.
 
 A fleet row is read as **fleet hulls kept**, **attacker hulls kept**, **fleet hp** and
 **attacker kills**. The four ways it lies:

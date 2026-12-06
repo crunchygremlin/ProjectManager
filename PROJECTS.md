@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-06 03:33 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-06 03:45 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
 | `~/Code/STSA-Ship` | main | 2026-12-04 | 11 | 94 | 2026-12-04 20:25 tools/orbital-line.py |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-06 | 1 | 1 | 2026-12-06 03:33 fleet.html |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-06 | 1 | 1 | 2026-12-06 03:45 fleet.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-06 | 21 | 647 | 2026-12-06 03:32 combat-data/fleet-lab/fleet_view.py |
+| `/mnt/fire/StarDrive` | main | 2026-12-06 | 21 | 647 | 2026-12-06 03:23 Ship_Game/Fleets/Fleet.cs |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -128,7 +128,7 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/stardrive-ship-lab
 
-- 2026-12-06 03:33  fleet.html
+- 2026-12-06 03:45  fleet.html
 - 2026-12-03 22:05  __pycache__
 
 ### ~/Code/era-explorer

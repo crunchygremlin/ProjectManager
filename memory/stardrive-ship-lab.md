@@ -21,6 +21,12 @@
   (`fb_pace60b`) still splits, B1p 21,701 and B3w 19,284 against the screens' 10,914, because
   `GetFormationSpeedFor` doubles a cap last set in `MoveTo`. With it (`fb_pace60c`) all ten run at
   10,809-10,993. Skill row F63.
+- **The visualizer lives in the skill now**: `skills/fleet-design/scripts/fleet_view.py`, reading the
+  lab's data by default (`--data`/`FLEET_LAB_DATA` to point elsewhere). It opened on arm 0 and pooled
+  57 flights from three eras, so a change could not be read; it now opens on the newest log's date,
+  shows a live `At this second` block (ours alive, enemies alive, killed so far, hp) and a
+  `What each arm did` table per arm with the seed spread. Every flight carries its log date and
+  anything before `2026-12-06` is tagged `pre-fix`, still on disk, one click away under `all dates`.
 - **The page carries the pace arms** (`fleet_view.py` ARMS: `fb_pace60`, `fb_pace60b`,
   `fb_pace60c`, labels "Pace: ..."), `fleet.html` rebuilt to 57 flights. It also settles the
   contact question below: the pace arms do fight to 900 s - 7-8 of 10 kept and 30-36 of 36
