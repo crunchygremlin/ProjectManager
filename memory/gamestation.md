@@ -139,6 +139,8 @@ the tilt emits *only* vendor reports on interface 1.1 (`hidraw4`) —
 `05 56 04` … `05 56 02` … `05 56 03`, 28 of them — and the kernel turns none of them
 into an input event (the three evdev lines in the same window are the deliberate
 BTN_LEFT clicks from the test). So libinput, KWin and gamescope never see the tilt at all.
+*(Superseded — the re-measurement at the end of this section, with Turbo on, shows the
+Tilt does emit `REL_HWHEEL`; the zero-kernel-event capture caught a Turbo-off state.)*
 
 **Why War Thunder still sees a click.** It is not Wine: Steam launches the *native*
 Linux client `linux64/aces` (Dagor engine) inside gamescope
@@ -201,3 +203,25 @@ cannot both scroll and stay invisible to `aces`. The two coherent setups left:
   rewrites them on exit, so edit with the game closed and check the value after a launch.
 - **Turbo off** and live with `Shift+wheel` for side-scroll (user has verified it works
   in Firefox), leaving War Thunder untouched.
+
+**Re-measured 2026-12-06 12:45–12:50 with Turbo on** (`/tmp/razer-wheel2.log`: `hidraw3`,
+`hidraw4`, `event4`, `event6`, aggregated to distinct reports so motion cannot bury the
+signal). Three findings, and they change the picture:
+
+- The tilt **does** reach the kernel: `event4` carried `REL_HWHEEL=-1` ×9 and
+  `REL_HWHEEL=+1` ×11 within the test window. Tilt left/right is an ordinary horizontal
+  scroll axis to libinput, KWin and the browser. The earlier "no kernel events" capture
+  was the Turbo-off state the user has since identified.
+- The vertical wheel never produces a `05 56` report — only `REL_WHEEL` — while the tilt
+  always puts `05 56 02`, `05 56 03` or `05 56 04` on `hidraw4`. The device *does*
+  distinguish tilt from vertical scroll at the byte level.
+- So "recording a macro on tilt registers as scroll up" is Synapse Web's own decoding of
+  the `0x05` report (WebHID), not a device mix-up, and the War Thunder click is `aces`
+  decoding the same report. Neither is a firmware defect.
+
+**Firmware will not fix it.** The bytes already differ per direction, so there is nothing
+for a firmware to disambiguate; what mislabels the tilt is Razer's decoder and Dagor's
+parser. The only image available is 1.04.00 (device reports 1.02.00), a .NET DFU tool with
+no readable changelog, and no Linux recovery path if a flash fails. Not worth the brick
+risk for a macro-recorder label. Practical cost: a macro cannot be recorded on the tilt;
+put it on a side button, or map the tilt to a key while recording.
