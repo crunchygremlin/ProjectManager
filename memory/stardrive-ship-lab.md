@@ -23,12 +23,21 @@
   10,809-10,993. Skill row F63.
 - **The visualizer lives in the skill now**: `skills/fleet-design/scripts/fleet_view.py`, reading the
   lab's data by default (`--data`/`FLEET_LAB_DATA` to point elsewhere). It opened on arm 0 and pooled
-  57 flights from three eras, so a change could not be read; it now opens on the newest log's date,
+  57 flights from three eras, so a change could not be read; it now opens on the newest flight and
   shows a live `At this second` block (ours alive, enemies alive, killed so far, hp) and a
-  `What each arm did` table per arm with the seed spread. Every flight carries its log date and
-  anything before `2026-12-06` is tagged `pre-fix`, still on disk, one click away under `all dates`.
+  `What each arm did` table per arm with the seed spread.
+- **The page builds current-fleet flights only** (`WARP_FIX = "2026-12-06 03:17"`, the first
+  compliant-hull flight): five flights, three arms, 0.63 MB, 2.4 s to build, against 57 flights /
+  4.42 MB / ~15 s before. The pre-fix logs stay in `data/` and their arms stay in `ARMS` as corpus for
+  the neural-net work; the builder skips them on the log's mtime *before* parsing, so they are never
+  rendered and the page has no date picker at all. Published (`fleet.html`, site repo `3bc0bcb` +
+  the follow-up that dropped the old data).
+- **The pace probes are registered, not shown**: `fb_warppace`, `fb_warppace2` (player order, 3 seeds)
+  and `fb_warpai` (1 seed), `fb_warpai2` (3 seeds) - all ten old hulls, 60 km, 03:04-03:11. The first
+  of each pair splits (B1 flagship ~47,000 m/s at t=8 against 5-9 km/s for the rest); the `…2` runs
+  hold the whole body at one pace (4,743 player, 8,840 AI). Neither pace clears the 10 km/s gate.
 - **The page carries the pace arms** (`fleet_view.py` ARMS: `fb_pace60`, `fb_pace60b`,
-  `fb_pace60c`, labels "Pace: ..."), `fleet.html` rebuilt to 57 flights. It also settles the
+  `fb_pace60c`, labels "Pace: ..."), the only flights it builds. It also settles the
   contact question below: the pace arms do fight to 900 s - 7-8 of 10 kept and 30-36 of 36
   defenders killed at 3 seeds. What vanishes at contact is the AI fleet's *membership*, so
   `attackFleetSamples` stops carrying ships and the flank labels go with it; `escorts`

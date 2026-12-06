@@ -549,8 +549,11 @@ Four scripts work off it, and each answers one question:
   seconds) before it can be seen on the page**, and the page is the fastest read of a warp or
   formation claim before a fight is spent on it. Read the numbers as: the side panel is live at the
   scrubbed second; `What each arm did` pools one arm's own flights and nothing else (kept % with the
-  seed spread); and the page opens on the newest log's date, every older flight labelled `pre-fix`
-  and one click away under `all dates` - so an old arm is never read as the baseline for a change.
+  seed spread); and the builder only writes flights from `WARP_FIX` (`2026-12-06 03:17`, the first
+  compliant-hull flight) on. Pre-fix arms stay in `ARMS` and their logs stay in `data/` as corpus for
+  the neural-net work, but they are never rendered - so an old arm cannot be read as the baseline for
+  a change. Skip happens on the log's mtime before parsing, so the build is ~2 s and ~0.6 MB, not
+  15 s and 4.4 MB.
 
 A fleet row is read as **fleet hulls kept**, **attacker hulls kept**, **fleet hp** and
 **attacker kills**. The four ways it lies:

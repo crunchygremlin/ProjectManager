@@ -40,10 +40,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAB_DATA = "/mnt/fire/StarDrive/combat-data/fleet-lab/data"
 DATA = os.environ.get("FLEET_LAB_DATA") or (
     os.path.join(HERE, "data") if os.path.isdir(os.path.join(HERE, "data")) else LAB_DATA)
-# Flights logged before this date flew the 1,500 m/s billets (outside the fleet's warp cap) and the
-# earlier scenario defects, so they are marked and are not a baseline for anything flown after it.
-WARP_FIX = "2026-12-06"
+# Flights logged before this point flew the 1,500 m/s billets (outside the fleet's warp cap) and the
+# earlier scenario defects. Their logs stay in data/ and their arms stay registered below, because
+# they are a training corpus for the neural-net work, but the page builds none of them: it shows only
+# what the compliant fleet and the current code produced (first compliant-hull flight: 03:17).
+WARP_FIX = "2026-12-06 03:17"
 FLANKS = ["screen", "center", "left", "right", "rear"]
+# The register keeps the pre-fix arms so their data dirs stay named; the builder drops their flights.
 ARMS = [
     ("fb_hum_billet", "Billets", 180),
     ("fb_hum_stock", "Stock", 180),
@@ -61,6 +64,12 @@ ARMS = [
     ("fb_mirrorloose", "Mirror: same hulls, loose enemy", 900),
     ("fb_flankq", "Armoured wings (B4q)", 900),
     ("fb_wingarty", "Armoured wings, no GuardMode enemy", 900),
+    # Pace probes on the old hulls. Registered so the corpus keeps names for its data dirs; the
+    # builder skips them because they are all before WARP_FIX, so they never render on the page.
+    ("fb_warppace", "Probe: old hulls, player (split)", 900),
+    ("fb_warppace2", "Probe: old hulls, player (single pace)", 900),
+    ("fb_warpai", "Probe: old hulls, AI (split)", 900),
+    ("fb_warpai2", "Probe: old hulls, AI (single pace)", 900),
     ("fb_pace60", "Pace: original hulls, 60 km", 900),
     ("fb_pace60b", "Pace: compliant hulls, stale cap", 900),
     ("fb_pace60c", "Pace: compliant hulls, live cap", 900),
@@ -312,16 +321,13 @@ BODY = """
 <p class="lede">Two fleets, one planet, 900 seconds: scrub the fight and read where the sort put each
 hull. Our fleet is drawn from its own world coordinates; the enemy is drawn on a ring at its true
 range because the flight log records no bearing for it. The page opens on the newest flight and
-shows only logs from that date on &mdash; the older flights stay on disk and are one click away.</p>
+shows only flights the current fleet flew &mdash; the logs from before the warp fix stay on disk for
+the training corpus and are not built into this page.</p>
 <div class="facts" id="facts"></div>
 </div>
 <div class="shell"><main>
 
 <div class="ctl">
-  <div class="row"><span class="lbl">since</span>
-    <input id="since" type="date">
-    <button class="btn" id="alldates">all dates</button>
-    <span id="dateinfo" class="note"></span></div>
   <div class="row"><span class="lbl">arm</span><span id="arms"></span></div>
   <div class="row"><span class="lbl">seed</span><span id="seeds"></span></div>
   <div class="row"><span class="lbl">time</span>
@@ -349,7 +355,7 @@ Kept is hulls alive at the end over hulls sent, with the spread across seeds in 
 <h2>Who went where</h2>
 <div id="roster"></div>
 
-<h2>Every flight in the date range</h2>
+<h2>Every flight</h2>
 <div id="flights"></div>
 
 <h2>What this page can and cannot show</h2>
@@ -392,7 +398,6 @@ to left/right by list order. The screen is shot first because the formation puts
 
 JS = r"""
 const DATA = /*__DATA__*/;
-const WARP_FIX = DATA.warpFix || '2026-12-06';
 const COLOUR = {screen:'#4ea1ff', center:'#ffd479', left:'#8ad06a', right:'#ff7a5c', rear:'#b58cff'};
 const ORDER = ['screen','center','left','right','rear'];
 const LETTER = { 'FB B1 Flagship':'B1', 'FB B2 Battery':'B2', 'FB B3 Screen':'B3', 'FB B3p Plasma Screen':'B3p', 'FB B4 Flanker':'B4', 'FB B4p Flanker':'B4p', 'FB B4q Flanker':'B4q', 'FB G1 Generalist':'G1' };
@@ -401,20 +406,10 @@ const FLANK_TAG = { screen:'s', center:'c', left:'L', right:'R', rear:'r' };
 const tag = h => (FLANK_TAG[h.flank] || '-') + (LETTER[h.design] || h.design.replace('FB ', '').replace(/ .*/, ''));
 const $ = s => document.querySelector(s);
 let flights = DATA.flights, sel = 0, frame = 0, playing = false, zoomKm = 0, last = 0;
-// The pre-fix flights are kept (they are training data for later) but they are not a baseline: the
-// page opens on the newest log's date and pools nothing older. "all dates" brings them back.
-const NEWEST = flights.reduce((a, f, i) => ((f.when || '') > (flights[a].when || '') ? i : a), 0);
-let since = (flights[NEWEST].when || '').slice(0, 10);
-sel = NEWEST;
-const pool = () => flights.map((f, i) => ({ f, i }))
-  .filter(o => !since || (o.f.when || '').slice(0, 10) >= since);
-const poolArms = () => { const s = new Set(pool().map(o => o.f.arm)); return DATA.arms.filter(a => s.has(a.tag)); };
-function clampSel() {
-  const p = pool();
-  if (!p.length) return false;
-  if (!p.some(o => o.i === sel)) { sel = p[p.length - 1].i; frame = Math.min(frame, flight().frames - 1); }
-  return true;
-}
+// Every flight in DATA is current-fleet: the builder drops logs older than the warp fix, so there is
+// no date filter here and nothing is pooled or hidden. The page opens on the newest flight.
+sel = flights.reduce((a, f, i) => ((f.when || '') > (flights[a].when || '') ? i : a), 0);
+const pool = () => flights.map((f, i) => ({ f, i }));
 
 function dec(b64) {
   const s = atob(b64), a = new Int16Array(s.length >> 1);
@@ -443,11 +438,8 @@ function chips(host, items, active, pick) {
 }
 
 function renderControls() {
-  const f = flight(), arms = poolArms(), here = pool().filter(o => o.f.arm === f.arm);
+  const f = flight(), arms = DATA.arms, here = pool().filter(o => o.f.arm === f.arm);
   const seeds = here.map(o => o.f.seed);
-  $('#since').value = since || '';
-  $('#dateinfo').textContent = `${pool().length} of ${flights.length} flights` +
-    (since ? ' since ' + since : ' (all dates)');
   chips($('#arms'), arms.map(a => a.label + ' <b>' + a.seconds + 's</b>'),
         arms.findIndex(a => a.tag === f.arm), i => {
     const o = pool().find(o => o.f.arm === arms[i].tag);
@@ -622,17 +614,15 @@ function roster() {
 
 function flightsTable() {
   const shown = pool();
-  let h = `<p class="note">${shown.length} of ${flights.length} flights on disk` +
-          `${since ? ' flown on or after ' + since : ''}` +
-          `${shown.length < flights.length ? ' &mdash; the rest are kept in <code>data/</code> and are one click away with &ldquo;all dates&rdquo;' : ''}.</p>` +
+  let h = `<p class="note">${shown.length} flights, all flown by the current fleet. The pre-fix logs ` +
+          `stay in <code>data/</code> as training data and are not built into this page.</p>` +
           '<table><tr><th>arm</th><th>flown</th><th class="num">seed</th><th class="num">kept</th>' +
           '<th class="num">kills</th><th class="num">hp</th><th class="num">last combat</th>' +
           '<th>flanks sent</th><th>B3 carried</th></tr>';
   for (const o of shown) {
     const f = o.f, s = f.sum, fl = ORDER.map(k => s.flanks[k]).join('/');
     const b3 = s.b3 ? (s.b3.cells + ' cells, ' + (s.b3.armor/1e6).toFixed(2) + 'M') : '&ndash;';
-    const pre = (f.when || '').slice(0, 10) < WARP_FIX ? ' <span class="tag">pre-fix</span>' : '';
-    h += `<tr><td><a href="#" data-i="${o.i}">${f.arm}</a>${pre}</td>` +
+    h += `<tr><td><a href="#" data-i="${o.i}">${f.arm}</a></td>` +
          `<td class="note">${(f.when || '').slice(0, 16)}</td><td class="num">${f.seed}</td>` +
          `<td class="num">${s.kept}/${s.sent}</td><td class="num">${s.kills}</td>` +
          `<td class="num">${s.hp}</td><td class="num">${s.ourCombat == null ? 'still fighting' : Math.round(s.ourCombat) + ' s'}</td>` +
@@ -680,12 +670,12 @@ function nowStats() {
 function armSummary() {
   const by = {};
   for (const o of pool()) (by[o.f.arm] = by[o.f.arm] || []).push(o.f);
-  if (!Object.keys(by).length) { $('#armsum').innerHTML = '<p class="note">No flight in this date range.</p>'; return; }
+  if (!Object.keys(by).length) { $('#armsum').innerHTML = '<p class="note">No flight.</p>'; return; }
   const mean = a => a.reduce((x, y) => x + y, 0) / a.length;
   const rng = a => a.length > 1
     ? `<span class="note"> (${Math.min(...a).toFixed(0)}&ndash;${Math.max(...a).toFixed(0)})</span>` : '';
   let h = '<table><tr><th>arm</th><th class="num">flights</th><th>flown</th>' +
-          '<th class="num">kept</th><th class="num">killed</th><th class="num">hp end</th><th></th></tr>';
+          '<th class="num">kept</th><th class="num">killed</th><th class="num">hp end</th></tr>';
   const order = DATA.arms.map(a => a.tag).filter(t => by[t]);
   const rest = Object.keys(by).filter(t => order.indexOf(t) < 0);
   for (const arm of order.concat(rest)) {
@@ -694,13 +684,11 @@ function armSummary() {
     const kills = g.map(f => f.sum.kills);
     const hp = g.map(f => f.sum.hp);
     const when = g.map(f => f.when || '').sort()[0];
-    const pre = when.slice(0, 10) < WARP_FIX;
     h += `<tr><td><a href="#" data-arm="${arm}">${arm}</a> <span class="note">${g[0].label || ''}</span></td>` +
          `<td class="num">${g.length}</td><td class="note">${when.slice(0, 10)}</td>` +
          `<td class="num">${mean(kept).toFixed(0)} %${rng(kept)}</td>` +
          `<td class="num">${mean(kills).toFixed(1)}${rng(kills)}</td>` +
-         `<td class="num">${mean(hp).toFixed(1)}</td>` +
-         `<td>${pre ? '<span class="tag">pre-fix</span>' : ''}</td></tr>`;
+         `<td class="num">${mean(hp).toFixed(1)}</td></tr>`;
   }
   h += '</table>';
   $('#armsum').innerHTML = h;
@@ -753,8 +741,6 @@ $('#play').onclick = () => {
   last = 0; requestAnimationFrame(tick);
 };
 $('#scrub').oninput = e => { frame = +e.target.value; drawFrame(); };
-$('#since').onchange = e => { since = e.target.value || ''; if (clampSel()) draw(); else renderControls(); };
-$('#alldates').onclick = () => { since = ''; if (clampSel()) draw(); else renderControls(); };
 $('#zoom').oninput = e => {
   const v = +e.target.value;
   zoomKm = v >= 40 ? 0 : v;
@@ -837,19 +823,32 @@ def main():
     for tag, label, seconds in ARMS:
         if tag not in a.arms:
             continue
-        arms.append({"tag": tag, "label": label, "seconds": seconds})
+        built = []
         for seed in seeds:
+            # The page shows the current fleet only. A pre-fix log stays on disk (and stays
+            # registered in ARMS) as corpus for the neural-net work; it is never rendered, and it is
+            # skipped on its timestamp so no pre-fix file is parsed at all.
+            path = newest(tag, seed)
+            if not path:
+                continue
+            flown = time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(path)))
+            if flown < WARP_FIX:
+                print(f"  {tag} {seed}: skipped, flown {flown} (before {WARP_FIX})")
+                continue
             f = build(tag, seed, a.step, a.enemy_step)
             if not f:
                 continue
             f["label"] = label
-            flights.append(f)
+            built.append(f)
             print(f"  {tag} {seed}: {f['sum']['kept']}/{f['sum']['sent']} kept, "
                   f"{f['sum']['kills']} killed, {len(f['ours'])} ours, {len(f['theirs'])} enemy")
+        if built:
+            arms.append({"tag": tag, "label": label, "seconds": seconds})
+            flights.extend(built)
     if not flights:
         raise SystemExit("no flights found")
     # start on the newest flight, scrubbed to the first shot-free second
-    data = {"arms": arms, "flights": flights, "startFrame": 0, "warpFix": WARP_FIX}
+    data = {"arms": arms, "flights": flights, "startFrame": 0}
     html = page(data)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     open(a.out, "w", encoding="utf-8").write(html)
