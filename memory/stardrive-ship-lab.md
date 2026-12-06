@@ -21,9 +21,14 @@
   (`fb_pace60b`) still splits, B1p 21,701 and B3w 19,284 against the screens' 10,914, because
   `GetFormationSpeedFor` doubles a cap last set in `MoveTo`. With it (`fb_pace60c`) all ten run at
   10,809-10,993. Skill row F63.
+- **The page carries the pace arms** (`fleet_view.py` ARMS: `fb_pace60`, `fb_pace60b`,
+  `fb_pace60c`, labels "Pace: ..."), `fleet.html` rebuilt to 57 flights. It also settles the
+  contact question below: the pace arms do fight to 900 s - 7-8 of 10 kept and 30-36 of 36
+  defenders killed at 3 seeds. What vanishes at contact is the AI fleet's *membership*, so
+  `attackFleetSamples` stops carrying ships and the flank labels go with it; `escorts`
+  (`alive`) and `defenderSamples` still give kept and kills.
 - Still open: B1p drops out of warp at t=8 (22.9 km, Sublight) while the screens land, so the
-  flagship is the straggler now; and the AI fleet is disbanded by its task at contact, so a
-  fixed-pace fight comparison needs the contact leg re-cut for an AI-owned fleet.
+  flagship is the straggler now; a fixed-pace comparison against the stock control is not flown.
 
 ## 2026-12-06 (the stance enum has no `Broadside`; `BroadsideLeft` is the flank signal)
 

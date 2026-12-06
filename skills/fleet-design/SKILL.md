@@ -523,7 +523,7 @@ The instrument is `UnitTests/Planets/PlanetScenarioTests.cs` driven by
 the battle position (`Grid`, and the fight is not translation-invariant). The knobs are
 indexed at the top of this file.
 
-Three scripts read it, and each answers one question:
+Four scripts work off it, and each answers one question:
 
 * `flank_losses.py` - a flown arm, split by flank and by side: hulls sent, lost, survival %, the
   median first loss, and the enemy hulls each flank lost. Reads `attackFleetSamples` (a dead hull
@@ -538,6 +538,14 @@ Three scripts read it, and each answers one question:
   and stance each design read at sample 0 and held.
 * `build_human_billet.py` - writes the billets from the `FULL` prototypes, each stripped to
   an armour budget (`BUDGET`), the flank stance (`FLANK_STANCE`) and the anvil's gun swap.
+* `fleet_view.py` - every arm/seed on disk into one self-contained page,
+  `~/Code/stardrive-ship-lab/fleet.html` (published; `--arms`/`--seeds` to narrow, `--step` for scrub
+  resolution). Our fleet is real geometry: `escorts` carries x/y per hull per second, and the planet
+  centre is a least-squares fit of each hull's `distance` (~8 m residual). Flanks are read back from
+  `attackFleetSamples[i].ships[].flank`, with the four numbers that fired printed beside each hull.
+  The enemy carries no x/y - head count, deaths and hp are exact, its positions are rings at true
+  range. **A new arm is a line in `ARMS` (tag, label, seconds) before it can be seen on the page**,
+  and the page is the fastest read of a warp or formation claim before a fight is spent on it.
 
 A fleet row is read as **fleet hulls kept**, **attacker hulls kept**, **fleet hp** and
 **attacker kills**. The four ways it lies:
