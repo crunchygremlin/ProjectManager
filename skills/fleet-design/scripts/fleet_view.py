@@ -87,6 +87,14 @@ ARMS = [
     ("fb_evo2", "Three batteries + cheap wall (B3x)", 900),
     ("fb_evo3", "Evolved ten: 8 km wall + magazine (B2q)", 900),
     ("fb_evo4", "Three B2q + cheap wall", 900),
+    # 2026-12-06, the second pass: the retreat rule. evo5/evo8 are the evo3 hulls with only the
+    # `.design` ShipCategory header changed (Kamikaze / Reckless); evo6/evo7 swap the batteries for
+    # the self-manufacturing B2s; evo9 is the winning generalist with its empty cells closed.
+    ("fb_evo5", "All Kamikaze: hold the line", 900),
+    ("fb_evo6", "B2s: 3 fabricators, 1,718 rounds", 900),
+    ("fb_evo7", "B2s + Kamikaze", 900),
+    ("fb_evo8", "All Reckless: retreat at 0.75", 900),
+    ("fb_evo9", "G4: generalist with cells closed", 900),
 ]
 
 

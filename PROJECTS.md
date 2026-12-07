@@ -1,16 +1,16 @@
 # Projects
 
-Generated 2026-12-06 23:14 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-06 23:48 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
 | `~/Code/STSA-Ship` | main | 2026-12-04 | 11 | 94 | 2026-12-04 20:25 tools/orbital-line.py |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-06 | 1 | 0 | 2026-12-06 23:12 fleet.html |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-06 | 1 | 0 | 2026-12-06 23:47 fleet.html |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-06-20 16:04 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-06 | 21 | 652 | 2026-12-06 23:11 combat-data/fleet-lab/data/fb_evo4/12345/planet-fb_evo4-12345-20261207-071107.json |
+| `/mnt/fire/StarDrive` | main | 2026-12-06 | 21 | 663 | 2026-12-06 23:47 game/Content/ShipDesigns/Prototypes/FB G4 Generalist.design |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -128,7 +128,7 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/stardrive-ship-lab
 
-- 2026-12-06 23:12  fleet.html
+- 2026-12-06 23:47  fleet.html
 
 ### ~/Code/era-explorer
 
@@ -191,25 +191,36 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-06 23:08  game/Content/ShipDesigns/Prototypes/FB B2q Battery.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB G3 Generalist.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB G2 Generalist.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB G1 Generalist.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B4t Flanker.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B4s Flanker.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B4r Flanker.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B4q Flanker.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B4p Flanker.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B4 Flanker.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B4c Flanker.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B4b Flanker.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B3x Screen.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B3v Screen.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B3 Screen.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B3q Plasma Screen.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B3p Plasma Screen.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B2 Battery.design
-- 2026-12-06 23:05  game/Content/ShipDesigns/Prototypes/FB B1 Flagship.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB G4 Generalist.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB G3 Generalist.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB G2 Generalist.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB G1 Generalist.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B4t Flanker.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B4s Flanker.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B4r Flanker.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B4q Flanker.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B4pR Flanker.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B4pK Flanker.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B4p Flanker.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B4 Flanker.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B4c Flanker.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B4b Flanker.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B3x Screen.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B3v Screen.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B3vR Screen.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B3vK Screen.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B3 Screen.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B3q Plasma Screen.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B3p Plasma Screen.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B2sK Battery.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B2s Battery.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B2qR Battery.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B2qK Battery.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B2q Battery.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B2 Battery.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B1pR Flagship.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B1pK Flagship.design
+- 2026-12-06 23:47  game/Content/ShipDesigns/Prototypes/FB B1 Flagship.design
 - 2026-12-06 14:47  game/StarDrive
 - 2026-12-06 03:08  UnitTests/Planets/PlanetScenarioTests.cs
 - 2026-12-03 23:17  game/Content/ShipDesigns/Prototypes/LLM E1 Gunline.design

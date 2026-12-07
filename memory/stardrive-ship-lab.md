@@ -1,5 +1,42 @@
 # ship lab
 
+## 2026-12-06 (second evolution pass: the losses are retreats, and the generalist wins at 7 seeds)
+
+- **The loss is a retreat, not a defeat.** Per-hull read of `fb_evo3`: the only hull lost in seed 777 leaves
+  the line at ~87 s and dies at **t=142 s in `state=Resupply`**, 9,017 m out, 0.63 hull, **8,272 of 8,410
+  rounds still aboard**. Cause: `ShipResupply.Resupply()` tests health **before** ordnance -
+  `InternalSlotsHealthPercent < DamageThreshold(category)` = 0.85 for an Unclassified design
+  (`ShipResupply.cs:153-161`) - and with no supply source the hull flies to a planet and never returns.
+- **The last enemy is a retreat too.** In seed 12345 the survivor is an `FB B2 Battery` that left at **t=151
+  with health 1.0**, sat at 92 km, returned at t≈571 and left again: it ran out of ammo and nothing can
+  chase it. Five of our ten are in `Resupply` from t=150 in that seed, three of them screens carrying
+  6,248-8,271 rounds.
+- **`ShipCategory` is a `.design` header field and the retreat knob** (`ShipDesign_WriterParser.cs:205`,
+  `ShipResupply.cs:77-95`): Reckless 0.75, Kamikaze 0.50. At 7 seeds: Unclassified 66 kills / 10,648 to
+  replace; Reckless 57 / 9,296; Kamikaze 63 / **16,801**. Both lose. The 3-seed trio read Kamikaze as
+  perfect (10/10/10 kept, 0 replace) and the extra four seeds reversed it - the clearest seed-arithmetic
+  warning in the file.
+- **A self-manufacturing battery is a trap.** `InsufficientOrdnanceProduction` needs
+  `(OrdnanceMax-cur)/OrdAddedPerSecond <= 75`, so three `LargeFabricator` (8/s, 4x4, 120) support 1,800
+  rounds. `FB B2s` (6,948 -> 1,718 rounds, 24/s) keeps the batteries in the line and reaches 30/30 kills in
+  the trio - but the 50 lockers it removes are 105,000 hp of internal slots, and it loses a hull every seed.
+  The magazine **is** the battery's structure (F50).
+- **At equal production over 7 seeds the one-design generalist wins both columns**: `FB G3` x10 keeps 68/70,
+  kills **70/70**, replaces **6,080**; the best role fleet (`fb_evo3`) keeps 68, kills 66, replaces 10,648.
+  Own+replace: G3 36,480, evo8 39,737, evo3 41,089, evo9 42,434, evo5 47,242. The previous pass's 3-seed
+  "12 % cheaper to replace" was seed selection.
+- **Closing G3's empty cells is a loss**: `FB G4` (259 `Internal Bulkhead` + 19 plate, 3,264, +7.4 %) gives
+  67/70 kept and 9,794 to replace. `Internal Bulkhead` is the cheapest hp in the game (0.5 for 900) and it
+  still lost - at 1,378 cells the Dreadnought's problem is not slot count.
+- **The fleet to field is `FB G3` x10** (30,400). Role specialisation at that price is a losing branch, not
+  a tuning problem.
+- Designs added, all reproducible from `build_human_billet.py` (33 FB designs verified byte-identical after
+  a rebuild): `FB B2s Battery`, `FB G4 Generalist`, header-only copies `FB B1pK/B2qK/B3vK/B4pK/B2sK`
+  (Kamikaze) and `FB B1pR/B2qR/B3vR/B4pR` (Reckless). Arms `fb_evo5`..`fb_evo9`; page 64 flights / 4.8 MB
+  / 13 s.
+- Skill rows F71-F75; **F70 closed as answered** (the stock `Supply Shuttle` carries ~200 ordnance on a 60 s
+  timer against a 37 rounds/s burn, and external supply cannot repair); F66 superseded by F74.
+
 ## 2026-12-06 (evolution pass: the screen's gun is what the fleet lost, and the batteries leave the line at t=150 s)
 
 - **The stored `fb_optfleet` log, read per hull instead of per fleet**, says the fleet lost exactly one

@@ -62,6 +62,16 @@ hull-health higher - a win on the replacement metric, a tie on kills in 2 of 3 s
 number did not move (82 %): no weighted component gained a point, because the pass answered a fleet
 question, not a fleet-code one.
 
+The **second evolution pass** (F71-F75, same day) went after the retreat itself and came back with a
+negative. `Resupply()` fires on **health**, not ammunition: a hull leaves the line at ~12 % hull damage
+(`DamageThreshold` 0.85 for an Unclassified design) and is often killed in transit - measured, a screen
+dies at t=142 s in `state=Resupply` with 8,272 of its 8,410 rounds still aboard. Every lever aimed at
+that rule loses at 7 seeds: `Reckless` finishes 57 of 70 and `Kamikaze` 63, against the baseline's 66;
+a self-manufacturing battery reaches 30 of 30 in the 3-seed trio and loses a hull every seed. At equal
+production over 7 seeds the **one-design generalist wins both columns** - 70 of 70 kills and **6,080**
+to replace against the best role fleet's 66 and 10,648 - so the fleet answer is `FB G3` x10 and the
+role-built ten is retired as a losing branch at this price. The percentage again does not move.
+
 The weights in the table below sum to **110**, not 100 - a bookkeeping fault found on
 2026-12-04 and left visible rather than rebalanced after the fact. The percentage is
 points over total weight: 91 / 111 = 82 %. Every later pass recomputes it the same way.
@@ -560,8 +570,8 @@ Four scripts work off it, and each answers one question:
   seed spread); and the builder only writes flights from `WARP_FIX` (`2026-12-06 03:17`, the first
   compliant-hull flight) on. Pre-fix arms stay in `ARMS` and their logs stay in `data/` as corpus for
   the neural-net work, but they are never rendered - so an old arm cannot be read as the baseline for
-  a change. Skip happens on the log's mtime before parsing, so the build is ~8 s and ~2.3 MB at 29
-  flights / 11 arms, not 15 s and 4.4 MB at 57 flights from three eras.
+  a change. Skip happens on the log's mtime before parsing, so the build is ~13 s and 4.8 MB at 64
+flights / 16 arms, not 15 s and 4.4 MB at 57 flights from three eras.
 
 A fleet row is read as **fleet hulls kept**, **attacker hulls kept**, **fleet hp** and
 **attacker kills**. The four ways it lies:
@@ -772,6 +782,42 @@ hull-health higher, but it clears 2 of 3 seeds against the generalist's 3 of 3. 
 is one `FB B2 Battery` in seed 12345 - the seed where both batteries finish at 4 rounds - so the
 open question is the magazine, not the hull. 3 seeds is a signal; evo1 against evo3 is inside the
 seed spread.
+
+**The second evolution pass (2026-12-06, 7 seeds): the generalist wins, and the retreat rule is why.**
+
+Reading `fb_evo3` per hull, per second, found the mechanism the fleet rows had hidden, and the fixes
+it implied do not work.
+
+| the log said | the mechanism | the lever | what it did |
+|---|---|---|---|
+| the fleet stops killing with hulls alive | `Resupply()` tests **health before ordnance**: `InternalSlotsHealthPercent < DamageThreshold(category)`, 0.85 for an Unclassified design. With no supply source the hull flies to a planet and never returns. `fb_evo3` 777: the only loss leaves at ~87 s and dies at **t=142 s in `state=Resupply`**, 9,017 m out, 0.63 hull, **8,272 of 8,410 rounds aboard** | `ShipCategory` in the `.design` header (Unclassified 0.85 / Reckless 0.75 / Kamikaze 0.50) | **57** kills (Reckless) and **63** (Kamikaze) against the baseline's **66** - both lose |
+| both LRM batteries leave at t=150 s | `InsufficientOrdnanceProduction` needs `(OrdnanceMax - cur)/OrdAddedPerSecond <= 75`, so a 6,948-round magazine can never pass; three `LargeFabricator` (24/s) support 1,800 | trim the magazine to 1,718 and manufacture | **30 of 30** kills in the trio, but a hull lost every seed: the 50 lockers removed were 105,000 hp of internal slots |
+| the last enemy is one battery | it left at **t=151 with health 1.0**, flew to 92 km, returned at t~571 and left again - it ran out of ammo, and the fleet cannot chase it | - | the 10th kill in that seed is a retreat, not a fight the fleet failed to finish |
+| - | - | close G3's 259 empty `I` cells with `Internal Bulkhead` (0.5 for 900 hp) | **67 of 70** kept and 9,794 to replace - worse than G3's 68 and 6,080 |
+
+At equal production, 7 seeds, the same ten loose billets as the target:
+
+| fleet | price | kept /70 | kills /70 | replace (7 seeds) | own + replace |
+|---|---|---|---|---|---|
+| **`FB G3` x10** | 30,400 | **68** | **70** | **6,080** | **36,480** |
+| `fb_evo8` - all `Reckless` | 30,441 | 68 | 57 | 9,296 | 39,737 |
+| `fb_evo3` - the role fleet | 30,441 | 68 | 66 | 10,648 | 41,089 |
+| `fb_evo9` - `FB G4` (G3 with its cells closed) | 32,640 | 67 | 70 | 9,794 | 42,434 |
+| `fb_evo5` - all `Kamikaze` | 30,441 | 66 | 63 | 16,801 | 47,242 |
+
+**What this settles.** The one-design generalist is not a control any more, it is the answer: at the
+same production it kills more, keeps as many and costs least to replace. Role specialisation at
+30,400 production loses four kills and 75 % more replacement cost, and both retreat knobs make it
+worse. The previous pass's 12 % replacement win was **seed selection** - evo3 loses nothing in five of
+seven seeds and 5,324 twice (F66 superseded by F74). The 3-seed trio read `Kamikaze` as perfect
+(10/10/10 kept, 0 to replace) and four more seeds reversed it, which is the clearest warning in this
+file about quoting three.
+
+**What it does not settle.** Why ten identical hulls finish the target when the role fleet cannot is
+still a composition result, not a mechanism: G3 carries 1,640 armour cells spread over ten hulls
+against the role fleet's 1,701 concentrated in three, and four guns a hull against the billets'
+specialists. The next pass should start from G3 and vary one thing - its guns, its armour spread, or
+its hull - not from the billets.
 
 **The first flight (2026-12-05): the sort prediction fails, the fleet loses, and the fault is
 the instrument.** Two billets were built and the 10-hull Human fleet flew it against 36 `LLM`
@@ -1339,7 +1385,12 @@ coherent - the body is released together and arrives individually.
 | F67 | MEASURED | **the screen's gun, not its plate, is what the fleet loses on - and the brawler screen was accidentally the fleet's engagement mechanism.** Same ten hulls, same 30,397 price, only the anvil's battery changed from 6 x `PlasmaThrower` (1,000 m, `Artillery` holds **900 m**) to 6 x `HVTurret_3x3` (8,000 m, holds **7,200 m**): production to replace falls **10,648 -> 1,496** (two 5,324 screens -> two 748 `B4p`), the screen is never lost in 3 seeds, and kept goes 9/10/9 -> 8/10/10. Kills do not follow: 7/10/9 -> 8/10/5, because with the anvil holding 6.3 km forward instead of charging through the enemy line, the enemy's 8,000 m and 7,000 m hulls never have to close - seed 12345 ends with 2 `FB B3 Screen` and 3 `FB B4 Flanker` alive, the last kill at 629 s | `fb_evo1` against the stored `fb_optfleet`, 3 seeds, 900 s, `defendloose=1`, same target; `build_b3("FB B3v Screen", "HVTurret_3x3", pace=True)` (same 567-armour plate, same pace warp); first-damage time and per-hull `health` from the `escorts` stream; defender deaths from `defenderSamples` | screen deaths 2 of 3 -> 0 of 3; replace 10,648 -> 1,496; kept 9/10/9 -> 8/10/10; killed 7/10/9 -> 8/10/5; evo1 3333 death times: two `B4p` at 94/95 s; evo1 12345 survivors 2 B3 + 3 B4, last kill 629 s | 3 | measured 2026-12-06. Mechanically consistent with F55 (a 1,000 m screen finally takes the fire) and with F43 (8,000 m puts the anvil on the fleet's line): the 1,000 m battery is a brawler, not a wall, and a brawler is what makes the enemy come to you. Which of survival and engagement is worth more is the open trade - at 3 seeds the survival side is worth 9,152 production and the engagement side about 4 kills in one seed |
 | F68 | MEASURED | **both LRM batteries leave the battle state for `Resupply` a third of the way into the fight and never re-enter it, and the magazine is exhausted by the end anyway**: in every seed of `fb_optfleet` and `fb_evo1` both `B2p` hulls go `Resupply` at **t=150.0 s** with 468-618 of 6,948 rounds left, read `Resupply` at t=900, and end at **18** rounds; a `B2q` carrying +676 rounds (7,624, +10 %) leaves at t=137 and 173 s with 1,984 and 724 left and ends at **4**. A 6,948-round magazine against a ~37 rounds/s burn is ~190 s of fire, so the fleet's only 15,000 m platforms are a burst, not a sustained gun line - which is exactly the window in which it kills the enemy flagship and both `B2` batteries | `fb_optfleet`, `fb_evo1` (B2p), `fb_evo3` (B2q), 3 seeds, from the per-hull `escorts` stream (`ordnance`, `state`, `distance`); `add_magazine()` in `build_human_billet.py`; capacity from the module XMLs (`LRMmk3` 56 per launcher, `OrdnanceLocker` 130 per 2x2, `OrdnanceLockerSmall` 22) | B2p 6,948 rounds, first `Resupply` 150.0 s at 468-618, end 18; B2q 7,624 rounds, first `Resupply` 137/173 s at 1,984/724, end 4; burn ~37 rounds/s; both hulls `Resupply` for 727-763 of 900 s | 3 | measured 2026-12-06. **The +676 is not a fix**: it moved the exit by 13-23 s and the exit is not keyed to an empty magazine, so the next lever is a supply hull in the rear (F70), not a bigger locker. Whether a hull in `Resupply` is still firing is not established - its ordnance keeps falling inside the state, so `Resupply` may label a hull that is still in the line (E9) |
 | F69 | MEASURED | **the wall cannot be cheapened, even to buy firepower**: the same `B3v` with its plate cut from 567 to 458 armour cells (a 280-cell strip budget plus the 212-cell bow band, 4,329) and the freed production spent on a third `B2q` gives **kept 10/9/8, killed 10/7/5, end hp 8.56, 12,054 to replace** against `fb_evo3`'s 10/9/10, 10/10/9, 9.36 and 5,324 - and the thin wall does not just lose itself: seed 777 loses the cheap screen (4,329) and seed 12345 loses the **flagship** (3,972) and a battery (3,752). The 3 x `B2p` variant on the same cheap wall (`fb_evo2`, 30,394) is worse still: 7/9/6 and 9,406 | `fb_evo4` (1 B1p, 3 B2q, 3 `B3x`, 3 B4p) and `fb_evo2` (1 B1p, 3 B2p, 3 `B3x`, 3 B4p) against `fb_evo3`, 3 seeds, same target; `build_b3("FB B3x Screen", "HVTurret_3x3", pace=True, armour_budget=280)` | B3x 458 armour cells, 4,329, 1,009 of 1,378 cells; evo4 kept 10/9/8, killed 10/7/5, hp 9.5/8.6/6.9, replace 0/4,329/7,724; evo3 kept 10/9/10, killed 10/10/9, hp 9.4/9.0/9.8, replace 0/5,324/0 | 3 | measured 2026-12-06. The screen only has to be above the fleet defence mean (137 cells here) to sort, so 280 cells passes the sort - it fails the fight. Consistent with F45 (shield/plate on a hull that gets hit is worth more than its defence number) and F53 (a bigger anvil hull is a regression): the plate is the role |
-| F70 | OPEN | a **supply hull in the rear keeps the batteries in the line**: an ordnance supply ship (support role, so test 1 sends it to the Rear) that follows the fleet should stop the t=150 s `Resupply` break-off (F68) and restore the third of the fight the fleet currently spends without its 15,000 m guns | one support hull with `OrdnanceSupplyBay` + 9 combat hulls, same pool and seeds as `fb_evo3`; the number that settles it is the batteries' `state`/`ordnance` after t=150 s, not the kill count | - | 0 | open. Needs the bay's transfer range and the AI's supply rule read before the hull is built; if the fleet has no supply source the `Resupply` hull flies to a friendly planet off-map, which is why it never returns |
+| F70 | OPEN | a **supply hull in the rear keeps the batteries in the line**: an ordnance supply ship (support role, so test 1 sends it to the Rear) that follows the fleet should stop the t=150 s `Resupply` break-off (F68) and restore the third of the fight the fleet currently spends without its 15,000 m guns | one support hull with `OrdnanceSupplyBay` + 9 combat hulls, same pool and seeds as `fb_evo3`; the number that settles it is the batteries' `state`/`ordnance` after t=150 s, not the kill count | - | 0 | **answered - do not build**. The bay cannot fix it: `SupplyShuttles` runs one shuttle per bay on a 60 s hangar timer and the stock `Supply Shuttle` is 9 x `OrdnanceLockerSmall` (~200 ordnance) against the battery's 37 rounds/s burn, and the break-off is triggered by **health** (F71), which external supply cannot repair (`AcceptExternalSupply` handles `Rearm` only). The levers are `ShipCategory` (F72, measured and worse) and the fleet question (F74) |
+| F71 | LAW | **the fleet's losses are retreats, not defeats.** `Resupply()` tests health before ordnance (`ResupplyNeededLowHealth`: `InternalSlotsHealthPercent < DamageThreshold(category)`, 0.85 for Unclassified) and with no supply source the hull flies to the nearest planet and never returns. `fb_evo3` 777: the only loss leaves the line at ~87 s and is destroyed at **t=142 s while `state=Resupply`**, 9,017 m out, 0.63 hull, **8,272 of 8,410 rounds aboard**. `fb_evo3` 12345: five of ten in `Resupply` from t=150, three of them screens at 6,248-8,271 rounds, and the last enemy is a battery **103 km** away in `Resupply` | `ShipResupply.cs:97-161, 192-257`; per-hull `state`/`health`/`ordnance`/`distance` in the `escorts` stream of `fb_evo3` | 1 death in 3 seeds, 5 of 10 hulls out at t=150 in 12345 | 7 seeds | measured 2026-12-06. This is F68's mechanism and it retires the bigger-magazine reading: health is the first branch, ordnance the second |
+| F72 | MEASURED | **`ShipCategory` moves the retreat threshold and none of its settings beats leaving it alone.** Same ten hulls, same price, 7 seeds: Unclassified kills **66 of 70** and replaces **10,648**; `Reckless` (0.75) **57** and 9,296; `Kamikaze` (0.50, never retreats) **63** and **16,801**. Kamikaze saves the screen that dies in 777 and gains seed 12345, but loses the flagship and both batteries in seed 9 (11,477) | `ShipDesign_WriterParser.cs:205`, `ShipResupply.cs:77-95`; `FB *K` / `*R` header-only copies of the evo3 hulls; arms `fb_evo5` (K) and `fb_evo8` (R) | kills 66 / 57 / 63; replace 10,648 / 9,296 / 16,801 | 7 | measured 2026-12-06. The 3-seed trio read Kamikaze as perfect and the extra four seeds reversed it. Recorded as the clearest seed-arithmetic warning in this file |
+| F73 | MEASURED | **a self-manufacturing battery is a trap.** Trimming the B2 from 6,948 to 1,718 rounds to satisfy `InsufficientOrdnanceProduction` (`(OrdnanceMax-cur)/OrdAddedPerSecond <= 75`; three `LargeFabricator` at 24/s support 1,800) does keep the hull in the line - but the 50 lockers it spends are **105,000 hp of internal slots**, so the hull dies instead. `fb_evo6` keeps 9/10/9 and replaces a hull every seed; `fb_evo7` (same + Kamikaze) reaches **30 of 30** kills at 3 seeds but also loses a hull every seed | `ShipResupply.cs:239-256`; `LargeFabricator.xml` 8/s, 250 capacity, 4x4, cost 120; `FB B2s Battery` 1,718 rounds, price 4,162 | evo6 kept 9/10/9, replace 11,916; evo7 30/30 kills, replace 11,916 | 3 | measured 2026-12-06. The magazine **is** the battery's structure (F50): spending it on production rules costs more hulls than the extra rounds buy |
+| F74 | MEASURED | **at equal production over 7 seeds the one-design generalist beats every role-built variant on both columns.** `FB G3` x10 keeps **68 of 70** and kills **70 of 70** for **6,080** to replace; the best role fleet (`fb_evo3`) keeps 68, kills **66** and replaces **10,648**; `Reckless` and `Kamikaze` are worse (57 and 63 kills). Own + replace over 7 seeds: G3 **36,480**, evo8 39,737, evo3 41,089, evo9 42,434, evo5 47,242 | `fb_gen3fleet` against `fb_evo3`, `fb_evo5`, `fb_evo8`, `fb_evo9`, 7 seeds (12345/777/3333/1111/2222/4242/9), same target, 900 s | kept 68 vs 68; kills 70 vs 66; replace 6,080 vs 10,648 | 7 | measured 2026-12-06. Supersedes F66's 3-seed replacement win, which was seed selection |
+| F75 | MEASURED | **the winning hull's empty cells are not its weakness.** G3 leaves 259 `I` and 19 `O` cells empty; closing them with `Internal Bulkhead` (0.5 for 900 hp, the cheapest hp in the game) and plate gives `FB G4`, 3,264 (+7.4 %), and **67 of 70 kept, 70 of 70 kills, 9,794 to replace** against G3's 68 and 6,080. More cells add targets and mass, not survivability | `fb_evo9` (10 x `FB G4`) against `fb_gen3fleet`, same 7 seeds | 67 vs 68 kept; 9,794 vs 6,080 replace | 7 | measured 2026-12-06 |
 
 ## The enhancement issues (the game would have to change)
 
@@ -1367,10 +1418,11 @@ is `unfiled` as of 2026-12-04.
 
 ### What the open cells say in order
 
-0. **F70 first now**: the fleet's only sustained-damage hulls leave the line at t=150 s (F68),
-   and the evolved ten's one missing kill is in the seed where both batteries end at 4 rounds.
-   A supply hull is a fleet-makeup change, not a code change, so it is the cheapest open probe
-   in this file - read the bay's transfer range and the AI supply rule first.
+0. **F70 is answered, not open**: a rear supply hull cannot fix the break-off (shuttle arithmetic
+   and the health trigger are in the row). The retreat levers are measured and worse (F72), and the
+   fleet question is settled for this price: G3 wins both columns (F74). **The next pass starts from
+   `FB G3`**, varying one thing at a time - its guns, its armour spread, or its hull - because the
+   role-built ten is dominated at 30,400 production.
 1. **F35 first still**: the flown anvil held `Artillery` (speed 106 against a mean of 50) and
    died in 12 of 21 anyway, so "holds better than closes" is untested - the A/B is a slow
    screen and nothing else.

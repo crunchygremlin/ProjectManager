@@ -2,6 +2,27 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-06 (the retreat rule, not the magazine, is what empties a fight)
+
+- **`ShipResupply.Resupply()` tests health before ordnance** (`ShipResupply.cs:97-161`):
+  `ResupplyNeededLowHealth` fires when `InternalSlotsHealthPercent < DamageThreshold(ShipCategory)`,
+  which is 0.85 for `Unclassified`, 0.75 for `Reckless` and 0.5 for `Kamikaze` (`threshold * 0.5 +
+  0.5`, `:77-95`). Such a hull leaves to repair at the nearest planet and - with no supply source in
+  the fleet - never returns. The ordnance branch (`OrdnanceThresholdCombat` 0.10) is second, so the
+  earlier "the magazine ends the fight" reading was half the story: a screen was measured dying at
+  t=142 s in `state=Resupply` with 8,272 of 8,410 rounds still aboard.
+- **`ShipCategory` is a `.design` header field** (`ShipDesign_WriterParser.cs:205`), so the retreat
+  threshold is a design knob and not a code change. Measured on a ten-hull fleet at 7 seeds, both
+  settings are worse than leaving it Unclassified: 66 kills baseline, 57 `Reckless`, 63 `Kamikaze`;
+  replacement 10,648 / 9,296 / 16,801. A hull that stays is a hull that can be killed.
+- **A rear `OrdnanceSupplyBay` cannot fix it**: one shuttle per bay on a 60 s `hangerTimerConstant`,
+  the stock `Supply Shuttle` is 9 x `OrdnanceLockerSmall` (~200 ordnance), and external supply is
+  `Rearm` only (`AcceptExternalSupply`) - it cannot repair the damage that triggered the break-off.
+- **Cheapest hp in the game**: `Internal Bulkhead` 0.5 cost / 900 hp on `I` cells, `Reinforced
+  Bulkhead` 2 / 3,600 on 2x2, `Structure` 0.5 / 200 on `IO`, against `Crystal Armor Small` 5 / 7,600
+  on `O`. Filling a Dreadnought's 278 empty cells with them still lost the fight (F75) - modules are
+  also targets.
+
 ## 2026-12-06 (a warship's magazine, not its hull, ends a 900 s fight)
 
 - **`LRMmk3` holds 56 rounds per launcher** (`OrdinanceCapacity` in the module XML; 4x4, 246 cost),
