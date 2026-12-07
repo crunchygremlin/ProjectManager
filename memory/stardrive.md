@@ -2,6 +2,18 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-06 (production cost is the module sum and nothing else)
+
+- **`IShipDesign.GetCost` = `BaseCost * ProductionPace`, and `BaseCost` = the sum of `ShipModule.Cost`
+  over the design's slots** (`Ship_Game/Ships/ShipDesign_Stats.cs:81-112, 211-224`; `FixedCost > 0`
+  overrides). Cells, hp, mass and layout never enter, so a fleet can be priced from its `.design`
+  files alone - no build, no flight.
+- **Armour is the cheapest health in the game**: `Crystal Armor Small` is 5 production for 7,600 hp,
+  `Fighter Shield` 8 for 200 hp (~60x worse per hp). A hull built to a price drops shields long before
+  plate; `FB G3 Generalist` (all 137 shields out, 5 armour cells out) flew 8/10/10 kept and 10/10/10
+  kills against the fleet-optimised ten's 9/10/9 and 7/10/9 at the same 30,400 production. Numbers in
+  `memory/stardrive-ship-lab.md`, skill row F65.
+
 ## 2026-12-06 (fleet warp: the capitals were under the fleet gate, so the wings set the pace)
 
 - **`Ship.CanTakeFleetMoveOrders` requires `MaxFTLSpeed >= 10_000`** (`Ship.cs:306-312`), and

@@ -1,5 +1,28 @@
 # ship lab
 
+## 2026-12-06 (production cost is a module sum, and at equal price the generalist still wins)
+
+- **`GetCost` is `BaseCost * ProductionPace`, and `BaseCost` is a plain sum of module `Cost`** over
+  the design's slots (`ShipDesign_Stats.cs:81-112, 211-224`) - layout, hp and mass never enter, so a
+  fleet's price is read straight off the `.design` files with no build and no flight.
+- **The F64 pair was not price-matched**: the fleet-optimised ten costs **30,397** (B1p 3,972 +
+  2 x B2p 3,730 + 3 x B3w 5,324 + 4 x B4p 748), ten `FB G2 Generalist` **41,610** (4,161 a hull) -
+  37 % dearer, and G2 is the arm that was winning every kill column.
+- **Priced down to 3,040 a hull** (`build_g1(..., cost_target=3040)`, `trim_cost()` in
+  `build_human_billet.py`): the trim drops the worst value first - a `Fighter Shield` is 8 production
+  for 200 hp, an armour cell 5 for 7,600 - so all 137 shields (1,096) and 5 armour cells (25) go and
+  `FB G3 Generalist` is **30,400 for ten** (+0.01 % on the fleet's 30,397). It keeps 164 armour cells
+  and the 9.60M pace warp, and fills 953 of 1,378 cells.
+- **Measured** (`fb_gen3fleet`, 3 seeds 3333/777/12345, 900 s, 60 km, `owner=ai`, `defendloose=1`,
+  the same ten loose billets as the target): **kept 8/10/10, killed 10/10/10, enemy left 0/0/0**, hp
+  7.6/9.1/8.7 (median 8.70). Nothing moved: the fleet-optimised ten still keeps 9/10/9 and kills
+  7/10/9 against the same defenders, so price was not what the roles were losing on.
+- **Price parity is not strength parity**: G3 carries 12.46M armour against the fleet's 15.15M and
+  reads 339,557 strength against 296,480, because the four glass `B4p` drag the fleet's strength down
+  (F64) and shields are exactly what a priced generalist gives up. The kill column is the same at
+  both ends of that bracket.
+- Page arm `fb_gen3fleet` (17 flights / 7 arms, 1.47 MB, ~6 s); skill row F65.
+
 ## 2026-12-06 (role-built hulls vs one design, same loose target: the fleet pays, the roles do not)
 
 - **Three arms, 3 seeds, the same ten loose billets (323,090 by ship sum) as the target**: the

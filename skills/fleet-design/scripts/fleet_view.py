@@ -78,6 +78,7 @@ ARMS = [
     # compliant ten flown loose.
     ("fb_optfleet", "Fleet-optimised ten vs loose", 900),
     ("fb_genfleet", "Generalist ten (one design) vs loose", 900),
+    ("fb_gen3fleet", "Generalist ten, priced to the fleet", 900),
     ("fb_optloseloose", "Fleet-optimised ten flying loose", 900),
 ]
 
