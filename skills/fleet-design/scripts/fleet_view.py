@@ -95,6 +95,11 @@ ARMS = [
     ("fb_evo7", "B2s + Kamikaze", 900),
     ("fb_evo8", "All Reckless: retreat at 0.75", 900),
     ("fb_evo9", "G4: generalist with cells closed", 900),
+    # 2026-12-07, the sort pass: the four wings are the fleet's only Left/Right hulls. B4u is B4p
+    # plus one 13,000 m launcher, which lifts WeaponsMaxRange over the fleet mean and sorts the
+    # wings Centre; B4v adds the 2x2 warp that clears the 10,000 gate.
+    ("fb_sortA", "Wings sorted centre (B4u)", 900),
+    ("fb_sortB", "Wings centre + gate warp (B4v)", 900),
 ]
 
 

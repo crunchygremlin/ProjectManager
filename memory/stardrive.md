@@ -2,6 +2,20 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-07 (the fleet sort: how a hull lands on a flank, and why the range knob is the standoff knob)
+
+- **`Fleet.SortIntoFlanks`** (`Fleet.cs:397-437`) is a first-match-wins chain: role != Warship -> Rear,
+  command ship -> Centre, `RoleName.carrier` -> Left/Right, `ScreenShip` -> Screen, `LongRange` ->
+  Centre, else Left/Right alternating. Both tests compare to the mean of the fleet itself
+  (`ShipAI.Combat.cs:299-311`): `ArmorMax + ShieldMax >= Defense`, `WeaponsMaxRange >= MaxRange`.
+- **`WeaponsMaxRange` is also the standoff**: `Artillery`/`GuardMode` hold at `range * 0.9`,
+  `AttackRuns` at `WeaponsAvgRange * 0.9`, `ShortRange` at `WeaponsMinRange * 0.9`, `HoldPosition` at
+  max (`Ship.cs:1153-1169`). A design that adds a long gun to leave a flank also changes where it
+  fights: moving four wings from Right to Centre with one 13,000 m launcher each cost 10 kills over
+  7 seeds (66 -> 56).
+- **A hull reaches Left/Right only by failing both tests**, so the flank is where a cheap, short-ranged
+  hull goes; the mean is fleet-relative, which is why one design x10 can never form a flank.
+
 ## 2026-12-06 (the retreat rule, not the magazine, is what empties a fight)
 
 - **`ShipResupply.Resupply()` tests health before ordnance** (`ShipResupply.cs:97-161`):

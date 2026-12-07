@@ -72,6 +72,14 @@ production over 7 seeds the **one-design generalist wins both columns** - 70 of 
 to replace against the best role fleet's 66 and 10,648 - so the fleet answer is `FB G3` x10 and the
 role-built ten is retired as a losing branch at this price. The percentage again does not move.
 
+The **sort pass** (F76, 2026-12-07) took the other lever - the design sort - and came back with a second
+negative. The four wings are the fleet's only Left/Right hulls, and one 13,000 m `MissileLauncher1x3`
+per wing (14 production) is enough to sort them Centre; the ten then finish **56 of 70** against the
+baseline's 66 and, with a gate-cleared warp, 46. The cause is that `LongRange` and `Artillery`'s
+standoff read the same `WeaponsMaxRange`: the hull that sorts out of the flank also stops at 11,700 m
+and its 7,000 m photons never fire. The flank is not a cost to design away, and the generalist's
+no-flank property is the coincidence of ten identical hulls, not an advantage to copy onto a role fleet.
+
 The weights in the table below sum to **110**, not 100 - a bookkeeping fault found on
 2026-12-04 and left visible rather than rebalanced after the fact. The percentage is
 points over total weight: 91 / 111 = 82 %. Every later pass recomputes it the same way.
@@ -819,6 +827,30 @@ against the role fleet's 1,701 concentrated in three, and four guns a hull again
 specialists. The next pass should start from G3 and vary one thing - its guns, its armour spread, or
 its hull - not from the billets.
 
+**The sort knob (2026-12-07): taking the wings out of Left/Right costs ten kills.**
+`Fleet.SortIntoFlanks` (`Fleet.cs:397-437`) reaches Left/Right only for a hull that fails **both**
+`ScreenShip` (`ArmorMax + ShieldMax >= fleet mean`) and `LongRange` (`WeaponsMaxRange >= mean`). In
+this ten that is exactly the four `B4p` wings - 228,000 defence against a mean near 1.5M (three screens
+carry 567 armour cells each) and 7,000 m against a 9,450 m range mean - and every flight reads
+`B4p Flanker=right/Artillery`. One 13,000 m `MissileLauncher1x3` (cost 14, mass 25) per wing is enough
+to sort them Centre, so the arm is the sort plus one launcher; `B4v` adds the 2x2 warp that clears the
+10,000 gate.
+
+| arm | wing | fleet price | kept /70 | kills /70 | replace | own + replace |
+|---|---|---|---|---|---|---|
+| `fb_evo3` - baseline | `B4p` 7,000 m, **Right** | 30,441 | 68 | **66** | 10,648 | 41,089 |
+| `fb_sortA` | `B4u` +13,000 m launcher, **Centre** | 30,497 | 67 | **56** | 6,848 | 37,345 |
+| `fb_sortB` | `B4v` = A + gate-cleared warp, **Centre** | 30,517 | 64 | **46** | 14,217 | 44,734 |
+
+**The mechanism is the sort key itself.** `LongRange` tests `WeaponsMaxRange` and `Artillery` holds at
+`WeaponsMaxRange * 0.9` (`Ship.cs:1166`) - the same number - so the hull that leaves the flank also
+stops at 11,700 m instead of 6,300 and its 7,000 m photons never fire; in `fb_sortA` 777 two wings die
+(1,524) where the baseline loses none. There is no design-only way out either: the range mean is
+`(12,500 + 2 x 15,000 + 3 x 8,000 + 4 x 7,000) / 10 = 9,450`, so a 7,000 m hull can clear it only with
+a longer gun - and then it is no longer a 7,000 m hull. The wing is cheap because it is short-ranged and
+it survives because it is short-ranged. This is consistent with G3: the generalist has no Left/Right
+hulls because all ten **are** the mean, not because they escaped the flank.
+
 **The first flight (2026-12-05): the sort prediction fails, the fleet loses, and the fault is
 the instrument.** Two billets were built and the 10-hull Human fleet flew it against 36 `LLM`
 hulls (12 KIN, 12 Hellstorm, 12 Broadside), 180 s, 7 seeds, tags `fb_hum_billet` /
@@ -1391,6 +1423,7 @@ coherent - the body is released together and arrives individually.
 | F73 | MEASURED | **a self-manufacturing battery is a trap.** Trimming the B2 from 6,948 to 1,718 rounds to satisfy `InsufficientOrdnanceProduction` (`(OrdnanceMax-cur)/OrdAddedPerSecond <= 75`; three `LargeFabricator` at 24/s support 1,800) does keep the hull in the line - but the 50 lockers it spends are **105,000 hp of internal slots**, so the hull dies instead. `fb_evo6` keeps 9/10/9 and replaces a hull every seed; `fb_evo7` (same + Kamikaze) reaches **30 of 30** kills at 3 seeds but also loses a hull every seed | `ShipResupply.cs:239-256`; `LargeFabricator.xml` 8/s, 250 capacity, 4x4, cost 120; `FB B2s Battery` 1,718 rounds, price 4,162 | evo6 kept 9/10/9, replace 11,916; evo7 30/30 kills, replace 11,916 | 3 | measured 2026-12-06. The magazine **is** the battery's structure (F50): spending it on production rules costs more hulls than the extra rounds buy |
 | F74 | MEASURED | **at equal production over 7 seeds the one-design generalist beats every role-built variant on both columns.** `FB G3` x10 keeps **68 of 70** and kills **70 of 70** for **6,080** to replace; the best role fleet (`fb_evo3`) keeps 68, kills **66** and replaces **10,648**; `Reckless` and `Kamikaze` are worse (57 and 63 kills). Own + replace over 7 seeds: G3 **36,480**, evo8 39,737, evo3 41,089, evo9 42,434, evo5 47,242 | `fb_gen3fleet` against `fb_evo3`, `fb_evo5`, `fb_evo8`, `fb_evo9`, 7 seeds (12345/777/3333/1111/2222/4242/9), same target, 900 s | kept 68 vs 68; kills 70 vs 66; replace 6,080 vs 10,648 | 7 | measured 2026-12-06. Supersedes F66's 3-seed replacement win, which was seed selection |
 | F75 | MEASURED | **the winning hull's empty cells are not its weakness.** G3 leaves 259 `I` and 19 `O` cells empty; closing them with `Internal Bulkhead` (0.5 for 900 hp, the cheapest hp in the game) and plate gives `FB G4`, 3,264 (+7.4 %), and **67 of 70 kept, 70 of 70 kills, 9,794 to replace** against G3's 68 and 6,080. More cells add targets and mass, not survivability | `fb_evo9` (10 x `FB G4`) against `fb_gen3fleet`, same 7 seeds | 67 vs 68 kept; 9,794 vs 6,080 replace | 7 | measured 2026-12-06 |
+| F76 | MEASURED | **the wing's Left/Right placement is not a cost to design away.** `Fleet.SortIntoFlanks` (`Fleet.cs:397-437`) falls to Left/Right only for a hull failing both `ScreenShip` (`ArmorMax + ShieldMax >= mean`) and `LongRange` (`WeaponsMaxRange >= mean`); here that is the four `B4p` wings (228,000 defence against ~1.5M, 7,000 m against 9,450 m), and the log reads `B4p Flanker=right/Artillery`. One 13,000 m `MissileLauncher1x3` (cost 14) per wing sorts them Centre (`B4u Flanker=center/Artillery`) and the ten **lose 10 kills**: 56 of 70, 67 kept, 6,848 to replace, against `fb_evo3`'s 66, 68 and 10,648. `LongRange` and `Artillery` read the same `WeaponsMaxRange` (`Ship.cs:1166`), so the wing also moves from 6,300 m to 11,700 m and its 7,000 m photons stop firing; adding the gate-cleared warp (`B4v`) is worse again - 46 kills, 14,217 | `fb_sortA`, `fb_sortB`, same 7 seeds and 900 s target as `fb_evo3`; designs `FB B4u/B4v Flanker` | 56 / 46 kills vs 66; replace 6,848 / 14,217 vs 10,648 | 7 | measured 2026-12-07. No design-only escape: clearing the 9,450 m mean needs a longer gun, which is also the standoff |
 
 ## The enhancement issues (the game would have to change)
 

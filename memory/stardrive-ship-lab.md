@@ -1,5 +1,28 @@
 # ship lab
 
+## 2026-12-07 (sort pass: moving the wings out of Left/Right costs ten kills)
+
+- **The four `B4p` wings are the fleet's only Left/Right hulls**, and the rule is narrow:
+  `Fleet.SortIntoFlanks` (`Fleet.cs:397-437`) tests role -> Rear, command ship -> Centre, carrier ->
+  Left/Right, then `ScreenShip` (`ArmorMax + ShieldMax >= fleet mean`) -> Screen and `LongRange`
+  (`WeaponsMaxRange >= mean`) -> Centre; only a hull failing **both** falls to Left/Right. The wings
+  carry ~228,000 defence against a mean near 1.5M and 7,000 m against a 9,450 m range mean, so every
+  flight reads `B4p Flanker=right/Artillery`.
+- **The sort is designable**: one 13,000 m `MissileLauncher1x3` (1x3, cost 14, mass 25) per wing lifts
+  the max range over the mean, and `FB B4u Flanker` reads `center/Artillery` in all 7 seeds.
+- **And it loses**: `fb_sortA` 56/70 kills, 67 kept, 6,848 to replace (fleet 30,497) against `fb_evo3`'s
+  66, 68 and 10,648 (30,441). `fb_sortB` (same + 2x2 warp, gate-cleared) is 46 kills, 64 kept, 14,217.
+- **Cause: the sort key is the standoff.** `LongRange` tests `WeaponsMaxRange` and `Artillery` holds at
+  `WeaponsMaxRange * 0.9` (`Ship.cs:1166`), so the wing that sorts Centre also stops at 11,700 m and its
+  7,000 m photons never fire; in 777 two wings die (1,524) where the baseline loses none. The mean is
+  `(12,500 + 2x15,000 + 3x8,000 + 4x7,000)/10 = 9,450`, so there is no design-only escape: clearing it
+  needs a longer gun, and the longer gun is the standoff.
+- **G3's no-flank property is not transferable** - ten identical hulls have no mean to fall under. The
+  role fleet cannot copy it without becoming the generalist.
+- Designs added, reproducible from `build_human_billet.py`: `FB B4u Flanker` (762), `FB B4v Flanker`
+  (767); all 33 prior FB designs verified byte-identical after the rebuild. Arms `fb_sortA`, `fb_sortB`.
+- Skill row F76 plus a §11 sort subsection.
+
 ## 2026-12-06 (second evolution pass: the losses are retreats, and the generalist wins at 7 seeds)
 
 - **The loss is a retreat, not a defeat.** Per-hull read of `fb_evo3`: the only hull lost in seed 777 leaves
