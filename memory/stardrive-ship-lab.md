@@ -1,5 +1,48 @@
 # ship lab
 
+## 2026-12-06 (evolution pass: the screen's gun is what the fleet lost, and the batteries leave the line at t=150 s)
+
+- **The stored `fb_optfleet` log, read per hull instead of per fleet**, says the fleet lost exactly one
+  hull a seed and it was always a screen: first hit at 18 s, dead at 134-167 s, in 2 of 3 seeds. Every
+  other hull was barely scratched (next first-damage at 51 s) and the fleet stopped killing after 616 s
+  with 3 defenders alive.
+- **Cause 1 - the anvil's gun.** `FB B3w` carries 6 x `PlasmaThrower` (1,000 m), so `Artillery` held it
+  at 900 m: it walked through the enemy line alone while the centre held 13,500 m. `FB B3v` is the same
+  567-cell plate at the same 5,324 with the 8,000 m `HVTurret_3x3` battery, holding 7,200 m - 6.3 km in
+  front of the centre, on the fleet's line.
+- **Cause 2 - the batteries' state.** Both `B2p` hulls go `Resupply` at **t=150.0 s with 468-618 of
+  6,948 rounds left**, are still `Resupply` at t=900, and end at 18 rounds; `FB B2q` (+676 rounds, 7,624,
+  `add_magazine()` fills every free internal cell) leaves at 137/173 s and ends at 4. A ~37 rounds/s burn
+  makes 6,948 a ~190 s magazine in a 900 s fight. **The +676 is not the fix** - the exit is not keyed to an
+  empty magazine, so the next lever is a supply hull (F70), not a locker.
+- **Cause 3 - the wall's plate is load-bearing.** Cutting the screen to 458 armour cells (280-cell strip
+  budget + the 212-cell bow band, `FB B3x`, 4,329) to buy a third battery is a loss: `fb_evo4` kills
+  10/7/5 and costs 12,054 to replace, and loses the **flagship** in seed 12345.
+- **Result at equal production** (3 seeds, same ten loose billets, `defendloose=1`, 900 s):
+
+  | arm | ten hulls | cost | kept | killed | end hp | production to replace |
+  |---|---|---|---|---|---|---|
+  | `fb_optfleet` | B1p, 2 B2p, 3 B3w, 4 B4p | 30,397 | 9/10/9 | 7/10/9 | 8.76 | 10,648 |
+  | `fb_gen3fleet` | 10 x G3 | 30,400 | 8/10/10 | 10/10/10 | 8.70 | 6,080 |
+  | `fb_evo1` | as opt, B3v | 30,397 | 8/10/10 | 8/10/5 | 8.75 | 1,496 |
+  | `fb_evo2` | 3 B2p, 3 B3x, 3 B4p | 30,394 | 9/10/8 | 7/9/6 | 8.55 | 9,406 |
+  | `fb_evo3` | 1 B1p, 2 B2q, 3 B3v, 4 B4p | 30,441 | 10/9/10 | 10/10/9 | 9.36 | 5,324 |
+  | `fb_evo4` | 3 B2q, 3 B3x, 3 B4p | 30,460 | 10/9/8 | 10/7/5 | 8.56 | 12,054 |
+
+- **Verdict**: `fb_evo3` is the fleet. It clears 29 of 30 enemies (the generalist clears 30 of 30), is
+  **12 % cheaper to replace** (5,324 against 6,080) and ends **0.66 hull-health higher** (9.36 against
+  8.70). The one open kill is one `FB B2 Battery` in seed 12345 - the seed where both batteries finish at
+  4 rounds, i.e. the magazine question. 3 seeds is a signal, not a rule.
+- **The brawler screen was the fleet's engagement mechanism by accident**: holding the anvil at 7,200 m
+  stops the enemy's 8,000/7,000 m hulls from ever closing, which is why evo1 loses 4 kills in seed 12345
+  while saving 9,152 production of screens. Survival bought, engagement sold (F67).
+- **Instrument**: `billet_report.py` now prints `lost` and `replace` per seed from the per-hull
+  `escorts` stream, priced with `Design.cost()`; `attackFleetSamples` empties when the fleet object
+  disbands and **cannot** carry a loss count (this is what made `flank_losses.py` read 100 % losses on
+  these arms - don't quote it for fleet arms without checking `escortsEnd`).
+- Page arms `fb_evo1`..`fb_evo4`: 29 flights / 11 arms, 2.31 MB, 7.8 s. Skill rows F66-F69, issue E9,
+  open F70.
+
 ## 2026-12-06 (production cost is a module sum, and at equal price the generalist still wins)
 
 - **`GetCost` is `BaseCost * ProductionPace`, and `BaseCost` is a plain sum of module `Cost`** over

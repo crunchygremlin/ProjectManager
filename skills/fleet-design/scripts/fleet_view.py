@@ -80,6 +80,13 @@ ARMS = [
     ("fb_genfleet", "Generalist ten (one design) vs loose", 900),
     ("fb_gen3fleet", "Generalist ten, priced to the fleet", 900),
     ("fb_optloseloose", "Fleet-optimised ten flying loose", 900),
+    # 2026-12-06: the evolution pass off the fb_optfleet battle log. evo1 changes only the screen's
+    # gun, evo2 the makeup too, evo3 adds the B2q magazine, evo4 trades the wall for a third
+    # battery. All four fly the same ten loose billets as the target, same seeds.
+    ("fb_evo1", "Evolved screen gun (B3v), same makeup", 900),
+    ("fb_evo2", "Three batteries + cheap wall (B3x)", 900),
+    ("fb_evo3", "Evolved ten: 8 km wall + magazine (B2q)", 900),
+    ("fb_evo4", "Three B2q + cheap wall", 900),
 ]
 
 

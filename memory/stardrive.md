@@ -2,6 +2,22 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-06 (a warship's magazine, not its hull, ends a 900 s fight)
+
+- **`LRMmk3` holds 56 rounds per launcher** (`OrdinanceCapacity` in the module XML; 4x4, 246 cost),
+  `OrdnanceLocker` 130 per 2x2 and `OrdnanceLockerSmall` 22 per 1x1. A `B2` battleship with 8 launchers
+  and 50 lockers carries 6,948 rounds.
+- **That is ~190 s of fire at a real 37 rounds/s burn**, and the flight log shows the consequence: both
+  batteries enter `Resupply` at t=150 s (with 468-618 rounds still aboard), are still in that state at
+  t=900 and end at 18 rounds. A +676-round magazine (`FB B2q`) moved the exit by 13-23 s, so the exit is
+  not keyed to an empty magazine - the AI breaks off early and does not come back.
+- **Design consequence**: a long-range missile battery is a burst alpha in this game, not a gun line; a
+  fleet's sustained damage has to come from low-burn weapons (the `BigCannon` burned ~1 round/s against
+  the LRM's 37) or from a supply hull. Recorded as F68/F70 and issue E9 in the fleet skill.
+- **Armour is the cheap health**: `Crystal Armor Small` 5 for 7,600 hp; a statically bigger plate does
+  beat a cheaper wall - cutting the screen to 458 cells to buy a third battery lost 2 of 3 seeds and the
+  flagship, and cost 12,054 production to replace against 5,324.
+
 ## 2026-12-06 (production cost is the module sum and nothing else)
 
 - **`IShipDesign.GetCost` = `BaseCost * ProductionPace`, and `BaseCost` = the sum of `ShipModule.Cost`
