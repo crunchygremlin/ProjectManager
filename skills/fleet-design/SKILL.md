@@ -851,6 +851,36 @@ a longer gun - and then it is no longer a 7,000 m hull. The wing is cheap becaus
 it survives because it is short-ranged. This is consistent with G3: the generalist has no Left/Right
 hulls because all ten **are** the mean, not because they escaped the flank.
 
+**Tech parity (2026-12-07): the two tens are the same technology, and ours costs 4 % more.**
+The billets were not upgraded, they were rearranged: every part in the ten is a part the stock
+garrison already mounts, from the same catalogue. Read from each module's `TechLevel` in
+`game/Content/ShipModules/**.xml`, per hull:
+
+| billet | ours | price | parts | guns (TechLevel) | stock | price | parts | guns (TechLevel) |
+|---|---|---|---|---|---|---|---|---|
+| flagship | `B1p` | 3,972 | 520 | 6 x `BigCannon` T4 | `B1` | 3,665 | 517 | 6 x `BigCannon` T4 |
+| battery | `B2q` | 3,752.5 | 312 | 8 x `LRMmk3` T4 | `B2` | 3,668.5 | 293 | 8 x `LRMmk3` T4 |
+| screen | `B3v` | 5,324 | 883 | 6 x `HVTurret_3x3` T4 | `B3` | 5,066 | 936 | 6 x `HVTurret_3x3` T4 |
+| wing | `B4p` | 748 | 68 | 2 x `PhotonTurret3x3` **T3** + 2 x `VulcanCannon` T0 | `B4` | 762 | 68 | 2 x `HVTurret_3x3` T4 + 2 x `VulcanCannon` T0 |
+| ten | 30,441 | | | | 29,248 | | | |
+
+* Armour is `Crystal Armor Small` **T5** on all four hulls of both tens, power is
+  `AntiMatterReactor` **T4** (Dreadnought/Battleship) and `Main Engineering` **T4** (LightCruiser),
+  and the `Fighter Shield` is **T1** - identical, because it is the same part.
+* The only tier we moved is **downward**: `B4p` trades the wing's T4 `HVTurret_3x3` for a T3
+  `PhotonTurret3x3` (and `B4u/B4v` add a T2 `MissileLauncher1x3`, the lowest-tier gun in either
+  fleet). `B4` carries `PolaronTurret4x4` T5 in its module list but never places it - the two
+  turret cells are index 7, `HVTurret_3x3`.
+* The warp fit (`2x2`/`3x3`/`4x4` on ours, `1x1` on stock) is the FTL-gate compliance fix, not an
+  upgrade: those engines carry no `TechLevel` at all except `WarpEngine_2x2` at T1.
+* Price runs **the other way**: the ten costs 1,193 (+4.1 %) more than the garrison it attacks -
+  +307 flagship, +84 battery, +258 screen, -14 wing. Any win here is not a cheaper fleet.
+* `TechLevel` gates nothing in the code: it is read only in `ShipModule.RegenerateSelf`
+  (`ShipModule.cs:1471`, `Random.RollDice(20 + TechLevel)`). Parity is a property of the designs, not
+  something the harness could enforce, which is why it has to be checked by hand like this.
+* Against the generalist the same reading holds: `FB G3` is T5 armour and T4 guns with **no
+  `Fighter Shield` at all**, so its 36,480 own+replace (F74) is not bought with better parts.
+
 **The first flight (2026-12-05): the sort prediction fails, the fleet loses, and the fault is
 the instrument.** Two billets were built and the 10-hull Human fleet flew it against 36 `LLM`
 hulls (12 KIN, 12 Hellstorm, 12 Broadside), 180 s, 7 seeds, tags `fb_hum_billet` /
@@ -1424,6 +1454,7 @@ coherent - the body is released together and arrives individually.
 | F74 | MEASURED | **at equal production over 7 seeds the one-design generalist beats every role-built variant on both columns.** `FB G3` x10 keeps **68 of 70** and kills **70 of 70** for **6,080** to replace; the best role fleet (`fb_evo3`) keeps 68, kills **66** and replaces **10,648**; `Reckless` and `Kamikaze` are worse (57 and 63 kills). Own + replace over 7 seeds: G3 **36,480**, evo8 39,737, evo3 41,089, evo9 42,434, evo5 47,242 | `fb_gen3fleet` against `fb_evo3`, `fb_evo5`, `fb_evo8`, `fb_evo9`, 7 seeds (12345/777/3333/1111/2222/4242/9), same target, 900 s | kept 68 vs 68; kills 70 vs 66; replace 6,080 vs 10,648 | 7 | measured 2026-12-06. Supersedes F66's 3-seed replacement win, which was seed selection |
 | F75 | MEASURED | **the winning hull's empty cells are not its weakness.** G3 leaves 259 `I` and 19 `O` cells empty; closing them with `Internal Bulkhead` (0.5 for 900 hp, the cheapest hp in the game) and plate gives `FB G4`, 3,264 (+7.4 %), and **67 of 70 kept, 70 of 70 kills, 9,794 to replace** against G3's 68 and 6,080. More cells add targets and mass, not survivability | `fb_evo9` (10 x `FB G4`) against `fb_gen3fleet`, same 7 seeds | 67 vs 68 kept; 9,794 vs 6,080 replace | 7 | measured 2026-12-06 |
 | F76 | MEASURED | **the wing's Left/Right placement is not a cost to design away.** `Fleet.SortIntoFlanks` (`Fleet.cs:397-437`) falls to Left/Right only for a hull failing both `ScreenShip` (`ArmorMax + ShieldMax >= mean`) and `LongRange` (`WeaponsMaxRange >= mean`); here that is the four `B4p` wings (228,000 defence against ~1.5M, 7,000 m against 9,450 m), and the log reads `B4p Flanker=right/Artillery`. One 13,000 m `MissileLauncher1x3` (cost 14) per wing sorts them Centre (`B4u Flanker=center/Artillery`) and the ten **lose 10 kills**: 56 of 70, 67 kept, 6,848 to replace, against `fb_evo3`'s 66, 68 and 10,648. `LongRange` and `Artillery` read the same `WeaponsMaxRange` (`Ship.cs:1166`), so the wing also moves from 6,300 m to 11,700 m and its 7,000 m photons stop firing; adding the gate-cleared warp (`B4v`) is worse again - 46 kills, 14,217 | `fb_sortA`, `fb_sortB`, same 7 seeds and 900 s target as `fb_evo3`; designs `FB B4u/B4v Flanker` | 56 / 46 kills vs 66; replace 6,848 / 14,217 vs 10,648 | 7 | measured 2026-12-07. No design-only escape: clearing the 9,450 m mean needs a longer gun, which is also the standoff |
+| F77 | LAW | **the billets and the garrison are the same technology, and the billets cost 4.1 % more.** Every module in the ten exists in the stock ten - same T5 `Crystal Armor Small`, T4 `AntiMatterReactor`/`Main Engineering`, T4 `BigCannon`/`LRMmk3`/`HVTurret_3x3`, T1 `Fighter Shield`. The only tier movement is downward: the wing's T4 `HVTurret_3x3` becomes a T3 `PhotonTurret3x3`, and `B4u/B4v` add a T2 `MissileLauncher1x3`. Prices 30,441 against 29,248 (+1,193) | `TechLevel` in `game/Content/ShipModules/**.xml`, placed cells only, cross-checked against `build_human_billet.Design.cost()`; the warp fit carries no `TechLevel` except `WarpEngine_2x2` T1, so it is the FTL-gate fix and not an upgrade | max tier 5 both sides; fleet +4.1 %; per hull +307 / +84 / +258 / -14 | - | read 2026-12-07. `TechLevel` is only used by `ShipModule.RegenerateSelf` (`ShipModule.cs:1471`), so nothing in the harness enforces tech parity - it stays a hand check |
 
 ## The enhancement issues (the game would have to change)
 
