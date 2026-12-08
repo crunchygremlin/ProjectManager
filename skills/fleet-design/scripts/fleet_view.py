@@ -107,6 +107,13 @@ ARMS = [
     # screen's 9,450 m standoff, the fleet-level "focus at the screen's range" knob.
     ("fb_flankline", "Flank line: short screen, support wings", 900),
     ("fb_flanklineF", "Flank line + 9.45 km order leash", 900),
+    # 2026-12-07, the evolution of the line: the geometry was already winning the exchange (124 of
+    # our modules lost against 899 for evo3) and losing the end of the fight. Both batteries read
+    # 4/7624 rounds and `Resupply` from t~240 in every seed, the flagship emptied 13,358 by ~500 s,
+    # so the second half of the flight was three screens firing alone. B2t and B1q keep every gun
+    # and standoff and trade the burst magazine for production (4 and 3 LargeFabricator, magazines
+    # cut to the 75 s resupply limit). Same ten hulls, same sort 3/3/2/2.
+    ("fb_evolve1", "Sustained line: fabricator batteries and flagship", 900),
 ]
 
 

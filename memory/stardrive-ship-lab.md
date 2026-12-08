@@ -1,5 +1,36 @@
 # ship lab
 
+## 2026-12-07 (sustained line: the magazine was the missing kills - 70/70 killed, 0 lost)
+
+- **What the flank line left on the table, per hull.** Reading `fb_flankline`'s 7 logs at 900 s: both
+  `B2q` batteries sit at **4 of 7,624 rounds in `Resupply` from t~240** (every seed), the flagship is at
+  30-10,604 of 13,358 (Resupply in seed 777), the wings 1-3 of 52, the screens 5,000-7,900 of 8,356. So
+  660 s of every flight were fought by three screens: the fleet won the exchange and could not finish.
+- **The rule, not the geometry.** `InsufficientOrdnanceProduction` is
+  `(OrdnanceMax - cur) / OrdAddedPerSecond > 75` s in combat (`ShipResupply.cs:239-256`, reached from
+  `ResupplyNeededLowOrdnance` = `OrdnanceLow() && HighKineticToEnergyRatio() && ...`), so a magazine
+  larger than 75 s of the hull's own production leaves the line whatever is left in it.
+- **Built `FB B2t Battery` and `FB B1q Flagship`** with a new `sustain_fit` in `build_human_billet.py`:
+  strip every locker, add `LargeFabricator` (8 rounds/s, 250 capacity, 4x4, 120), one reactor for their
+  200 draw, then top the magazine back up to the 75 s limit. B2t = B2q - 66 lockers + 4 fabricators
+  (32/s) -> magazine 1,838, 4,280. B1q = B1p - 101 lockers + 3 fabricators (24/s) -> magazine 978, plus
+  **570 `Internal Bulkhead`** in the freed cells (4 mass, 900 hp, 0.5): stripping lockers leaves an empty
+  cell that is not a slot, and the flagship is the hull that takes the HVTurret fire. No gun changed, so
+  every standoff is identical (screen 9,450, wing 10,800, flagship 11,250, battery 13,500) and the sort
+  still reads 3 screen / 3 centre / 2 left / 2 right; the 40 prior designs rebuild byte-identical.
+- **`fb_evolve1` (7 seeds, 900 s): 70 of 70 killed in every seed, 10 of 10 kept, 0 to replace.** Magazine
+  ends **full** on both hull types (1,838/1,838 and 978/978, state `AwaitingOrders`), against
+  `fb_flankline`'s 62 kills (median 9, 6-10) and `fb_evo3`'s 66 with 2 hulls lost (10,648). Fleet cost
+  32,306 against 30,699.
+- **The price is exposure, not losses.** Our module deaths rise **124 -> 459** (screen 84 -> 233,
+  flagship 22 -> 195, wings 18 -> 31) and enemy modules lost 5,138 -> 5,641: the fleet now stays in and
+  finishes. The flagship ends 0.85-1.00 hull, touches its 0.85 health threshold in seeds 1111 and 9 and
+  reads `Resupply` in 1111 - the bulkheads held it, but that margin is the next thing to buy.
+- **The wings were left alone deliberately.** Their 52 rounds are 4 x `RocketLauncher` (3 = 12), 2 x
+  `VulcanCannon` (2 = 4) and 2 x `FlakAA Cannon` (18 = 36): 36 of them are point defence, and dry PD means
+  it intercepted. More rockets there would cost the fleet its only missile screen for a little damage.
+- Arms registered in `fleet_view.py`, page rebuilt at 99 flights. Skill row F79.
+
 ## 2026-12-07 (flank line: short screen, long centre, support wings - 70/70 kept)
 
 - **Built the line the sort can hold.** `FB B3y Screen` (6 x `DualMassDriver_2x5` 10,500 m in the
@@ -15,12 +46,28 @@
   62/70 (median 9, range 6-10); first damage screen 18 s, wing 20-54 s, flagship 19-28 s, every hull
   ends 0.92-1.00 hp. `fb_evo3`: 66 kills, 68 kept, 10,648 to replace. `fb_gen3fleet`: 70 kills, 68
   kept, 6,080. `fb_sortA`: 56 kills, 67 kept, 6,848.
+- **The win is damage taken, not damage dealt, and it is not the point defence.** The blackbox log carries
+  `MODULEDIED ... weapon=<type>` per hit, so the 7 seeds can be audited per hull: our module deaths fall
+  **899 -> 124 (-86 %)** and the fall sits on the hulls that carry **no** `FlakAA` - screen 556 -> 84,
+  batteries 211 -> 0, flagship 103 -> 22 - while the four PD wings go 29 -> 18. Enemy module kills only fall
+  13,556 -> 11,229 and kills 66 -> 62, so the line did the same damage and took a sixth of it. `FlakAA` is
+  `Tag_PD`+`TruePD` (`game/Content/Weapons/Point defence/FlakAA Cannon.xml:6-7`), 4,000 m, 20 damage - a
+  `TruePD` gun cannot target a ship at all (`Weapon.cs:555`), so a 4 km bubble on four hulls cannot explain
+  a 775-module difference on the other six. Fleet hits by enemy gun class: `HVTurret_3x3` 270 -> 58,
+  `LRM3` 629 -> 66.
 - **Why the kills stop:** both `B2q` end in `Resupply` with ordnance 0 in every seed and the wings
   reach 0.01-0.04 (32 rocket rounds), so one enemy survives in 5 seeds. This is the known battery
   magazine/retreat rule, not the sort.
 - **Command tie:** the command ship is the largest `SurfaceArea` hull that can take orders, ties by
   fleet list order (reverse scan, strict `>`); B1p and B3y are both 1,378 cells, so with B1p first a
   screen commands and reads Centre (2/4/2/2). B1p last is required for 3/3/2/2.
+- **Mechanism, and what is not separable:** `fb_evo3` reads 2 screen / 4 centre / 2 / 2 because B1p is first
+  in its list, so a 1,378-cell `B3v` commands and takes the centre slot; the line reads 3/3/2/2. In `fb_evo3`
+  the fleet collapses onto the planet (t=480: our hulls 1.1-4.5 km, batteries dragged to 5.3-7.8 km where
+  `HVTurret_3x3` takes 80 modules off them in seed 3333); in `fb_flankline` it holds 4.7-9.5 km and the
+  batteries are never hit in any seed. Three things changed at once (screen gun, wing kit, command order),
+  and this data cannot price them apart - the ablation that would is one flight of the same ten with the two
+  `FlakAA` off the wing.
 - **`fb_flanklineF`** = same ten + `orders=9450` (the screen's 0.9 x 10,500 standoff): medians
   identical, seed 1111 8 kills against 6. The order leash is the only fleet-level range knob in the
   harness and is neutral; it is not a focus-fire point.
