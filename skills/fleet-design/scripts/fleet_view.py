@@ -100,6 +100,13 @@ ARMS = [
     # wings Centre; B4v adds the 2x2 warp that clears the 10,000 gate.
     ("fb_sortA", "Wings sorted centre (B4u)", 900),
     ("fb_sortB", "Wings centre + gate warp (B4v)", 900),
+    # 2026-12-07, the flank line: the screen carries a 10,500 m mass driver so `Artillery` holds it
+    # at 9,450 m, the centre keeps 12,500/15,000 m (up to +43 %), and the four wings carry a
+    # 12,000 m missile, point defence and 8,000 m artillery - 200 m under the fleet range mean, so
+    # the sort leaves them on Left/Right. The F arm is the same ten with the order leash set to the
+    # screen's 9,450 m standoff, the fleet-level "focus at the screen's range" knob.
+    ("fb_flankline", "Flank line: short screen, support wings", 900),
+    ("fb_flanklineF", "Flank line + 9.45 km order leash", 900),
 ]
 
 

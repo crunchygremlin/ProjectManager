@@ -1,5 +1,32 @@
 # ship lab
 
+## 2026-12-07 (flank line: short screen, long centre, support wings - 70/70 kept)
+
+- **Built the line the sort can hold.** `FB B3y Screen` (6 x `DualMassDriver_2x5` 10,500 m in the
+  BigCannon 3x8 recess, 532 armour cells, 5,282) and `FB B4w Support` (B4p + 4 x `RocketLauncher`
+  12,000 m 1x1 + 2 x `FlakAA Cannon` 4,000 m, 30 armour, 844). `MassDriver` had to join
+  `FRONT_KEEP` or `plate_front` carves the new bow guns. The 12,000 m rocket is the only missile
+  that stays under the fleet mean; the 13,000 m `MissileLauncher1x3` is what sorted the wings Centre
+  in `fb_sortA`.
+- **Arm `fb_flankline`** (7 seeds, 900 s): 2 x `B2q` + 3 x `B3y` + 4 x `B4w` + `B1p` **last**.
+  Sort reads **3 screen / 3 centre / 2 left / 2 right**; range mean **12,200 m** (wing 12,000 is
+  200 m under it). Artillery standoffs: screen 9,450, wing 10,800, flagship 11,250, battery 13,500.
+- **Result: kept 10/10 in all 7 seeds, 0 to replace** - the first role fleet with no losses. Kills
+  62/70 (median 9, range 6-10); first damage screen 18 s, wing 20-54 s, flagship 19-28 s, every hull
+  ends 0.92-1.00 hp. `fb_evo3`: 66 kills, 68 kept, 10,648 to replace. `fb_gen3fleet`: 70 kills, 68
+  kept, 6,080. `fb_sortA`: 56 kills, 67 kept, 6,848.
+- **Why the kills stop:** both `B2q` end in `Resupply` with ordnance 0 in every seed and the wings
+  reach 0.01-0.04 (32 rocket rounds), so one enemy survives in 5 seeds. This is the known battery
+  magazine/retreat rule, not the sort.
+- **Command tie:** the command ship is the largest `SurfaceArea` hull that can take orders, ties by
+  fleet list order (reverse scan, strict `>`); B1p and B3y are both 1,378 cells, so with B1p first a
+  screen commands and reads Centre (2/4/2/2). B1p last is required for 3/3/2/2.
+- **`fb_flanklineF`** = same ten + `orders=9450` (the screen's 0.9 x 10,500 standoff): medians
+  identical, seed 1111 8 kills against 6. The order leash is the only fleet-level range knob in the
+  harness and is neutral; it is not a focus-fire point.
+- Fleet cost 30,699 (evo3 30,441). Arms registered in `fleet_view.py`; page rebuilt at 92 flights.
+  Skill row F78.
+
 ## 2026-12-07 (sort pass: moving the wings out of Left/Right costs ten kills)
 
 - **The four `B4p` wings are the fleet's only Left/Right hulls**, and the rule is narrow:
