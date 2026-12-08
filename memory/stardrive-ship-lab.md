@@ -1,5 +1,37 @@
 # ship lab
 
+## 2026-12-07 (health margin + comparison: B1r and three defender pools)
+
+- **(a) Health margin bought.** `FB B1r Flagship` = `FB B1q Flagship` + **89 `Crystal Armor Small`** in the
+  empty O cells (+676k hp, +445 production, cost 4,524 -> 4,969) and `ShipCategory` set to **Kamikaze** so
+  the hull holds the line through damage instead of breaking off at the 0.85 Unclassified health threshold.
+  The 570 `Internal Bulkhead` on I/IO are unchanged; the 89 O cells were the only empty cells left. Sort
+  unchanged (same guns, range, defence class: 3 screen / 3 centre / 2 left / 2 right) and the pace gate still
+  clears (10.94M thrust, same as B1q, over the 10,000 m/s gate). `sustain_fit` + `fill_free` produce it
+  reproducibly in `build_human_billet.py`; 40 prior designs rebuild byte-identical.
+- **(a) Result: the retreat is gone, the dying is not.** Against the stock billet pool B1r keeps 9-10/10
+  (median 10) and 10/10 kills in all 3 seeds (vs B1q's 10/10 in 7 seeds - no regression, slightly better
+  hp 9.64 vs 8.8). Against G3 generalists B1r keeps 8-9/10 with 10/10 kills but the flagship still dies in
+  2 of 3 seeds (t=307 and t=610, hp 0.54 and 0.37) - Kamikaze stopped the 0.85 retreat but the G3 pool is
+  tougher than the bulkheads+armour can absorb. Against G4 generalists the flagship dies in all 3 seeds
+  (t=481, 708, 722, hp 0.43-0.58).
+- **(b) Comparison: three defender pools, same sustained ten.** Same escort (B2t x2, B3y x3, B4w x4, B1r)
+  against three different defenders:
+  - **Stock billets (FB B1/B2/B3/B4):** 9-10/10 kept, 10/10 kills, 0-1 hulls lost, median hp 9.64.
+  - **G3 generalist (10 x FB G3):** 8-9/10 kept, 10/10 kills, 1-2 hulls lost, median hp 7.66.
+  - **G4 generalist (10 x FB G4):** 3-7/10 kept, 4-10 kills, 3-7 hulls lost, median hp 3.66.
+  The G4 pool is the hard test: filled internal cells (bulkheads) and 198 armour cells make it far more
+  durable, and the sustained line's 24/s production cannot out-trade it. The line is solid against stock and
+  G3; G4 is where it breaks.
+- **Conclusion: core solid for stock/G3, not for G4.** The sustained line (B2t/B3y/B4w/B1r) clears every
+  stock and G3 defender it meets, keeps 8-10/10, and never runs dry (magazines end full, state
+  `AwaitingOrders`). Against G4 generalists it loses 3-7 hulls and kills drop to 4-10. The next lever is
+  either (i) more production on the batteries/flagship to out-trade G4, or (ii) the E1 pincer code change
+  (deferred) so the wings can flank instead of tanking. The 3-seed rows above should be upgraded to 7 seeds
+  before quoting them.
+- Arms registered: `fb_evolve2`, `fb_evolve2bil`, `fb_evolve2g4` added to `fleet_view.py`; page rebuilt
+  at 108 flights (7.86 MB).
+
 ## 2026-12-07 (sustained line: the magazine was the missing kills - 70/70 killed, 0 lost)
 
 - **What the flank line left on the table, per hull.** Reading `fb_flankline`'s 7 logs at 900 s: both

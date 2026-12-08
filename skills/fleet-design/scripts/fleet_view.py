@@ -114,6 +114,12 @@ ARMS = [
     # and standoff and trade the burst magazine for production (4 and 3 LargeFabricator, magazines
     # cut to the 75 s resupply limit). Same ten hulls, same sort 3/3/2/2.
     ("fb_evolve1", "Sustained line: fabricator batteries and flagship", 900),
+    # 2026-12-07, the health-margin and comparison pass: B1r adds 89 O-cell armour cells and a
+    # Kamikaze category to the sustained flagship (no longer retreats at 0.85), tested against
+    # three defender pools - the stock billet garrison, the G3 generalist and the G4 generalist.
+    ("fb_evolve2", "Sustained line + health margin vs G3 generalist", 900),
+    ("fb_evolve2bil", "Sustained line + health margin vs stock billets", 900),
+    ("fb_evolve2g4", "Sustained line + health margin vs G4 generalist", 900),
 ]
 
 
