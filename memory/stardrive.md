@@ -2,6 +2,39 @@
 
 Canonical copy: `/mnt/fire/StarDrive` (btrfs, NVMe). Remote `TeamStarDrive/StarDrive`, branch `main`.
 
+## 2026-12-09 (skill single-sourced: combat-data is logs only)
+
+- `combat-data/skills/llm-ship-construction/` is now a **symlink mirror** of
+  `~/Code/stardrive-ship-lab/skill/` (+ README stub), committed here as `59e1e2051`
+  (path-limited; the staged BlackBox `docs/code-findings.md` work stayed untouched and uncommitted).
+- Moved to ship-lab (commit `4abae69`, not pushed): `evolution/`, `nn/`, `BOMBER-SCENARIOS.md`,
+  `kestrel{,5}-report.md`, `ANALYSIS-PROMPT.md`, `fleet-lab/README.md`, 36 tool `.py`/`.sh`,
+  7 fleet-lab scripts. Fire paths kept live as **symlinks**, so no path broke; generated
+  lineage JSON (gen1-4, era1, pools, piles, lin-*) stays here with the logs.
+- Rule now: combat-data holds flight/arena/duel logs + specs + designs only. Skill edits go to
+  ship-lab `skill/SKILL.md` + `references/<register>/`; add one §10b index row per new register.
+- Plan + manifest: `~/Code/stardrive-ship-lab/plan/move-{plan.md,manifest.tsv}`.
+
+
+## 2026-12-08 (BlackBox 00101 merged, rebuilt, deployed; telemetry untouched)
+
+- Fetched `origin/main` (`bc0154398`, tag `jupiter-patch-1.60.00101`), stashed tracked+untracked
+  local work, merged into local `main` (merge `5fd4b24e5`; local was 69 ahead / 6 behind).
+  **Not pushed.** Sole pop conflict: `docs/code-findings.md` — upstream Item 42 kept, local
+  deferred-return Item 42 renumbered to 43; markers cleared, file staged.
+- Upstream 00101 (6 commits `6bdc7dfde`..`bc0154398`): AllowBoarding carrier button + shuttle
+  recall (#577), RestrictAIPlayerInteraction speed ramp, colony scrap-on-right-click/planet-view-close
+  (#564), ordered-target fix, boarding texts, PR #579. Ship_Game 16 files, UnitTests 8 — no
+  combat-telemetry/combat-math file touched.
+- Preserved untouched (still modified, uncommitted): `Ship_Game/Ships/CombatTelemetry.cs`,
+  `UnitTests/Planets/PlanetScenarioTests.cs`, `UnitTests/Ships/CombatDataCollectionTests.cs`,
+  `UnitTests/StarDriveTestContext.cs`.
+- **SDK is `/mnt/fire/.dotnet8/dotnet` (8.0.428)** — wine prefixes (`/mnt/fire/.wine-stardrive`,
+  STSA prefixes) have runtime only, never build there. Build (cwd `/mnt/fire/StarDrive`):
+  `/mnt/fire/.dotnet8/dotnet build StarDrive.csproj -c Debug -p:EnableWindowsTargeting=true`
+  → `game/StarDrive.dll` (4.4M). Deployed to all 4 STSA installs
+  (`~/Code/STSA-Ship/stardrives/stardrive{1..4}/game/StarDrive.dll`). UnitTests not rebuilt/run.
+
 ## 2026-12-07 (the fleet sort: how a hull lands on a flank, and why the range knob is the standoff knob)
 
 - **`Fleet.SortIntoFlanks`** (`Fleet.cs:397-437`) is a first-match-wins chain: role != Warship -> Rear,
