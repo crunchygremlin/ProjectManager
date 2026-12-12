@@ -1,16 +1,17 @@
 # Projects
 
-Generated 2026-12-09 21:32 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-12 01:14 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/STSA-Ship` | main | 2026-12-04 | 17 | 96 | 2026-12-08 23:58 docs/stsa-data.json |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-09 | 0 | 0 | 2026-12-09 21:31 skill/SKILL.md |
+| `~/Code/lab-core` | main | 2026-12-09 | 7 | 3 | 2026-12-12 01:13 templates/lockbox.md |
+| `~/Code/STSA-Ship` | main | 2026-12-04 | 17 | 96 | 2026-12-12 00:31 stardrives/stardrive4/game/Mods/Star Trek/Weapons/Torpedoes/vulcan/vul_torpedo_bomb_mk1.xml |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-11 | 4 | 5 | 2026-12-12 01:14 skill/references/movement/m4-damage-map.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-12-08 00:06 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-09 | 2 | 683 | 2026-12-09 21:31 game/blackbox.log |
+| `/mnt/fire/StarDrive` | main | 2026-12-09 | 2 | 753 | 2026-12-10 12:28 game/Content/ShipDesigns/Prototypes/LLM Kulrathi Talon Fast.design |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -18,8 +19,22 @@ Generated 2026-12-09 21:32 by `projects.sh`. Refresh after a session: `~/Code/pr
 Uncommitted work, newest first. Anything older than a couple of weeks is
 probably archaeology - commit it, move it, or delete it.
 
+### ~/Code/lab-core
+
+- (deleted, unstaged)  skills/fleet-design/SKILL.md
+- (deleted, unstaged)  projects.sh
+- (deleted, unstaged)  PROJECTS.md
+- (deleted, unstaged)  memory/stsa-ship.md
+- (deleted, unstaged)  memory/README.md
+- (deleted, unstaged)  memory/orchestrator.md
+- (deleted, unstaged)  memory/lab-core.md
+- (deleted, unstaged)  lab-core
+- (deleted, unstaged)  .gitignore
+- (deleted, unstaged)  AGENTS.md
+
 ### ~/Code/STSA-Ship
 
+- 2026-12-10 18:32  README.md
 - 2026-12-08 23:58  docs/stsa-data.json
 - 2026-12-08 23:58  docs/status.md
 - 2026-12-08 23:58  docs/status.html
@@ -31,7 +46,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-08 23:56  designs/LLM-B'rel Bomber mk1.design
 - 2026-12-08 23:54  specs/mod-patches/0004-dead-module-unlocks.py
 - 2026-12-08 23:12  specs/cluster-board.md
-- 2026-12-08 23:12  README.md
 - 2026-12-08 22:25  specs/pack-readme.md
 - 2026-12-08 22:24  tools/build-page.py
 - 2026-12-03 23:20  docs/lines.html
@@ -134,6 +148,18 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-02 20:57  specs/bench-probe.txt
 - 2026-12-02 20:57  specs/bench-ladder.json
 
+### ~/Code/stardrive-ship-lab
+
+- 2026-12-12 01:14  mcp/catalog.js
+- 2026-12-12 01:13  skill/SKILL.md
+- 2026-12-12 01:13  skill/references/meta/runs
+- 2026-12-12 01:13  skill/references/meta/lockbox.md
+- 2026-12-12 01:13  skill/references/meta/evidence.md
+- 2026-12-12 01:13  skill/references/meta/chronicle.md
+- 2026-12-12 01:13  skill/references/meta/attempt-index.md
+- 2026-12-12 00:32  skill/references/mods/stsa/clusters/c11-species8472.md
+- 2026-12-11 23:35  skill/references/mods/stsa/00-index.md
+
 ### ~/Code/era-explorer
 
 - 2026-11-29 05:01  era-scan.py
@@ -195,12 +221,77 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
-- 2026-12-09 21:31  combat-data/tools/shard-run.sh
-- 2026-12-09 21:31  combat-data/tools/fly-serial.sh
-- 2026-12-09 21:31  combat-data/tools/fly-chunks.sh
-- 2026-12-09 21:31  combat-data/skills/llm-ship-construction/references/strategies/SCHEMA.md
-- 2026-12-09 21:31  combat-data/skills/llm-ship-construction/references/movement/SCHEMA.md
-- 2026-12-09 21:31  combat-data/skills/llm-ship-construction/references
+- 2026-12-10 12:28  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Talon Fast.design
+- 2026-12-10 12:28  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Mauler GFast.design
+- 2026-12-10 12:27  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Yamamoto Guns.design
+- 2026-12-10 12:27  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Razor Fast.design
+- 2026-12-10 12:27  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Ravager Guns.design
+- 2026-12-10 12:27  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Mauler Guns.design
+- 2026-12-10 12:27  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Mauler Art.design
+- 2026-12-10 12:25  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Fang Tri.design
+- 2026-12-10 12:25  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Fang Mag.design
+- 2026-12-10 12:25  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Fang Ion.design
+- 2026-12-10 12:25  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Fang Fast.design
+- 2026-12-10 12:25  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Fang Arm.design
+- 2026-12-10 03:24  game/Content/ShipDesigns/Prototypes/LLM Vulfen TypeXIX.design
+- 2026-12-10 03:24  game/Content/ShipDesigns/Prototypes/LLM Remnant XenoFighter.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Vulfen TypeXIII.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Vulfen TypeX.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Vulfen TypeVII.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Vulfen TypeIII.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Vulfen TypeI.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Terran LightCarrier.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Terran Hunter.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Terran HeavyGunboat.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Terran Dreadnought.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Remnant XenoHeavyCruiser.design
+- 2026-12-10 03:23  game/Content/ShipDesigns/Prototypes/LLM Remnant XenoGunship.design
+- 2026-12-10 03:22  game/Content/ShipDesigns/Prototypes/LLM Remnant XenoCruiser.design
+- 2026-12-10 03:22  game/Content/ShipDesigns/Prototypes/LLM Remnant Behemoth.design
+- 2026-12-10 03:21  game/Content/ShipDesigns/Prototypes/LLM Remnant AncientFrigate.design
+- 2026-12-10 03:21  game/Content/ShipDesigns/Prototypes/LLM Ralyeh Zion.design
+- 2026-12-10 03:20  game/Content/ShipDesigns/Prototypes/LLM Ralyeh Sceptre.design
+- 2026-12-10 03:20  game/Content/ShipDesigns/Prototypes/LLM Ralyeh Missionary.design
+- 2026-12-10 03:20  game/Content/ShipDesigns/Prototypes/LLM Ralyeh Inquisitor.design
+- 2026-12-10 03:20  game/Content/ShipDesigns/Prototypes/LLM Ralyeh Godcaller.design
+- 2026-12-10 03:20  game/Content/ShipDesigns/Prototypes/LLM Ralyeh Acolyte.design
+- 2026-12-10 03:20  game/Content/ShipDesigns/Prototypes/LLM Pollops Thorn.design
+- 2026-12-10 03:20  game/Content/ShipDesigns/Prototypes/LLM Pollops Thicket.design
+- 2026-12-10 03:20  game/Content/ShipDesigns/Prototypes/LLM Pollops Fern.design
+- 2026-12-10 03:20  game/Content/ShipDesigns/Prototypes/LLM Pollops Entangler.design
+- 2026-12-10 03:19  game/Content/ShipDesigns/Prototypes/LLM Pollops CorpseFlower.design
+- 2026-12-10 03:19  game/Content/ShipDesigns/Prototypes/LLM Pollops Chrysalis.design
+- 2026-12-10 03:19  game/Content/ShipDesigns/Prototypes/LLM Opteris Worker.design
+- 2026-12-10 03:19  game/Content/ShipDesigns/Prototypes/LLM Opteris Soldier.design
+- 2026-12-10 03:19  game/Content/ShipDesigns/Prototypes/LLM Opteris Queen.design
+- 2026-12-10 03:19  game/Content/ShipDesigns/Prototypes/LLM Opteris Hiver.design
+- 2026-12-10 03:19  game/Content/ShipDesigns/Prototypes/LLM Opteris Drone.design
+- 2026-12-10 03:19  game/Content/ShipDesigns/Prototypes/LLM Opteris Chitin.design
+- 2026-12-10 03:19  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Yamamoto.design
+- 2026-12-10 03:18  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Talon.design
+- 2026-12-10 03:18  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Razor.design
+- 2026-12-10 03:18  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Ravager.design
+- 2026-12-10 03:18  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Mauler.design
+- 2026-12-10 03:18  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Fang.design
+- 2026-12-10 03:18  game/Content/ShipDesigns/Prototypes/LLM Draylok Wisp.design
+- 2026-12-10 03:18  game/Content/ShipDesigns/Prototypes/LLM Draylok Warbird.design
+- 2026-12-10 03:18  game/Content/ShipDesigns/Prototypes/LLM Draylok Sentinel.design
+- 2026-12-10 03:17  game/Content/ShipDesigns/Prototypes/LLM Draylok Scythe.design
+- 2026-12-10 03:17  game/Content/ShipDesigns/Prototypes/LLM Draylok Crescent.design
+- 2026-12-10 03:17  game/Content/ShipDesigns/Prototypes/LLM Draylok BirdofPrey.design
+- 2026-12-10 03:17  game/Content/ShipDesigns/Prototypes/LLM Draugar DraugFighter.design
+- 2026-12-10 03:17  game/Content/ShipDesigns/Prototypes/LLM Draugar DraugFighterAdvanced.design
+- 2026-12-10 03:17  game/Content/ShipDesigns/Prototypes/LLM Corsair HeavyFrigate.design
+- 2026-12-10 03:17  game/Content/ShipDesigns/Prototypes/LLM Corsair CorsairFlagShip.design
+- 2026-12-10 03:17  game/Content/ShipDesigns/Prototypes/LLM Cordrazine Ving.design
+- 2026-12-10 03:16  game/Content/ShipDesigns/Prototypes/LLM Cordrazine Storving.design
+- 2026-12-10 03:16  game/Content/ShipDesigns/Prototypes/LLM Cordrazine Mordaving.design
+- 2026-12-10 03:16  game/Content/ShipDesigns/Prototypes/LLM Cordrazine Metving.design
+- 2026-12-10 03:16  game/Content/ShipDesigns/Prototypes/LLM Cordrazine Litving.design
+- 2026-12-10 03:16  game/Content/ShipDesigns/Prototypes/LLM Cordrazine Dodaving.design
+- 2026-12-10 02:53  game/Content/ShipDesigns/Prototypes/LLM Wasp Tri.design
+- 2026-12-10 02:52  game/Content/ShipDesigns/Prototypes/LLM Ion Fighter.design
+- 2026-12-10 02:51  game/Content/ShipDesigns/Prototypes/LLM Polaron Fighter.design
 - 2026-12-09 21:03  game/Content/ShipDesigns/Prototypes/FB Worker MicroTorpedo Mk2.design
 - 2026-12-09 20:35  Ship_Game/Ships/ShipModule.cs
 - 2026-12-09 20:35  game/StarDrive
@@ -214,10 +305,6 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-09 00:38  game/Content/ShipDesigns/Prototypes/FB CV LongRange.design
 - 2026-12-09 00:27  UnitTests/combat-data
 - 2026-12-09 00:22  game/Content/ShipDesigns/Prototypes/FB B6 Escort.design
-- 2026-12-08 23:11  combat-data/skills/llm-ship-construction/references/mods/stsa/tech-strategies.md
-- 2026-12-08 23:11  combat-data/skills/llm-ship-construction/references/mods/stsa/notes.md
-- 2026-12-08 23:11  combat-data/skills/llm-ship-construction/references/mods/stsa/ladder.md
-- 2026-12-08 23:11  combat-data/skills/llm-ship-construction/references/mods/stsa/00-index.md
 - 2026-12-08 22:29  UnitTests/StarDriveTestContext.cs
 - 2026-12-08 22:29  UnitTests/Ships/CombatDataCollectionTests.cs
 - 2026-12-08 22:29  StarDrive.csproj
@@ -910,26 +997,4 @@ probably archaeology - commit it, move it, or delete it.
 - 2026-12-08 22:29  blackbox-check.log.old
 - 2026-12-08 22:29  blackbox-check.log
 - 2026-12-08 22:29  AGENTS.md
-- 2026-12-06 02:06  combat-data/skills/llm-ship-construction/references/fleet/SCHEMA.md
-- 2026-12-06 01:22  combat-data/skills/llm-ship-construction/references/fleet/f1-scenarios.md
-- 2026-12-05 17:32  combat-data/skills/llm-ship-construction/references/movement/m3-warp-power.md
-- 2026-12-05 17:31  combat-data/skills/llm-ship-construction/references/movement/m1-warp-end.md
-- 2026-12-05 14:36  combat-data/skills/llm-ship-construction/references/movement/m2-planet-inhibition.md
-- 2026-12-03 23:26  combat-data/skills/llm-ship-construction/references/strategies/tech-strategies.md
-- 2026-12-03 23:26  combat-data/skills/llm-ship-construction/references/mods/SCHEMA.md
-- 2026-12-03 23:21  combat-data/skills/llm-ship-construction/references/strategies/s3-beam-gunline.md
-- 2026-12-03 23:21  combat-data/skills/llm-ship-construction/references/strategies/s2-ordnance-standoff.md
-- 2026-12-03 23:21  combat-data/skills/llm-ship-construction/references/strategies/s1-kinetic-wall.md
-- 2026-12-03 23:21  combat-data/skills/llm-ship-construction/references/strategies/E1.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c9-romulan.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c8-remnant.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c7-orion.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c6-klingon.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c5-freeborg.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c4-dominion.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c3-cardassia.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c2-corsair.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c1-cordrazine.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c11-vulcan.md
-- 2026-12-03 22:04  combat-data/skills/llm-ship-construction/references/mods/stsa/clusters/c10-fed.md
 
