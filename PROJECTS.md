@@ -1,12 +1,12 @@
 # Projects
 
-Generated 2026-12-12 02:01 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-12 02:42 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/lab-core` | main | 2026-12-12 | 7 | 2 | 2026-12-12 02:00 templates/audit.md |
+| `~/Code/lab-core` | main | 2026-12-12 | 8 | 1 | 2026-12-12 02:41 templates/audit.md |
 | `~/Code/STSA-Ship` | main | 2026-12-04 | 17 | 96 | 2026-12-12 00:31 stardrives/stardrive4/game/Mods/Star Trek/Weapons/Torpedoes/vulcan/vul_torpedo_bomb_mk1.xml |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-12 | 3 | 4 | 2026-12-12 02:01 skill/SKILL.md |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-12 | 5 | 1 | 2026-12-12 02:42 skill/references/movement/m4-damage-map.md |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-12-08 00:06 ios/robovm.properties |
@@ -25,10 +25,10 @@ probably archaeology - commit it, move it, or delete it.
 - (deleted, unstaged)  PROJECTS.md
 - (deleted, unstaged)  memory/stsa-ship.md
 - (deleted, unstaged)  memory/orchestrator.md
+- (deleted, unstaged)  memory/lab-core.md
 - (deleted, unstaged)  lab-core/templates/audit.md
 - (deleted, unstaged)  lab-core/SPEC.md
 - (deleted, unstaged)  lab-core/README.md
-- (deleted, unstaged)  lab-core/PLAN.md
 - (deleted, unstaged)  AGENTS.md
 
 ### ~/Code/STSA-Ship
@@ -149,13 +149,12 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/stardrive-ship-lab
 
-- 2026-12-12 02:01  skill/SKILL.md
-- 2026-12-12 02:01  skill/references/meta/runs/2026-12-12-audit.ledger.md
-- 2026-12-12 02:01  skill/references/meta/chronicle.md
-- 2026-12-12 02:01  skill/references/meta/audit.md
-- 2026-12-12 02:01  skill/references/meta/attempt-index.md
-- 2026-12-12 02:01  mcp/test-audit.js
-- 2026-12-12 02:01  mcp/audit.js
+- 2026-12-12 02:42  skill/references/meta/audit.md
+- 2026-12-12 02:41  skill/references/meta/runs/2026-12-12-hub-compaction.ledger.md
+- 2026-12-12 02:41  skill/references/meta/attempt-index.md
+- 2026-12-12 02:41  mcp/test-lab-core.js
+- 2026-12-12 02:41  mcp/test-audit.js
+- 2026-12-12 02:41  mcp/audit.js
 
 ### ~/Code/era-explorer
 

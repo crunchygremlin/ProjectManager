@@ -2,7 +2,8 @@
 
 A small reusable learning structure for projects under `~/Code`:
 phase-separated run ledgers, a one-page chronicle, an attempt index,
-ghost tagging, a lockbox rule, and tiered retrieval. Distilled from
+ghost tagging, a lockbox rule, tiered retrieval, a running two-pass
+audit, and compaction detection. Distilled from
 MOSAN (Sagnelli et al. 2026, *MLST* 7 055009) — see `PLAN.md` for what
 was taken and what was deliberately left behind, and `SPEC.md` for the
 contract. This folder holds shape only; no project numbers live here.
@@ -27,6 +28,9 @@ contract. This folder holds shape only; no project numbers live here.
 9. Add the audit register (`templates/audit.md`) and run it on the
    events in SPEC §8 — RED (repeat fail, any process fail, ≥2
    structure fails) freezes the affected part for deep evaluation.
+10. Add a compaction sentinel + reload protocol to your entry point
+    (SPEC §9): a sentinel line near the top, and the reload steps
+    beside it — re-read entry point, Tier-0 artefact, memory note.
 
 ## Templates
 

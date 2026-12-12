@@ -166,3 +166,24 @@ the failing check ids, and appends one log line per run
 reads AMBER/RED lines; GREEN lines are the cost of the periodic check.
 Hand-evaluated audits (no script) follow the same register, same
 trigger — the script is the instrument, not the audit.
+
+## 9. Compaction detection
+
+Long sessions get compacted; a compacted session that trusts its memory
+acts on a stale copy of the world. Every entry point carries a sentinel
+line near the top:
+
+```
+SENTINEL: <PROJECT>-v1
+```
+
+When the sentinel is absent from the agent's context, the session was
+compacted. The reload protocol — stated in the entry point beside the
+sentinel — is: re-read the entry point, the Tier-0 artefact (chronicle,
+or the hub dashboard + memory note), and the current project's entry
+point; then re-derive the current step from disk, not from memory. A
+sentinel with no reload protocol is a tripwire to nowhere; a reload
+protocol with no sentinel never fires. Projects with their own sentinel
+keep their own protocol; where a hub sentinel also exists, both apply.
+Compaction is an audit trigger event (§8): a reload is followed by an
+audit check of the affected part before new work is recorded against it.

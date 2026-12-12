@@ -21,3 +21,4 @@
 - First instance: `stardrive-ship-lab` (`skill/references/meta/`).
   Registered here per hub rules: `.gitignore` un-ignore, `projects.sh`
   roots, Map row above. Uncommitted at adoption — owner commits.
+- 2026-12-12 — §9 Compaction detection added: hub `HUB-COMPACT-v1` sentinel + reload protocol in `~/Code/AGENTS.md` (re-read entry point, PROJECTS.md, memory/<project>.md, project AGENTS/SKILL/PLAN), SPEC §9, adoption step 10, audit B4 (`SHIPLAB-MCP-v1` pinned by test-lab-core.js). Shiplab keeps its own `SHIPLAB-MCP-v1` protocol; both apply where both exist. Uncommitted at adoption — owner commits.

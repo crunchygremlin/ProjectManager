@@ -22,6 +22,7 @@ content change), never on a calendar.
 | id | expectation | instrument | last result | status |
 |---|---|---|---|---|
 | B1 | every attempt-index row has a `runs/` ledger | row↔file check | | |
+| B2 | compaction reload path exists (sentinel + reload section in entry point; SPEC §9) | `grep SENTINEL` | | |
 
 ## Log (append-only)
 
