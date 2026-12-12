@@ -33,6 +33,7 @@ sensor shift adaptation", *Machine Learning: Science & Technology* 7
 | 4 | Ghost nodes seeding cold-start graphs | `GHOST — unverified in this content` tag on seeded/stale content |
 | 5 | Lockbox held-out set, queried once at the end | `lockbox.md`: champion set; tuning never scores against it |
 | 6 | P1/P2/P3 semantic-memory pools | Retrieval tiers T0/T1/T2 + `pool` field in catalogs |
+| 7 | (hub's own wall rule, generalised) | Running two-pass audit + RED deep-evaluation trigger (SPEC §8) |
 
 ### Do not steal
 
@@ -57,6 +58,7 @@ lab-core/
     chronicle.md         one-page Tier-0 distillation
     attempt-index.md     the attempt table schema
     lockbox.md           champion/lockbox set rules
+    audit.md             two-pass audit register + log
 ```
 
 Core holds *shape only*: no project numbers, no evidence, no laws.
@@ -89,6 +91,9 @@ Core holds *shape only*: no project numbers, no evidence, no laws.
       `mcp/test-client.js` still passes.
 - [ ] Hub registration: `.gitignore` un-ignores `lab-core/`,
       `projects.sh` roots, `memory/README.md` Map row, `memory/lab-core.md`.
+- [ ] Audit instrumented: SPEC §8 trigger implemented as a runnable
+      check (GREEN/AMBER/RED, exit ≠ 0 on RED), register + append-only
+      log live in the adopting project, tests pin the trigger logic.
 
 ## Non-goals
 

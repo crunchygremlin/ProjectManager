@@ -24,6 +24,9 @@ contract. This folder holds shape only; no project numbers live here.
    catalog/search index, add per-entry pool + section offsets.
 8. Wire your end-of-run procedure: ledger append + attempt row +
    chronicle refresh happen *before* the result is reported.
+9. Add the audit register (`templates/audit.md`) and run it on the
+   events in SPEC §8 — RED (repeat fail, any process fail, ≥2
+   structure fails) freezes the affected part for deep evaluation.
 
 ## Templates
 
@@ -33,5 +36,6 @@ contract. This folder holds shape only; no project numbers live here.
 | `templates/chronicle.md` | one-page Tier-0 distillation |
 | `templates/attempt-index.md` | one row per attempt |
 | `templates/lockbox.md` | champion set excluded from tuning |
+| `templates/audit.md` | two-pass audit register + log (SPEC §8) |
 
 First instance: `stardrive-ship-lab` (`skill/references/meta/`).

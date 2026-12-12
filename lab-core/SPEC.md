@@ -103,3 +103,66 @@ that way, do not just merge them.
 Every number in artefacts 1–3 carries its source: the instrument, the
 command, or the file path that printed it. A number without a source
 is a memory, and memories are what this structure exists to replace.
+
+## 8. Audit (running, event-triggered)
+
+A root-level register of everything that should be working, evaluated
+in two passes. NOT calendar-driven — reviews fire on events that
+change the answer: end of a run, a promotion into the frozen steps,
+a compaction reload, a content/version change. A stale "last reviewed"
+date proves nothing.
+
+**Pass A — Structure (does the machinery exist and agree with itself?):**
+required artefacts present (chronicle, attempt index, lockbox, runs/);
+chronicle within its word budget; every `runs/*.ledger.md` has Phases
+1–4 separated; every attempt-index row's evidence path resolves;
+entry-point routing cites only files on disk; catalog/search agree
+with the tree (pools assigned, section offsets land on real headings);
+no live reference to a ghost-tagged file as if it were evidence.
+
+**Pass B — Self-improvement (did we follow our own process?):** every
+kept result has a ledger + index row pair; failed probes stayed OPEN
+(not deleted, not silently dropped); promotions trace matrix →
+capability in one step; chronicle refreshed when a standing lesson
+changed; lockbox never scored during tuning (sign-off queries only);
+BLOCKED blocks emitted on second failure instead of third retries.
+Pass B is the audit of the audit loop itself — a project that only
+checks structure will happily file perfect records of a process
+nobody follows.
+
+**Every check is a row:** `id · pass · expectation · instrument/command
+· last result · status`. The log is append-only; a check's history is
+its rows, never an overwritten cell.
+
+### The trigger (error limit)
+
+Not a bare error count — the hub wall rule generalised: escalate on
+repetition and on process failure, tolerate a single first failure as
+recorded debt.
+
+| state | condition | response |
+|---|---|---|
+| GREEN | no fails | continue; log the pass |
+| AMBER | exactly 1 Pass-A fail, first occurrence | record it with the fix owed; no deep evaluation; must clear by the next audit or it escalates by the 2nd-fail rule |
+| RED → deep evaluation | the SAME check fails a 2nd consecutive time, **or** any Pass-B fail, **or** ≥2 Pass-A fails in one audit | stop and evaluate deeply before more work in the affected part: root-cause in the wall shape (`BLOCKED/CAUSE` with file:line evidence, `LEFT` as a number, `CHOICE` A/B/C-stop). The affected part is **frozen** — no new attempts recorded against it — until the deep evaluation clears it. A RED that is talked past is a process fail in the next Pass B. |
+
+Why B fails trip RED alone: a structure fail is a broken part; a
+process fail is a broken loop, and the broken loop invalidates the
+records the next structure pass would trust. Why repetition trips it:
+one fail is where you learn; the second identical fail is evidence
+the learning did not land — the same reasoning as the hub's
+"emit it on the second failure, not the fifth".
+
+**Clearing a RED:** the deep evaluation's outcome is itself an attempt
+(ledger + index row). The frozen check clears only when it passes on a
+fresh audit run after the fix — intent to fix does not clear it.
+
+### Running it
+
+Where the project has a catalog/script surface, the audit is a
+command, not a read-through: it exits non-zero exactly on RED, prints
+the failing check ids, and appends one log line per run
+(`date · GREEN|AMBER|RED · A:x/y · B:x/y · failing ids`). The human
+reads AMBER/RED lines; GREEN lines are the cost of the periodic check.
+Hand-evaluated audits (no script) follow the same register, same
+trigger — the script is the instrument, not the audit.
