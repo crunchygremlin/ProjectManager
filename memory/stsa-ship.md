@@ -1,4 +1,88 @@
+# STSA-Ship (Star Trek: Shattered Alliance) — DEPRECATED 2026-12-10
+
+- Status: **deprecated project repo**. Knowledge and STSA tools migrated into `~/Code/stardrive-ship-lab/` on 2026-12-10 (Option B: knowledge + scripts; designs/layouts/spec txt/json/html left here as archive).
+- Migrated docs: `ship-lab/skill/references/mods/stsa/records/` (16 md: line-variance, tech-crawl, crawl-ledger, race-lines, cluster-board, instrumentation-knobs, orbital-lines/doctrine, stsa-planet, e4-ships, federation/cardassia/romulan line plans, klingon-line-groups, feature-request-combat-logging #568, klingon-pack-readme).
+- Migrated tools: `ship-lab/scripts/stsa/` (24 py/sh) + `scripts/stsa/mod-patches/` (0001-0004). `tech-crawl.py` not duplicated (identical to `ship-lab/crawl/tech-crawl.py`, sha256 f29d4507).
+- Not migrated (intentional): `designs/` (294), `specs/layouts/` (276), arena/spec txt+json, generated `docs/` html/json, `docs/status.md`+`roster.md` snapshots (0017 numbers already in `mods/stsa/00-index.md`).
+- STSA = Star Trek: Shattered Alliance (StarDrive mod, v1.60.0017 surveyed 2026-12-08). Patches 0001-0004 must be reapplied after reinstall (see migrated mod-patches).
+
+## Prior notes
+
 # STSA-Ship
+## 2026-12-08 (0017 rebuild: broke-fix pass - ours 70->0 broken, dups 123->0; stock 90 remain)
+
+- **Broken 189 -> 90, duplicate_names 123 -> 0, foreign 243 -> 206** (rescan 2026-12-08,
+  `tools/stsa-scan.py` exit 0; designs 3895 -> 3716 incl. removed+deduped copies).
+  All remaining broken are STOCK (LLM broken 70 -> 0). Dead modules 9 -> 3
+  (`MeteorPart`, `TEST_ModuleAmplifier`, `TEST_ModuleShield` - decorative/test junk, left).
+- **Ours fix:** deleted fed/klingons ROOT duplicate copies (identical, 46 names) and
+  Orbital/ root duplicates (Tanaka: repo `designs/orbital/` == install ROOT copies 79/79,
+  Orbital/ folders were stale Dec 3 copies - synced repo->Orbital/, deleted roots in Mods
+  + 452 Content roots). Deleted missing-hull LLM designs for removed races
+  (Draylok/Kulrathi/Opteris/Pollops/Ralyeh - Bloom/Chitin/Claw/Psalm/Talon + Bastion/Rookery
+  O3/O4) from all 4 installs Mods+Content; repo `designs/` archive KEPT untouched.
+  Trimmed our 2 bombers in repo + all installs: `LLM-D7 Bomber mk1` 318->262 cells,
+  `LLM-B'rel Bomber mk1` 60->48 (Modules 35->24: removed 10 armour + 1 CombatEngine_2x1).
+- **Stock fix (idempotent patches, all 4 installs, Mods+Content):**
+  `specs/mod-patches/0003-overflow-trim.py` - armour-only trim to hull slot-count limit
+  (Species8472 mk1s: Brood/Harvester/Hive/Ravager/Scourge/Stinger/Tendril; Sitving x5,
+  Terran-Dreadnought x12, Starfleet_Prototype overflow). Scan-accurate sizing: era-scan
+  counts 0-size modules as 1x1 (`int(N(...) or 1)`), slot tokens = hull cells.
+  `specs/mod-patches/0004-dead-module-unlocks.py` - unlocks UIDs with zero unlocks
+  anywhere: CombatEngine_2x2->FigateEngines; PirateAssaultBay, Pirate Inhibitor,
+  Raider Bay->BattleRaiders; SalvageCargo1x1/2x2->SalvageShips.
+- **Left intentionally (stock, not ours to rewrite wholesale):** 90 stock unbuildable,
+  mostly secret-tech-gated (Ancient/Remnant/Crystal/Fighter-Shield modules - derelict
+  content), plus Mandatory/Prototypes/test junk and Pollops stock Thicket (hull gone).
+  Foreign 206 = stock folder/style naming noise (vulcan/Human folders), not breakage.
+  Hulls-without-tech still 33. No in-game smoke run, no UnitTests run for 0017.
+- **Patches 0001/0002/0003/0004 must be reapplied after any mod reinstall** (0001/0002
+  from before still show as untracked in git; work uncommitted, nothing pushed).
+
+## 2026-12-08 (0017 rebalance tech-check; BlackBox rebuilt+deployed; ship-lab refs updated)
+
+- **0017 is a rebalance, not just a content add.** Diffed pristine 0014 vs installed 0017:
+  surviving hull files byte-identical (266 common, 0 changed; +25 incl. `*_OrbitalHabitat`,
+  `Bor_Diamond_Matrix`; -87 removed-race hulls). ShipModules: 589/803 common files changed;
+  513 UIDs numeric-changed (HP 363, Cost 349, shields resists/Deflection, Accuracy, FoF→360 on
+  cannons, Torpedo HP down e.g. Kling_PhotonTorpedoMk1 12617→7366). Tech files reorganised
+  (313→380 scanned / 368 runtime: 292 tree + 46 secret + 14 hidden + 16 free): old Energy tube
+  files out, `Energy/Cannons*`, `AntiMatter`, `warpcore_*`, `orbital weaponery/*` in.
+  Flags: `UseVanillaRaces` true→false, `EnableHullPlates:true` added, `MaxOpponents` 12→10.
+  Plate (live 0017): generic 2000, Vul 3000, Fed 3045, Bor 2244, Dom 1494, Rom 1476, Car 756,
+  S8472 3000 (new), Kli 950 / Kli_Pla 1045 (was 1628/1791).
+- **Klingon ladder hull rungs unchanged** (re-read live: 0/380/600/1280/1600/2600/4780/6600/
+  11280/14781/23781). Weapon/dps numbers moved — use `tools/tech-line.py --fruit` live, not
+  captured tables. Best-gun 0017: PhotonTorpedoMk1 2750dps rng5000 (reach1000/real1330),
+  Mk2 7800/8000, TriMk1 10000/14000, cloaked_torpedo 26400/17000.
+- **BlackBox 00101 merged + rebuilt + deployed.** `/mnt/fire/.dotnet8/dotnet` is the SDK
+  (8.0.428; wine prefixes have runtime only). `dotnet build StarDrive.csproj -c Debug
+  -p:EnableWindowsTargeting=true` → `game/StarDrive.dll`; copied to all 4 STSA installs.
+  Upstream 00101 touches boarding/carrier UI, colony scrap, speed ramp, tests — no telemetry
+  files; local telemetry changes preserved untouched, nothing pushed.
+- **Crawl/race-line/orbital flight results predate 0017** and are not valid for current
+  Cost/HP until re-flown. `specs/cluster-board.md` header now carries a 0017-superseded caveat.
+  Ship-lab STSA refs (`00-index/ladder/notes/tech-strategies`, SKILL M56) patched to 0017;
+  per-cluster files still carry 0014 numbering (renumber pending, Species8472 file missing).
+
+## 2026-12-08 (STSA updated v1.60.0014 -> v1.60.0017)
+
+- Merged `TeamStarDrive/StarTrekShatteredAlliance` latest 1.60-line release `v1.60.0017`
+  into all four installs (`~/Code/STSA-Ship/stardrives/stardrive{1..4}`); each
+  `Globals.yaml` now reads `Version: "v1.60.0017"`. Reapplied both local patches
+  (`0001` Corsair HeavyFrigate hull, `0002` orbital-tech-inherit) and re-merged/pruned
+  `game/Content` (removed ~707 stale files per install).
+- **0017 removes five races entirely** (Draylok, Kulrathi, Opteris, Pollops, Ralyeh):
+  races 21 -> 16, hulls 352 -> 290, clusters 11 -> 13, techs 319 -> 380, eras 6 -> 8,
+  mod designs 2,099 -> 1,979. Our 440 LLM/KL designs were backed up and restored, but
+  ~70 (Bloom/Chitin/Claw/Psalm/Talon families + Bastion stations for the removed races,
+  hulls `Pollops/*`, `Opteris/*`, `Kulrathi/*`, `Ralyeh/*`, `Draylok/*`) now report
+  "hull file missing" and are unplayable; they remain in `designs/` and the installs
+  for reference. Two Klingon bombers (`LLM-B'rel Bomber mk1`, `LLM-D7 Bomber mk1`) also
+  overflow their (renamed?) hulls. Broken designs 121 -> 189.
+- Docs re-surveyed: `tools/stsa-scan.py` -> `docs/stsa-data.json` (r16/h290/d1979/v1916),
+  `tools/build-page.py` chip bumped to `v1.60.0017`, README status table refreshed,
+  `specs/pack-readme.md` version bumped. Git work in STSA-Ship left uncommitted on purpose.
 
 ## 2026-12-04 (orbitals inherit ship tech; 79 designs; station doctrine)
 
