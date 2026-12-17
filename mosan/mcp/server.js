@@ -13,19 +13,45 @@ const os = require("os");
 const store = require("./store");
 
 const PROTOCOL_VERSION = "2024-11-05";
-const SERVER_INFO = { name: "mosan", version: "0.17.0" };
+const SERVER_INFO = { name: "mosan", version: "0.19.0" };
+
+let sessionModel = null;
+function envModel() {
+  const v = process.env.MOSAN_MODEL;
+  if (typeof v !== "string") return null;
+  const s = v.trim().slice(0, 120);
+  return s || null;
+}
+function modelFromValue(v) {
+  if (typeof v !== "string") return null;
+  const s = v.trim().slice(0, 120);
+  return s || null;
+}
+function effectiveModel(args, meta) {
+  return modelFromValue(args && args.model)
+    || modelFromValue(meta && meta.model)
+    || sessionModel
+    || envModel()
+    || null;
+}
+function stampModel(args, meta) {
+  const m = effectiveModel(args, meta);
+  if (m && !args.model) args.model = m;
+  return m;
+}
 const SENTINEL = "MOSAN-MCP-v1";
 
 const CONTRACT =
   "Usage contract: status first and after compaction; before a long run write step in one line with mosan_state; " +
   "state after each finished step; note for a kept fact, choice or wall; save a note by default, skip only secrets, raw logs or one-off debug chatter with no choice kept; if you state a fact or a choice in your final answer, save a Mosan note for it first; a kept choice includes keeping a default, for example keeping CRLF line ends, or a repeat count or timing bound; end order: closeout, then review, then a notes sweep (list facts and kept choices in your final-answer draft, save a note for each kept choice with no note), then mosan_propose if the review found a skill/rule change, then a final mosan_state as the last call; log after a run you will report; " +
-  "read and propose before a skill/rule edit; before you edit PLAN.md or any skill, rule or instruction file, even in the middle of the work, call mosan_propose first; closeout before every final answer, even when no file changed (text then says what you checked); " +
-  "skill-update contract (like the learning-skill footer): the skill or plan gets only one short sentence with its id plus a (mosan: proposal_id) pointer; the full reason, evidence, check and result stay in the proposal, never copied into the skill; a rejected proposal writes nothing to the skill; " +
+  "read and propose before a skill/rule edit; before you edit PLAN.md or any skill, rule or instruction file, even in the middle of the work, read past proposals for that file/target (mosan_read kind=proposal, file or target), then call mosan_propose first; closeout before every final answer, even when no file changed (text then says what you checked); " +
+  "skill-update contract: the model writes the real rule/change into the skill or plan and adds the proposal ref id on that rule, for example [p_...]: <rule>. The proposal stores the full record: reason, evidence, change, check, result, files and target. A rejected proposal writes nothing to the skill. Before a new change, read old proposals for the same file/target to avoid loops; " +
   "that last state text (last_result) names each proposal id and its status (applied, rejected, or deferred), or says none found; do not end a turn on a review result; review is also the place for helped/blocked/better; " +
   "wrong-project guard: a write to a project whose root does not contain server_cwd is refused; set confirm_root:true only when the user asked you to switch projects; " +
   "for each cause in the last review, file one mosan_propose with from_review set to that review note id; " +
   "a final state (step done/complete/finished, or patch.final true) is refused while any warning is open: fix the warning, file the proposal, or close it rejected with a reason, then write the final state; " +
-  "a review cause you cannot settle this turn: file one mosan_propose with from_review set, status deferred, defer_reason (why it stays open), and defer_until (when or what closes it); a deferred proposal counts as answered for its cause and does not block the final state, but it stays listed in status open_deferred until you set it applied or rejected; the server still cannot force a new turn, defer only makes the open issue legal and visible;";
+  "a review cause you cannot settle this turn: file one mosan_propose with from_review set, status deferred, defer_reason (why it stays open), and defer_until (when or what closes it); a deferred proposal counts as answered for its cause and does not block the final state, but it stays listed in status open_deferred until you set it applied or rejected; the server still cannot force a new turn, defer only makes the open issue legal and visible; " +
+  "each note, proposal and node records the model that made it (model field; from the call argument, the session start, or the MOSAN_MODEL setting; null when unknown);";
 
 const TOOLS = [
   {
@@ -95,8 +121,9 @@ const TOOLS = [
         text: { type: "string", description: "One short fact/decision/lesson." },
         files: { type: "array", items: { type: "string" }, description: "Related file paths." },
         data_ref: { type: "object", description: "Optional pointer to backing data: {path, kind, lines, command, note}." },
-        tags: { type: "array", items: { type: "string" } },
+                tags: { type: "array", items: { type: "string" } },
         meta: { type: "object", description: "Optional small structured fields." },
+        model: { type: "string", description: "Model name that made this note. Optional; the server fills it from the session or MOSAN_MODEL when you omit it." },
       },
       required: ["project", "text"],
     },
@@ -114,6 +141,7 @@ const TOOLS = [
         files: { type: "array", items: { type: "string" }, description: "Files involved." },
         tags: { type: "array", items: { type: "string" } },
         meta: { type: "object", description: "Small structured metrics (counts, scores, ids)." },
+        model: { type: "string", description: "Model name that made this log. Optional; the server fills it from the session or MOSAN_MODEL when you omit it." },
       },
       required: ["project", "text"],
     },
@@ -121,7 +149,7 @@ const TOOLS = [
   {
     name: "mosan_read",
     description:
-      "You need past context, or you are about to edit a skill, rule or instruction file. Search past notes, logs and proposals before you change a rule or debug a repeat fault. Example: before changing a rule, read notes that mention that rule. Returns newest first; filter by kind, tag or contains, or expand one item by id. Skip at session start when mosan_status already returned the recent notes you need.",
+      "You need past context, or you are about to edit a skill, rule or instruction file. Search past notes, logs and proposals before you change a rule or debug a repeat fault. Example: before changing a rule, read proposals for that file or target to see old changes and why. Returns newest first; filter by kind, tag, contains, file, target or from_review, or expand one item by id. Use kind='proposal' with file/target/tag to get change history for one concept in one call. Skip at session start when mosan_status already returned the recent notes you need.",
     inputSchema: {
       type: "object",
       properties: {
@@ -129,11 +157,15 @@ const TOOLS = [
         kind: { type: "string", description: "Filter notes by kind, or 'proposal' to read proposals." },
         id: { type: "string", description: "Expand one note/proposal by id." },
         tag: { type: "string" },
-        contains: { type: "string", description: "Substring match in note text/files." },
-        status: { type: "string", description: "Proposal status filter: proposed|checked|applied|rejected." },
+        contains: { type: "string", description: "Substring match in note/proposal text, reason, target or files." },
+        file: { type: "string", description: "Proposal history filter: file path/name touched by the proposal." },
+        target: { type: "string", description: "Proposal history filter: target file/rule/concept." },
+        from_review: { type: "string", description: "Proposal history filter: review note id." },
+        status: { type: "string", description: "Proposal status filter: proposed|checked|applied|rejected|deferred." },
         limit: { type: "number", description: "Max items (default 20, max 200)." },
         offset: { type: "number" },
         since: { type: "string", description: "ISO timestamp; return notes at or after it." },
+        model: { type: "string", description: "Filter notes/proposals by the model that made them." },
       },
       required: ["project"],
     },
@@ -159,6 +191,7 @@ const TOOLS = [
         data_ref: { type: "object", description: "Optional pointer to backing data: {path, kind, lines, command, note}." },
         tags: { type: "array", items: { type: "string" } },
         meta: { type: "object", description: "Optional small structured fields." },
+        model: { type: "string", description: "Model name that made this closeout note. Optional; the server fills it from the session or MOSAN_MODEL when you omit it." },
       },
       required: ["project", "text"],
     },
@@ -179,6 +212,7 @@ const TOOLS = [
         data_ref: { type: "object", description: "Optional pointer to backing data: {path, kind, lines, command, note}." },
         tags: { type: "array", items: { type: "string" } },
         meta: { type: "object", description: "Optional small structured fields." },
+        model: { type: "string", description: "Model name that made this review note. Optional; the server fills it from the session or MOSAN_MODEL when you omit it." },
       },
       required: ["project"],
     },
@@ -186,7 +220,7 @@ const TOOLS = [
   {
         name: "mosan_propose",
     description:
-      "You are about to edit PLAN.md, a skill, rule or instruction file, even in the middle of the work. Call this first: record target, reason, evidence note ids and the proposed change. When the proposal answers a cause in a review, set from_review to that review note id: one proposal per cause, and the server counts them against the causes in that review. Skill-update contract (like the learning-skill footer): when you apply the change, the skill or plan gets only one short sentence with its id plus a (mosan: proposal_id) pointer; keep the full reason, evidence, check and result here in the proposal, not copied into the skill. If you reject the proposal, write nothing to the skill. After your check, update status to checked, applied or rejected with the result. If you cannot settle a review cause this turn, file it deferred instead of rejected: status deferred, from_review set, defer_reason saying why it stays open, defer_until saying when or what closes it. A deferred proposal counts for its cause and does not block the final state, and it shows in status open_deferred until you apply or reject it later. After the last proposal, the next call must be a final mosan_state; its last_result names each proposal id and its status (applied, rejected, or deferred), or says none found. Example: propose a rule change with the lesson note id as evidence, add one short sentence plus (mosan: p_...) to the skill, then mark it applied after the check passes.",
+      "You are about to edit PLAN.md, a skill, rule or instruction file, even in the middle of the work. First read past proposals for the same file/target (mosan_read kind='proposal', file or target). Then call this to record target, reason, evidence note ids and the proposed change. When the proposal answers a cause in a review, set from_review to that review note id: one proposal per cause, and the server counts them against the causes in that review. The model makes the real skill/plan edit. Put the rule/change in the skill and add the proposal ref id on that rule, for example: [p_...]: <rule>. Keep the full reason, evidence, check and result here in the proposal, not copied into the skill. If you reject the proposal, write nothing to the skill. After your check, update status to checked, applied or rejected with the result. If you cannot settle a review cause this turn, file it deferred instead of rejected: status deferred, from_review set, defer_reason saying why it stays open, defer_until saying when or what closes it. A deferred proposal counts for its cause and does not block the final state, and it shows in status open_deferred until you apply or reject it later. After the last proposal, the next call must be a final mosan_state; its last_result names each proposal id and its status (applied, rejected, or deferred), or says none found.",
     inputSchema: {
       type: "object",
       properties: {
@@ -206,10 +240,61 @@ const TOOLS = [
         files: { type: "array", items: { type: "string" } },
         data_ref: { type: "object" },
         tags: { type: "array", items: { type: "string" } },
+        model: { type: "string", description: "Model name that made this proposal. Optional; set only when you create it. Later updates keep the first model and ignore this field." },
       },
       required: ["project"],
     },
   },
+  {
+    name: "mosan_links",
+    description:
+      "You need the graph around one item. Read incoming and outgoing links for one note, proposal or node id by SQL. Links come from evidence, from_review, files, data_ref, target_file and mentions in text, plus any mosan_link you added by hand. Returns found:false with empty lists when the id is not in this project; it does not reject. Example: read links for a proposal id to see its evidence notes and review.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project: { type: "string" },
+        id: { type: "string", description: "Note, proposal or node id to expand." },
+      },
+      required: ["project", "id"],
+    },
+  },
+  {
+    name: "mosan_node",
+    description:
+      "You create a graph node that is not a note or proposal, for example a knob or a named thing with one short text. Save by default only for kept facts. The node gets an id you can link with mosan_link and read with mosan_links. Use mosan_note for a fact or lesson; use mosan_node only when the item needs a stable id as a graph node.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project: { type: "string" },
+        kind: { type: "string", description: "Node kind, for example knob. Default note." },
+        text: { type: "string", description: "One short statement of the node." },
+        files: { type: "array", items: { type: "string" } },
+        data_ref: { type: "object" },
+        tags: { type: "array", items: { type: "string" } },
+        meta: { type: "object" },
+        model: { type: "string", description: "Model name that made this node. Optional; the server fills it from the session or MOSAN_MODEL when you omit it." },
+        confirm_root: { type: ["boolean", "string"] },
+      },
+      required: ["project", "text"],
+    },
+  },
+  {
+    name: "mosan_link",
+    description:
+      "You add one graph edge by hand between two ids or a file ref. Fields: src, rel, dst. rel is a short verb such as requires, contains, supports or evidence_of. File destinations use file:<path>. Duplicate edges are ignored. Use mosan_links to read the result.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        project: { type: "string" },
+        src: { type: "string" },
+        rel: { type: "string" },
+        dst: { type: "string" },
+        confirm_root: { type: ["boolean", "string"] },
+      },
+      required: ["project", "src", "rel", "dst"],
+    },
+  },
+
 ];
 
 function send(obj) { process.stdout.write(JSON.stringify(obj) + "\n"); }
@@ -308,12 +393,15 @@ function isFinalStatePatch(patch) {
 
 function statusPayload(project, recent) {
   const projects = store.listProjects();
+  const storage = store.storageInfo ? store.storageInfo() : { engine: "json" };
   const payload = {
     sentinel: SENTINEL,
     mcp: SERVER_INFO.name,
     version: SERVER_INFO.version,
     server_cwd: process.cwd(),
     data_root: store.dataRoot(),
+    storage,
+    session_model: sessionModel || envModel() || null,
     project_count: projects.length,
     projects: projects.map((p) => ({ slug: p.slug, name: p.name, updated: p.updated, root: p.root })),
     contract: CONTRACT,
@@ -412,21 +500,53 @@ function handleLog(args) {
     data_ref: args.data_ref,
     tags: args.tags,
     meta: args.meta,
+    model: args.model,
   });
   return textResult(withWarnings({ sentinel: SENTINEL, ok: true, log: rec }, pathWarnings(args.project, args.files, args.data_ref)));
 }
 
 function handleRead(args) {
   if (!args.project) return err("project is required");
-  if (args.kind === "proposal" || args.status) {
-    const out = store.listProposals(args.project, { status: args.status, id: args.id, limit: args.limit });
-    return textResult({ sentinel: SENTINEL, ok: true, type: "proposals", ...out });
+  const wantsProposal = args.kind === "proposal" || args.status || args.file || args.target || args.from_review;
+  if (wantsProposal) {
+    const out = store.listProposals(args.project, {
+      status: args.status, id: args.id, limit: args.limit, model: args.model,
+      file: args.file, target: args.target, tag: args.tag, contains: args.contains, from_review: args.from_review,
+    });
+    const nf = args.id && out.total === 0 ? { found: false, not_found: args.id } : (args.id ? { found: true } : {});
+    return textResult({ sentinel: SENTINEL, ok: true, type: "proposals", ...out, ...nf });
   }
   const out = store.readNotes(args.project, {
-    id: args.id, kind: args.kind, tag: args.tag, contains: args.contains, since: args.since,
+    id: args.id, kind: args.kind, tag: args.tag, contains: args.contains, since: args.since, model: args.model,
     limit: args.limit, offset: args.offset,
   });
-  return textResult({ sentinel: SENTINEL, ok: true, type: "notes", ...out });
+  const nf = args.id && out.total === 0 ? { found: false, not_found: args.id } : (args.id ? { found: true } : {});
+  return textResult({ sentinel: SENTINEL, ok: true, type: "notes", ...out, ...nf });
+}
+
+function handleLinks(args) {
+  if (!args.project) return err("project is required");
+  if (!args.id) return err("id is required");
+  const links = store.getLinks(args.project, args.id);
+  return textResult({ sentinel: SENTINEL, ok: true, type: "links", ...links });
+}
+
+function handleNode(args) {
+  if (!args.project) return err("project is required");
+  if (!args.text) return err("text is required");
+  const guard = rootGuardError(args.project, args.confirm_root);
+  if (guard) return err(guard);
+  const rec = store.appendGenericNode(args.project, args);
+  return textResult(withWarnings({ sentinel: SENTINEL, ok: true, node: rec }, pathWarnings(args.project, args.files, args.data_ref)));
+}
+
+function handleLink(args) {
+  if (!args.project) return err("project is required");
+  if (!args.src || !args.rel || !args.dst) return err("src, rel and dst are required");
+  const guard = rootGuardError(args.project, args.confirm_root);
+  if (guard) return err(guard);
+  const rec = store.addEdge(args.project, args.src, args.rel, args.dst);
+  return textResult({ sentinel: SENTINEL, ok: true, link: rec });
 }
 
 function reviewCauseText(note) {
@@ -595,6 +715,7 @@ function handleCloseout(args) {
     data_ref: args.data_ref,
     tags,
     meta: args.meta,
+    model: args.model,
   });
   const hints = [];
   if (state.goal) {
@@ -631,6 +752,7 @@ function handleReview(args) {
     data_ref: args.data_ref,
     tags,
     meta,
+    model: args.model,
   });
   const hints = [];
   if (isRealCauseText(blocked) || isRealCauseText(better)) hints.push("Next: do the notes sweep if needed, then file one mosan_propose per cause named in blocked/better (a rejected proposal with a reason is fine), then a final mosan_state as the last call. Do not end the turn on this review.");
@@ -645,6 +767,7 @@ function handlePropose(args) {
   const rec = store.upsertProposal(args.project, args);
   const warnings = [];
   if (rec.status === "deferred" && !rec.defer_reason) warnings.push("Deferred proposal " + rec.id + " has no defer_reason. Set defer_reason to why it stays open, and defer_until to when or what closes it.");
+  if (rec.status === "applied" && !rec.result && !rec.check) warnings.push("Applied proposal " + rec.id + " has no check/result. Record how it was checked.");
   return textResult(withWarnings({ sentinel: SENTINEL, ok: true, proposal: rec }, warnings));
 }
 
@@ -653,6 +776,9 @@ function handle(msg) {
   const hasId = id !== undefined && id !== null;
 
   if (method === "initialize") {
+    const ci = params && params.clientInfo;
+    const im = modelFromValue(ci && ci.model) || modelFromValue(params && params._meta && params._meta.model);
+    if (im) sessionModel = im;
     return hasId ? reply(id, {
       protocolVersion: PROTOCOL_VERSION,
       capabilities: { tools: {} },
@@ -671,6 +797,7 @@ function handle(msg) {
     const name = params && params.name;
     const args = (params && params.arguments) || {};
     try {
+      stampModel(args, params && params._meta);
       if (name === "mosan_status") return hasId ? reply(id, handleStatus(args)) : undefined;
       if (name === "mosan_project") return hasId ? reply(id, handleProject(args)) : undefined;
       if (name === "mosan_state") return hasId ? reply(id, handleState(args)) : undefined;
@@ -680,6 +807,9 @@ function handle(msg) {
       if (name === "mosan_closeout") return hasId ? reply(id, handleCloseout(args)) : undefined;
       if (name === "mosan_review" || name === "mosan_survey") return hasId ? reply(id, handleReview(args)) : undefined; // mosan_survey kept as old alias
       if (name === "mosan_propose") return hasId ? reply(id, handlePropose(args)) : undefined;
+      if (name === "mosan_links") return hasId ? reply(id, handleLinks(args)) : undefined;
+      if (name === "mosan_node") return hasId ? reply(id, handleNode(args)) : undefined;
+      if (name === "mosan_link") return hasId ? reply(id, handleLink(args)) : undefined;
       return hasId ? replyError(id, -32602, `unknown tool: ${name}`) : undefined;
     } catch (e) {
       log("tool error", name, e && e.message);

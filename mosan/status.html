@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mosan status — shiplab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --ok:#3fb950; --warn:#d29922; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--text); padding:20px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  h2 { font-size:14px; margin:22px 0 8px; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .stat { text-align:center; }
+  .stat b { display:block; font-size:26px; }
+  .stat span { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+  .note { border-left:3px solid var(--accent); padding:8px 12px; margin:8px 0; background:#1c2333; border-radius:0 6px 6px 0; }
+  .note .meta { color:var(--muted); font-size:12px; }
+  .note.recent { border-left-color:var(--ok); }
+  .note.dim { opacity:.55; }
+  code { background:#21262d; padding:1px 5px; border-radius:4px; font-size:13px; }
+  ul { margin:6px 0; padding-left:20px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; border:1px solid var(--line); font-size:12px; color:var(--muted); margin-right:4px; }
+  .pill.ok { color:var(--ok); border-color:var(--ok); }
+  #err { color:#f85149; }
+  pre { white-space:pre-wrap; word-break:break-word; }
+</style>
+</head>
+<body>
+<h1>Mosan status — shiplab</h1>
+<div class="sub">Auto-refresh every 30 seconds. Shows notes from the last 5 minutes first, then the full log.<br>
+<span id="updated">Loading…</span> · <span id="window"></span></div>
+<div id="err"></div>
+<div id="app">Loading data…</div>
+
+<script>
+// Mosan status page. Reads the store files directly via file:// fetch where allowed,
+// otherwise falls back to a local JSON feed. See README note in mosan/status.html header:
+// serve this folder with a static server, or open with --allow-file-access-from-files.
+// Data paths are relative to this file: ../.mosan/projects/shiplab/
+const PROJECT = "shiplab";
+const WINDOW_MS = 5 * 60 * 1000;
+const REFRESH_MS = 30000;
+
+function esc(s){ return String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function fmtAge(ms){ const s=Math.round(ms/1000); if(s<60) return s+"s ago"; const m=Math.round(s/60); if(m<60) return m+"m ago"; const h=Math.round(m/60); if(h<24) return h+"h ago"; return Math.round(h/24)+"d ago"; }
+function fmtTime(iso){ try{ return new Date(iso).toUTCString(); }catch{ return iso; } }
+
+async function fetchJson(url){
+  const r = await fetch(url, {cache:"no-store"});
+  if(!r.ok) throw new Error(url+" HTTP "+r.status);
+  return r.json();
+}
+async function fetchJsonl(url){
+  const r = await fetch(url, {cache:"no-store"});
+  if(!r.ok) throw new Error(url+" HTTP "+r.status);
+  const t = await r.text();
+  return t.split("\n").filter(Boolean).map(l=>{ try{return JSON.parse(l);}catch{return null;} }).filter(Boolean);
+}
+
+async function load(){
+  const base = "../.mosan/projects/" + PROJECT + "/";
+  const [state, notes, props] = await Promise.all([
+    fetchJson(base+"state.json"),
+    fetchJsonl(base+"notes.jsonl"),
+    fetchJson(base+"proposals.json").catch(()=>({proposals:[]})),
+  ]);
+  const now = Date.now();
+  const cutoff = now - WINDOW_MS;
+  const sorted = notes.slice().sort((a,b)=> String(b.ts).localeCompare(String(a.ts)));
+  const recent = sorted.filter(n=> Date.parse(n.ts) > cutoff);
+  const older = sorted.filter(n=> !(Date.parse(n.ts) > cutoff));
+
+  const counts = {};
+  for(const n of notes) counts[n.kind]=(counts[n.kind]||0)+1;
+  const openProps = (props.proposals||[]).filter(p=>p.status==="proposed"||p.status==="checked");
+
+  document.getElementById("updated").textContent = "Last checked: " + new Date().toUTCString();
+  document.getElementById("window").textContent = "5-minute window: " + recent.length + " note(s)";
+
+  let h = "";
+  h += '<div class="card"><div class="grid">';
+  h += '<div class="stat"><b>'+notes.length+'</b><span>notes total</span></div>';
+  h += '<div class="stat"><b>'+recent.length+'</b><span>in last 5 min</span></div>';
+  h += '<div class="stat"><b>'+Object.keys(counts).length+'</b><span>kinds</span></div>';
+  h += '<div class="stat"><b>'+(props.proposals||[]).length+'</b><span>proposals</span></div>';
+  h += '<div class="stat"><b>'+openProps.length+'</b><span>open</span></div>';
+  h += '</div></div>';
+
+  h += '<div class="card"><h2 style="margin-top:0">State</h2>';
+  h += '<div><b>Step:</b> '+esc(state.step||"(none)")+'</div>';
+  h += '<div><b>Next:</b> '+esc(state.next||"(none)")+'</div>';
+  h += '<div><b>Last result:</b> '+esc(state.last_result||"(none)")+'</div>';
+  h += '<div class="sub">Updated '+esc(state.updated||"?")+' · '+esc(fmtAge(now-Date.parse(state.updated)))+'</div>';
+  if((state.open_questions||[]).length){
+    h += '<b>Open questions</b><ul>';
+    for(const q of state.open_questions) h += '<li>'+esc(q)+'</li>';
+    h += '</ul>';
+  }
+  if((state.active_files||[]).length){
+    h += '<div><b>Active files:</b> '+state.active_files.map(f=>'<code>'+esc(f)+'</code>').join(" ")+'</div>';
+  }
+  h += '</div>';
+
+  function noteHtml(n, cls){
+    const age = fmtAge(now - Date.parse(n.ts));
+    let s = '<div class="note '+cls+'"><div class="meta">'+esc(n.ts)+' · '+age+' · kind <b>'+esc(n.kind)+'</b>';
+    if(n.tags&&n.tags.length) s += ' · '+n.tags.map(t=>'<span class="pill">'+esc(t)+'</span>').join("");
+    s += '</div><div>'+esc(n.text)+'</div>';
+    if(n.files&&n.files.length) s += '<div class="meta">Files: '+n.files.map(f=>'<code>'+esc(f)+'</code>').join(" ")+'</div>';
+    if(n.data_ref) s += '<div class="meta">data_ref: <code>'+esc(JSON.stringify(n.data_ref))+'</code></div>';
+    if(n.meta && Object.keys(n.meta).length) s += '<div class="meta">meta: <code>'+esc(JSON.stringify(n.meta))+'</code></div>';
+    s += '</div>';
+    return s;
+  }
+
+  h += '<h2>Last 5 minutes ('+recent.length+')</h2>';
+  h += recent.length ? recent.map(n=>noteHtml(n,"recent")).join("") : '<div class="card sub">No notes in the last 5 minutes. The run may be between notes, or Mosan is not being used yet.</div>';
+
+  h += '<h2>Older notes ('+older.length+', newest first)</h2>';
+  h += older.slice(0,30).map(n=>noteHtml(n,"dim")).join("") || '<div class="card sub">None.</div>';
+  if(older.length>30) h += '<div class="sub">… and '+(older.length-30)+' more (open notes.jsonl for the full log).</div>';
+
+  if((props.proposals||[]).length){
+    h += '<h2>Proposals</h2><div class="card">';
+    for(const p of props.proposals){
+      h += '<div><span class="pill '+(p.status==="applied"?"ok":"")+'">'+esc(p.status)+'</span> <code>'+esc(p.id)+'</code> — '+esc(p.target||"")+'</div>';
+      h += '<div class="sub">'+esc(p.reason||"")+'</div>';
+    }
+    h += '</div>';
+  }
+
+  document.getElementById("app").innerHTML = h;
+  document.getElementById("err").textContent = "";
+}
+
+async function tick(){
+  try{ await load(); }
+  catch(e){
+    document.getElementById("err").textContent = "Could not load Mosan data: " + e.message + " — Serve this folder over HTTP (see below), do not open as file:// in strict browsers.";
+    document.getElementById("updated").textContent = "Last checked: " + new Date().toUTCString() + " (failed)";
+  }
+}
+tick();
+setInterval(tick, REFRESH_MS);
+</script>
+</body>
+</html>

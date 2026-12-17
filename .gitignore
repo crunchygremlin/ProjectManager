@@ -4,6 +4,8 @@
 /*
 
 !/.gitignore
+!/mosan/
+!/timer/
 !/AGENTS.md
 !/PROJECTS.md
 !/projects.sh

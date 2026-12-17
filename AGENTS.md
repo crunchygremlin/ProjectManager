@@ -106,3 +106,17 @@ Do not run bare `git` in this directory and read it as a subproject's state.
   sub-repos never become gitlinks.
 - Memory entries are facts and dates, newest at the top; delete what is settled.
 - Skills in `skills/` are installed by symlink into `~/.agents/skills/`.
+- For a file size use `stat -c %s <file>`. `wc -c -w` prints only the counts you
+  ask for, but in a fixed order (lines, words, bytes), so its first column is
+  words and not bytes.
+- Mosan end order: work, `mosan_closeout`, `mosan_review`, then one
+  `mosan_propose` in the same turn for each cause in the review `blocked`
+  or `better` text (one per cause, evidence is the review note id). Each
+  one ends as `applied` or `rejected` with a reason. If no rule change is
+  right, file it as `rejected` with the reason. Each `blocked`/`better`
+  item names its target file or rule. Then a final `mosan_state` as the
+  last call names each proposal id and its status, or says none found.
+  Do not end a turn on a review result.
+- Record your own fault as a `lesson` note (`kind: "lesson"`), even if you
+  fixed it at once. Do not leave it only in closeout or review text. A later
+  search by kind must find it.

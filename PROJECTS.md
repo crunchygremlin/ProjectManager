@@ -1,17 +1,17 @@
 # Projects
 
-Generated 2026-12-12 02:42 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
+Generated 2026-12-17 00:18 by `projects.sh`. Refresh after a session: `~/Code/projects.sh > ~/Code/PROJECTS.md`
 
 | Project | Branch | Last commit | Dirty | Untracked | Newest file |
 |---|---|---|---:|---:|---|
-| `~/Code/lab-core` | main | 2026-12-12 | 8 | 1 | 2026-12-12 02:41 templates/audit.md |
-| `~/Code/STSA-Ship` | main | 2026-12-04 | 17 | 96 | 2026-12-12 00:31 stardrives/stardrive4/game/Mods/Star Trek/Weapons/Torpedoes/vulcan/vul_torpedo_bomb_mk1.xml |
-| `~/Code/stardrive-ship-lab` | main | 2026-12-12 | 5 | 1 | 2026-12-12 02:42 skill/references/movement/m4-damage-map.md |
+| `~/Code/lab-core` | main | 2026-12-13 | 8 | 8 | 2026-12-12 02:41 templates/audit.md |
+| `~/Code/STSA-Ship` | main | 2026-12-04 | 17 | 97 | 2026-12-13 17:49 stardrives/stardrive4/game/Mods/Star Trek/ShipDesigns/Crawl/LLM-Node TacticalPyramid r14881.design |
+| `~/Code/stardrive-ship-lab` | main | 2026-12-12 | 110 | 34 | 2026-12-17 00:16 .mosan/mosan.db-wal |
 | `~/Code/era-explorer` | main | 2026-11-26 | 1 | 0 | 2026-11-29 05:01 era-scan.py |
 | `~/Code/DarkDelve` | master | 2026-11-08 | 25 | 12 | 2026-11-29 11:49 logs/combat_damage_10ab3064.json |
 | `~/Code/pixel-dungeon` | master | 2026-03-19 | 0 | 0 | 2026-12-08 00:06 ios/robovm.properties |
 | `~/Code/scratch` | main | (no commits) | 0 | 9 | 2026-11-26 23:10 shadowbrain-stardrive-nn-shape.jsonl |
-| `/mnt/fire/StarDrive` | main | 2026-12-09 | 2 | 753 | 2026-12-10 12:28 game/Content/ShipDesigns/Prototypes/LLM Kulrathi Talon Fast.design |
+| `/mnt/fire/StarDrive` | main | 2026-12-09 | 2 | 767 | 2026-12-16 03:57 game/blackbox.log |
 | `~/Code/kit` | main | 2026-11-26 | 0 | 0 | 2026-11-26 17:07 moddable/ui-assets.html |
 
 ## In flight
@@ -21,18 +21,26 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/lab-core
 
-- (deleted, unstaged)  skills/fleet-design/SKILL.md
+- (deleted, unstaged)  timer
+- (deleted, unstaged)  skills/mosan-troubleshooting
 - (deleted, unstaged)  PROJECTS.md
-- (deleted, unstaged)  memory/stsa-ship.md
-- (deleted, unstaged)  memory/orchestrator.md
-- (deleted, unstaged)  memory/lab-core.md
-- (deleted, unstaged)  lab-core/templates/audit.md
-- (deleted, unstaged)  lab-core/SPEC.md
-- (deleted, unstaged)  lab-core/README.md
+- (deleted, unstaged)  mosan/status.html
+- (deleted, unstaged)  mosan/mcp/test-client.js
+- (deleted, unstaged)  mosan/mcp/store_json.js
+- (deleted, unstaged)  mosan/mcp/store.js
+- (deleted, unstaged)  mosan/mcp/server.js
+- (deleted, unstaged)  mosan/mcp/README.md
+- (deleted, unstaged)  mosan/mcp/plans
+- (deleted, unstaged)  mosan/mcp/nodify.js
+- (deleted, unstaged)  mosan/mcp/graphify.js
+- (deleted, unstaged)  mosan/blank-test-notes.md
+- (deleted, unstaged)  memory/stardrive-ship-lab.md
+- (deleted, unstaged)  .gitignore
 - (deleted, unstaged)  AGENTS.md
 
 ### ~/Code/STSA-Ship
 
+- 2026-12-13 02:17  designs/s8472
 - 2026-12-10 18:32  README.md
 - 2026-12-08 23:58  docs/stsa-data.json
 - 2026-12-08 23:58  docs/status.md
@@ -149,12 +157,150 @@ probably archaeology - commit it, move it, or delete it.
 
 ### ~/Code/stardrive-ship-lab
 
-- 2026-12-12 02:42  skill/references/meta/audit.md
-- 2026-12-12 02:41  skill/references/meta/runs/2026-12-12-hub-compaction.ledger.md
-- 2026-12-12 02:41  skill/references/meta/attempt-index.md
-- 2026-12-12 02:41  mcp/test-lab-core.js
-- 2026-12-12 02:41  mcp/test-audit.js
-- 2026-12-12 02:41  mcp/audit.js
+- 2026-12-16 23:48  .mosan
+- 2026-12-16 23:48  mcp/dashboard.js
+- 2026-12-16 04:47  skill/SKILL.md
+- 2026-12-16 03:51  ships/packs/vulfen-line/Relic
+- 2026-12-16 03:32  ships/packs/vulfen-line/PD
+- 2026-12-16 03:01  ships/packs/vulfen-line/Engines
+- 2026-12-16 02:54  mcp/server.js
+- 2026-12-16 01:13  ships/packs/vulfen-line/Beam
+- 2026-12-16 00:59  ships/packs/vulfen-line/Shell
+- 2026-12-15 23:53  ships/packs/vulfen-line/Power
+- 2026-12-15 23:53  ships/packs/vulfen-line/Ordnance
+- 2026-12-15 23:53  ships/packs/vulfen-line/Kinetic
+- 2026-12-15 23:53  ships/packs/vulfen-line/Drain
+- 2026-12-15 23:53  ships/packs/vulfen-line/Defence
+- 2026-12-15 02:28  skill/references/strategies/tech-strategies.md
+- 2026-12-15 02:28  skill/references/strategies/SCHEMA.md
+- 2026-12-15 02:28  skill/references/strategies/s3-beam-gunline.md
+- 2026-12-15 02:28  skill/references/strategies/s2-ordnance-standoff.md
+- 2026-12-15 02:28  skill/references/strategies/s1-kinetic-wall.md
+- 2026-12-15 02:28  skill/references/strategies/E1.md
+- 2026-12-15 02:28  skill/references/operations/support-slot.md
+- 2026-12-15 02:28  skill/references/operations/stations-boarding.md
+- 2026-12-15 02:28  skill/references/operations/civilian-orbital.md
+- 2026-12-15 02:28  skill/references/nn/SCHEMA.md
+- 2026-12-15 02:28  skill/references/nn/RESEARCH-PLAN.md
+- 2026-12-15 02:28  skill/references/movement/SCHEMA.md
+- 2026-12-15 02:28  skill/references/movement/m5-combat-stance.md
+- 2026-12-15 02:28  skill/references/movement/m4-damage-map.md
+- 2026-12-15 02:28  skill/references/movement/m3-warp-power.md
+- 2026-12-15 02:28  skill/references/movement/m2-planet-inhibition.md
+- 2026-12-15 02:28  skill/references/movement/m1-warp-end.md
+- 2026-12-15 02:28  skill/references/mods/stsa/tech-strategies.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/tech-crawl.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/stsa-planet.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/romulan-line-plan.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/race-lines.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/orbital-lines.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/orbital-doctrine.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/line-variance.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/klingon-pack-readme.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/klingon-line-groups.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/instrumentation-knobs.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/federation-line-plan.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/feature-request-combat-logging.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/e4-ships.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/crawl-ledger-species8472.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/crawl-ledger-romulan.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/crawl-ledger.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/crawl-ledger-freeborg.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/crawl-ledger-cardassia.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/cluster-board.md
+- 2026-12-15 02:28  skill/references/mods/stsa/records/cardassia-line-plan.md
+- 2026-12-15 02:28  skill/references/mods/stsa/notes.md
+- 2026-12-15 02:28  skill/references/mods/stsa/ladder.md
+- 2026-12-15 02:28  skill/references/mods/stsa/00-index.md
+- 2026-12-15 02:28  skill/references/mods/SCHEMA.md
+- 2026-12-15 02:28  skill/references/meta/training-logic.md
+- 2026-12-15 02:28  skill/references/meta/runs/2026-12-13-species8472-crawl.ledger.md
+- 2026-12-15 02:28  skill/references/meta/runs/2026-12-13-romulan-crawl.ledger.md
+- 2026-12-15 02:28  skill/references/meta/runs/2026-12-13-freeborg-crawl.ledger.md
+- 2026-12-15 02:28  skill/references/meta/runs/2026-12-13-cardassia-crawl.ledger.md
+- 2026-12-15 02:28  skill/references/meta/runs/2026-12-12-species8472-functional-set.ledger.md
+- 2026-12-15 02:28  skill/references/meta/runs/2026-12-12-species8472-adoption.ledger.md
+- 2026-12-15 02:28  skill/references/meta/runs/2026-12-12-lab-core-redesign.ledger.md
+- 2026-12-15 02:28  skill/references/meta/runs/2026-12-12-hub-compaction.ledger.md
+- 2026-12-15 02:28  skill/references/meta/runs/2026-12-12-audit.ledger.md
+- 2026-12-15 02:28  skill/references/meta/lockbox.md
+- 2026-12-15 02:28  skill/references/meta/evidence.md
+- 2026-12-15 02:28  skill/references/meta/chronicle.md
+- 2026-12-15 02:28  skill/references/meta/audit.md
+- 2026-12-15 02:28  skill/references/meta/attempt-index.md
+- 2026-12-15 02:28  skill/references/kestrel-report.md
+- 2026-12-15 02:28  skill/references/kestrel5-report.md
+- 2026-12-15 02:28  skill/references/fleet/SCHEMA.md
+- 2026-12-15 02:28  skill/references/fleet-lab-README.md
+- 2026-12-15 02:28  skill/references/fleet/f1-scenarios.md
+- 2026-12-15 02:28  skill/references/evolution/TECHLINES.md
+- 2026-12-15 02:28  skill/references/evolution/STANCES.md
+- 2026-12-15 02:28  skill/references/evolution/KINETIC-WALK.md
+- 2026-12-15 02:28  skill/references/evolution/FINDINGS.md
+- 2026-12-15 02:28  skill/references/evolution/FIELD.md
+- 2026-12-15 02:28  skill/references/evolution/ARCHETYPES.md
+- 2026-12-15 02:28  skill/references/BOMBER-SCENARIOS.md
+- 2026-12-15 02:28  skill/references/ANALYSIS-PROMPT.md
+- 2026-12-15 02:27  skill/references/meta/tech-clusters.md
+- 2026-12-15 02:26  skill/references/meta/knobs.md
+- 2026-12-15 02:25  skill/references/mods/stsa/clusters/c9-romulan.md
+- 2026-12-15 02:25  skill/references/mods/stsa/clusters/c8-remnant.md
+- 2026-12-15 02:25  skill/references/mods/stsa/clusters/c7-orion.md
+- 2026-12-15 02:25  skill/references/mods/stsa/clusters/c6-klingon.md
+- 2026-12-15 02:25  skill/references/mods/stsa/clusters/c11-vulcan.md
+- 2026-12-15 02:25  skill/references/mods/stsa/clusters/c11-species8472.md
+- 2026-12-15 02:25  skill/references/mods/stsa/clusters/c10-fed.md
+- 2026-12-15 02:21  skill/references/mods/stsa/clusters/c5-freeborg.md
+- 2026-12-15 02:20  skill/references/mods/stsa/clusters/c4-dominion.md
+- 2026-12-15 02:20  skill/references/mods/stsa/clusters/c3-cardassia.md
+- 2026-12-15 02:19  skill/references/mods/stsa/clusters/c2-corsair.md
+- 2026-12-15 02:06  mcp/test-client.js
+- 2026-12-15 02:05  mcp/shiplab-nodes.js
+- 2026-12-15 01:22  mcp/mosan
+- 2026-12-15 01:22  .gitignore
+- 2026-12-15 00:25  skill/references/mods/stsa/clusters/c1-cordrazine.md
+- 2026-12-13 17:49  crawl/tech-crawl.py
+- 2026-12-13 17:49  crawl/designs/freeborg/LLM-Node TacticalPyramid r14881.design
+- 2026-12-13 17:49  crawl/designs/freeborg/LLM-Node Sphere r4880.design
+- 2026-12-13 17:49  crawl/designs/freeborg/LLM-Node Pyramid r11380.design
+- 2026-12-13 17:49  crawl/designs/freeborg/LLM-Node Cylinder r1380.design
+- 2026-12-13 17:49  crawl/designs/freeborg/LLM-Node Cube r28350.design
+- 2026-12-13 17:49  crawl/designs/freeborg/LLM-Node Cube r23881.design
+- 2026-12-13 17:46  crawl/specs/crawl-ledger-freeborg.md
+- 2026-12-13 17:45  crawl/specs/crawl/crawl-freeborg.txt
+- 2026-12-13 17:45  crawl/specs/crawl-all.txt
+- 2026-12-13 17:42  crawl/specs/layouts
+- 2026-12-13 04:20  crawl/specs/crawl-ledger-starfleet.md
+- 2026-12-13 04:04  crawl/specs/crawl/crawl-species8472.txt
+- 2026-12-13 04:03  crawl/designs/starfleet/LLM-Sabre Sovereign r11380.design
+- 2026-12-13 04:03  crawl/designs/starfleet/LLM-Sabre Galaxy Class r23881.design
+- 2026-12-13 04:03  crawl/designs/starfleet/LLM-Sabre Excelsior r1380.design
+- 2026-12-13 04:03  crawl/designs/starfleet/LLM-Sabre Akira r4880.design
+- 2026-12-13 03:56  crawl/designs/dominion/LLM-Chain Reaper r23781.design
+- 2026-12-13 03:56  crawl/designs/dominion/LLM-Chain Leviathan r1280.design
+- 2026-12-13 03:56  crawl/designs/dominion/LLM-Chain Enslaver r4780.design
+- 2026-12-13 03:56  crawl/designs/dominion/LLM-Chain Devastator r11280.design
+- 2026-12-13 03:55  crawl/specs/crawl-ledger-dominion.md
+- 2026-12-13 03:40  crawl/specs/crawl-ledger-klingon.md
+- 2026-12-13 03:39  crawl/designs/klingon/LLM-Blade Warblood r11280.design
+- 2026-12-13 03:39  crawl/designs/klingon/LLM-Blade QehRal r14781.design
+- 2026-12-13 03:39  crawl/designs/klingon/LLM-Blade NeghVar r23781.design
+- 2026-12-13 03:26  crawl/specs/crawl-ledger-romulan.md
+- 2026-12-13 03:26  crawl/designs/romulan/LLM-Talon Venator r11280.design
+- 2026-12-13 03:26  crawl/designs/romulan/LLM-Talon Noraxan r4780.design
+- 2026-12-13 03:26  crawl/designs/romulan/LLM-Talon Griffin r1280.design
+- 2026-12-13 03:26  crawl/designs/romulan/LLM-Talon DDeridex r23781.design
+- 2026-12-13 03:05  crawl/specs/build-cardassia.log
+- 2026-12-13 03:05  crawl/designs/cardassia/LLM-Sabre Tonga r23781.design
+- 2026-12-13 03:05  crawl/designs/cardassia/LLM-Sabre Kulinor r6600.design
+- 2026-12-13 03:05  crawl/designs/cardassia/LLM-Sabre Hutet r11280.design
+- 2026-12-13 03:05  crawl/designs/cardassia/LLM-Sabre Brinok r14781.design
+- 2026-12-13 03:03  crawl/specs/crawl-ledger-cardassia.md
+- 2026-12-13 02:16  crawl/specs/crawl-ledger-species8472.md
+- 2026-12-13 02:15  scripts/stsa/tech-line.py
+- 2026-12-13 02:15  crawl/designs/species8472
+- 2026-12-13 02:14  scripts/stsa/race-fill.py
+- 2026-12-13 02:14  scripts/stsa/arena-parallel.sh
 
 ### ~/Code/era-explorer
 
@@ -217,6 +363,20 @@ probably archaeology - commit it, move it, or delete it.
 
 ### /mnt/fire/StarDrive
 
+- 2026-12-16 03:54  game/Content/ShipDesigns/Vulfar/Military/Ordnance
+- 2026-12-16 03:50  game/Content/ShipDesigns/Vulfar/Military/Relic
+- 2026-12-16 03:46  game/Content/ShipDesigns/Vulfar/Military/Defence
+- 2026-12-16 03:31  game/Content/ShipDesigns/Vulfar/Military/PD
+- 2026-12-16 02:58  game/Content/ShipDesigns/Vulfar/Military/Engines
+- 2026-12-16 02:16  game/Content/ShipDesigns/Vulfar/Military/Drain
+- 2026-12-16 02:03  game/Content/ShipDesigns/Vulfar/Military/Kinetic
+- 2026-12-16 01:13  game/Content/ShipDesigns/Vulfar/Military/Beam
+- 2026-12-16 00:59  game/Content/ShipDesigns/Vulfar/Military/Shell
+- 2026-12-15 23:47  game/Content/ShipDesigns/Vulfar/Military/Power
+- 2026-12-13 20:27  game/Content/ShipDesigns/LLM Terran Wren mk1.design
+- 2026-12-13 20:27  game/Content/ShipDesigns/LLM Terran Lark mk1.design
+- 2026-12-13 18:15  game/Content/ShipDesigns/Prototypes/LLM Terran Wren mk1.design
+- 2026-12-13 18:14  game/Content/ShipDesigns/Prototypes/LLM Terran Lark mk1.design
 - 2026-12-10 12:28  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Talon Fast.design
 - 2026-12-10 12:28  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Mauler GFast.design
 - 2026-12-10 12:27  game/Content/ShipDesigns/Prototypes/LLM Kulrathi Yamamoto Guns.design

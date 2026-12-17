@@ -63,7 +63,7 @@ async function main() {
     // tools/list exact set
     const tools = await request(child, "tools/list", {});
     const names = tools.tools.map((t) => t.name).sort();
-    const expect = "mosan_closeout,mosan_log,mosan_note,mosan_project,mosan_propose,mosan_read,mosan_review,mosan_state,mosan_status";
+    const expect = "mosan_closeout,mosan_link,mosan_links,mosan_log,mosan_node,mosan_note,mosan_project,mosan_propose,mosan_read,mosan_review,mosan_state,mosan_status";
     assert(names.join(",") === expect, "tool names: " + names.join(","));
     assert(String(init.instructions).includes("Usage contract"), "contract in instructions");
     for (const t of tools.tools) { if (t.name === "mosan_status") assert(String(t.description).includes("Usage contract"), "contract in " + t.name); }
@@ -340,14 +340,62 @@ async function main() {
     assert(s.error, "review empty rejected");
     console.log("ok error guards");
 
-    // on-disk JSON proof
+    // v0.18.0: SQLite node store, links, generic nodes, read not_found (no reject)
+    s = await call(child, "mosan_status", { project: "stardrive-ship-lab" });
+    assert(s.storage && s.storage.engine === "sqlite", "status storage sqlite, got " + JSON.stringify(s.storage || {}));
+    r = await call(child, "mosan_read", { project: "stardrive-ship-lab", id: "n_DOESNOTEXIST" });
+    assert(r.found === false && r.not_found === "n_DOESNOTEXIST" && r.total === 0, "read by missing id -> not_found not reject, got " + JSON.stringify(r));
+    r = await call(child, "mosan_read", { project: "stardrive-ship-lab", kind: "proposal", id: "p_NOPE" });
+    assert(r.found === false && r.not_found === "p_NOPE" && r.total === 0, "proposal read missing id -> not_found, got " + JSON.stringify(r));
+    const linkTarget = noteId;
+    let lk = await call(child, "mosan_links", { project: "stardrive-ship-lab", id: pid });
+    assert(lk.found === true && lk.outgoing.some((e) => e.rel === "evidence" && e.dst === linkTarget), "links evidence from proposal, got " + JSON.stringify(lk));
+    assert(lk.outgoing.some((e) => e.rel === "target_file" && e.dst.startsWith("file:")), "links target_file, got " + JSON.stringify(lk.outgoing));
+    lk = await call(child, "mosan_links", { project: "stardrive-ship-lab", id: linkTarget });
+    assert(lk.incoming.some((e) => e.rel === "evidence" && e.src === pid), "links incoming evidence, got " + JSON.stringify(lk));
+    lk = await call(child, "mosan_links", { project: "stardrive-ship-lab", id: "n_NOPE" });
+    assert(lk.found === false && lk.outgoing.length === 0 && lk.incoming.length === 0, "links missing id -> found false, got " + JSON.stringify(lk));
+    s = await call(child, "mosan_node", { project: "probe2", kind: "knob", text: "Knob: reactor size controls flow." });
+    assert(s.ok === true && s.node && s.node.kind === "knob", "generic node created, got " + JSON.stringify(s.node || s));
+    const knobId = s.node.id;
+    s = await call(child, "mosan_link", { project: "probe2", src: knobId, rel: "requires", dst: "file:content.md" });
+    assert(s.ok === true && s.link && s.link.src === knobId && s.link.dst === "file:content.md", "manual link created, got " + JSON.stringify(s));
+    lk = await call(child, "mosan_links", { project: "probe2", id: knobId });
+    assert(lk.outgoing.some((e) => e.rel === "requires" && e.dst === "file:content.md"), "manual link read back, got " + JSON.stringify(lk));
+    // duplicate edge is ignored, not an error
+    s = await call(child, "mosan_link", { project: "probe2", src: knobId, rel: "requires", dst: "file:content.md" });
+    assert(s.ok === true && s.link.created === false, "duplicate link ignored, got " + JSON.stringify(s));
+    console.log("ok sqlite + links + not_found (v0.18.0)");
+
+    // v0.19.0: model that made each note/proposal/node is recorded and filterable
+    s = await call(child, "mosan_note", { project: "probe2", kind: "note", text: "model probe A", model: "TestModel-A" });
+    assert(s.ok === true && s.note.model === "TestModel-A", "note stores model, got " + JSON.stringify(s.note || s));
+    const modelNoteA = s.note.id;
+    s = await call(child, "mosan_note", { project: "probe2", kind: "note", text: "model probe B no model" });
+    assert(s.ok === true && !s.note.model, "note without model stays null/unknown, got " + JSON.stringify(s.note || s));
+    r = await call(child, "mosan_read", { project: "probe2", model: "TestModel-A" });
+    assert(r.type === "notes" && r.total === 1 && r.notes[0].id === modelNoteA, "read filter by model, got " + JSON.stringify(r));
+    s = await call(child, "mosan_propose", { project: "probe2", target: "PLAN.md", reason: "model probe", evidence: [], change: "model proposal", model: "TestModel-B" });
+    assert(s.ok === true && s.proposal.model === "TestModel-B", "proposal stores model, got " + JSON.stringify(s.proposal || s));
+    const modelPid = s.proposal.id;
+    s = await call(child, "mosan_propose", { project: "probe2", id: modelPid, status: "checked", model: "OtherModel", check: "probe check" });
+    assert(s.proposal.model === "TestModel-B", "proposal update keeps first model, got " + JSON.stringify(s.proposal || s));
+    r = await call(child, "mosan_read", { project: "probe2", kind: "proposal", model: "TestModel-B" });
+    assert(r.type === "proposals" && r.total === 1 && r.proposals[0].id === modelPid, "proposal read filter by model, got " + JSON.stringify(r));
+    lk = await call(child, "mosan_links", { project: "probe2", id: modelNoteA });
+    assert(lk.model === "TestModel-A", "links shows model, got " + JSON.stringify(lk));
+    s = await call(child, "mosan_node", { project: "probe2", kind: "knob", text: "Knob: model probe node.", model: "TestModel-C" });
+    assert(s.ok === true && s.node.model === "TestModel-C", "generic node stores model, got " + JSON.stringify(s.node || s));
+    s = await call(child, "mosan_status", { project: "probe2" });
+    assert("session_model" in s, "status exposes session_model, got " + JSON.stringify(Object.keys(s)));
+    console.log("ok model tracking (v0.19.0)");
+
+    // on-disk SQLite proof (legacy JSON files are no longer written)
+    const dbFile = path.join(tmpRoot, "mosan.db");
+    assert(fs.existsSync(dbFile), "mosan.db on disk");
     const projDir = path.join(tmpRoot, "projects", "stardrive-ship-lab");
-    assert(fs.existsSync(path.join(projDir, "state.json")), "state.json on disk");
-    assert(fs.existsSync(path.join(projDir, "notes.jsonl")), "notes.jsonl on disk");
-    assert(fs.existsSync(path.join(projDir, "proposals.json")), "proposals.json on disk");
-    const reg = JSON.parse(fs.readFileSync(path.join(tmpRoot, "projects.json"), "utf8"));
-    assert(reg.projects["stardrive-ship-lab"], "registry on disk");
-    console.log("ok on-disk JSON");
+    assert(!fs.existsSync(path.join(projDir, "notes.jsonl")), "no notes.jsonl written by sqlite store");
+    console.log("ok on-disk SQLite");
 
     console.log("\nALL PASS  (test data root: " + tmpRoot + ")");
     child.kill();

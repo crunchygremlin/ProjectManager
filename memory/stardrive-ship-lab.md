@@ -1,5 +1,59 @@
 # ship lab
 
+## 2026-12-15 (graphify test: LLM plan nodes for c1 — heading split rejected)
+
+- User said heading split is not enough. Nodes must be graph-ready. LLM decides units and links.
+- New tool `mosan/mcp/graphify.js`: reads an LLM JSON plan, checks each excerpt is verbatim in the file, reports coverage, stores nodes, writes pointer stub, keeps backup in `.nodify-backup/<ts>/`.
+- Plan file: `mosan/mcp/plans/c1-cordrazine.graph.json`. 32 nodes. Kinds: weapon, defence, race-counts, cheapest-hull-row, dial, theme, ship-record, tool, inventory.
+- Each node has concept edge `is_a -> concept:...` and typed edges e.g. `part_of -> concept:cluster:C1`, `placement -> concept:placement:flank`, `uses_tactic -> concept:tactic:ShortRange`.
+- Dry-run: 0 problems, coverage 96.8%. Missing text is joins and blank lines only.
+- Live run: file node `n_mxofstcz_245889`, 32 nodes, backup `stardrive-ship-lab/.nodify-backup/2026-12-15T08-25-54-024Z/c1-cordrazine.md.orig.bak`. File on disk is now pointer stub, 2739 bytes listed by `ls` (stub text with node list).
+- Verify: `graphify.js --verify` ok, 32 nodes, no bad hashes. Mosan test-client ALL PASS.
+- Bulk conversion still pending user approval. Scope proposed: `skill/references/**/*.md`, exclude `SKILL.md`.
+
+## 2026-12-15 (nodify test: one resource file to nodes — bulk pending approval)
+
+- **Test done on one file only.** `skill/references/mods/stsa/clusters/c1-cordrazine.md` (3571 bytes, LF) converted with new script `mosan/mcp/nodify.js`: 1 file node (`n_mxoesfjj_dbc3a9`, kind `resource-file`) + 6 section nodes (`resource-section`, headings split on `#`/`##`), `contains` edges file->sections, `in_file` edges back, plus a `file:` edge to the path. Section text is exact file text. Model on nodes: `nodify-script`.
+- **Stub proven, then reverted.** File replaced by 684-byte pointer stub (project, file node id, sha256, one line per section, rebuild command). Rebuild from nodes matched the original sha256 (`63a47538...`). `--restore` rebuilt the file and hash matched again. On-disk file is the original again; nodes stay in the hub DB. A second nodify run reported `alreadyNodified` and changed nothing.
+- **Store patch.** `mosan/mcp/store.js`: removed the 8000-char slice on node text (sections can be long) and added `meta.edges` support in `insertEdges` (used for `contains`). Syntax OK; Mosan test-client ALL PASS after patch and after test.
+- **Open before bulk.** (1) Live test on a file with a section over 8000 chars (dry-run `BOMBER-SCENARIOS.md` first) — storage path is now unbounded but only proven on a 1570-char max section. (2) Check `store_json.js` fallback for the same slice. (3) Add `.nodify-backup/` to shiplab `.gitignore` (backups now at `stardrive-ship-lab/.nodify-backup/2026-12-15T07-57-36-545Z/`). (4) Re-stub fix: after `--restore`, nodify does not re-stub; bulk prep must leave test file as stub if approved. (5) Scope decision: proposed `skill/references/**/*.md` only; `SKILL.md` route file stays a real file; `*.json` data files stay files. Pure no-file form (delete file, nodes only) is a later step — needs SKILL.md/index links changed to node ids.
+- **Git state.** Hub: `store.js` patch + new `nodify.js` uncommitted. Shiplab: c1 restored (no net content change); `.nodify-backup/` untracked. Do not commit without Daimos word. No Mosan closeout possible in-session; proposals: none found.
+
+## 2026-12-14 (Mosan database for shiplab users — deferred, come back to this)
+
+- **Plan.** Shiplab gets its own database file, `mosan.db`, in its own git repo. The hub database stays the live one. Sessions run from the hub and write nodes there, tagged by project. Before a shiplab push, copy the shiplab nodes and their links from the hub database into the shiplab database file, checkpoint it, and push that one file. Other people clone shiplab and can build ships from its nodes at once.
+- **Open point: automatic database find.** Today the Mosan server opens `~/Code/.mosan` unless `MOSAN_ROOT` is set (`mosan/mcp/store.js:28`). A shiplab user needs the server to find the shiplab database on its own. Fix: if `MOSAN_ROOT` is not set, walk up from the session folder and use the first `.mosan/mosan.db` found; fall back to `~/Code/.mosan`. Keep `MOSAN_ROOT` as the override. A repo config file is not proven for Freebuff, so do not rely on it alone.
+- **Also open.** Mosan code inside shiplab: a referenced sub-repo (one exact version, needs `--recurse-submodules` on clone) or a vendored copy. Pick one when this resumes. Git cannot merge two database files, so the copy step is one-way only: hub (live) -> shiplab (published). Send only `mosan.db`, never `-wal`/`-shm`.
+- **Note.** A lot of populating work is still ahead before this matters. Nothing was changed tonight.
+
+## 2026-12-13 (STSA: Species8472's first tech crawl — 6 rungs, 36 flights, one bad rung)
+
+- **Why this race.** Species8472 was the only researchable race with no crawl: the 0014 campaign's 17
+  races never included it, and its cluster file carried the race dial as unverified. It had 5 hand designs
+  from 2026-12-12 and no measured curve.
+- **The crawl.** Rungs where the biggest combat hull grows: `S8472_Raider` 34 cells (r0), `S8472_Frigate`
+  123 (r380), `S8472_Cruiser2` 260 (r1280), `S8472_Battleship` 776 (r4780), `S8472_Titan` 1827 (r14781),
+  plus the end-of-tree second fit at r28350. Patrol/Cruiser/HeavyCruiser/Carrier/Battlecruiser/Dreadnought
+  are branches (smaller than the rung already held). 6 designs, `errors: 0`, fill 99-100 %.
+- **Result: 4 of 5 transitions pass.** Exchange 0.03 → 0.51 → 5.47 → 77.93; `taken/hp` 0.57 → 0.66 →
+  0.14 → 0.00. The one failure is the frigate r380 (`hp share up`): it buys 5 `auto_turets_mk1` and 2
+  shields, 44 of 123 cells as plate, and loses 66 % of its hull for a 0.51 exchange. Both Titan rungs read
+  `taken 0` — the bench dies inside the 60 s window, so r14781 vs r28350 is not a step (crystal vs ablative
+  plate, unpriceable at this n).
+- **Race dial now prints** (`race-brief.py --race Species8472 --all-rungs`): `ShipCostMod -0.20`,
+  `ModHpModifier +0.20`, `TargetingModifier +0.20`. The cluster file's "unverified" was the tool, not the
+  race.
+- **The tooling was broken by migration, not by data.** `scripts/stsa/` moved one level deeper than
+  `tools/`: `tech-line.py` looked for era-explorer at `stardrive-ship-lab/era-explorer`, `arena-parallel.sh`
+  resolved installs at `scripts/stardrives`, `crawl/tech-crawl.py` loaded `race-fill.py`/`aar.py` from its
+  own dir and wrote to a nonexistent `specs/layouts`. All fixed; `race-fill.py` also gained the Species8472
+  steel (`S8472_SteelArmorSmall`), folder and name word. 36 flights in 5.9 s (6.11/s) after the fix.
+- Records: `skill/references/meta/runs/2026-12-13-species8472-crawl.ledger.md`, attempt-index row,
+  `records/crawl-ledger-species8472.md`, cluster `c11` updated. Designs live in `crawl/designs/species8472/`
+  and `~/Code/STSA-Ship/designs/s8472/`.
+- **Next, one knob:** rebuild r380 with an armour floor in `fit()` (reserve plate before mounts when the
+  rung's hull grows >2x), re-fly its 6 flights.
+
 ## 2026-12-07 (health margin + comparison: B1r and three defender pools)
 
 - **(a) Health margin bought.** `FB B1r Flagship` = `FB B1q Flagship` + **89 `Crystal Armor Small`** in the
