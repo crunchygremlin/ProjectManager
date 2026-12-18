@@ -192,8 +192,8 @@ async function main() {
     const revId = s.review.id;
     s = await call(child, "mosan_closeout", { project: "review-probe", text: "probe closeout one", confirm_root: true });
     assert(Array.isArray(s.warnings) && s.warnings.some((w) => String(w).includes(revId) && String(w).includes("from_review")), "closeout warns on review cause without proposal");
-    s = await call(child, "mosan_propose", { project: "review-probe", target: "AGENTS.md", reason: "cause named in review", evidence: [revId], change: "Add rule", files: ["AGENTS.md"], from_review: revId });
-    assert(s.ok === true && s.proposal.status === "proposed", "review-probe proposal created");
+    s = await call(child, "mosan_propose", { project: "review-probe", target: "AGENTS.md", reason: "cause named in review", evidence: [revId], change: "Add rule", files: ["AGENTS.md"], from_review: revId, status: "applied", result: "applied in test" });
+    assert(s.ok === true && s.proposal.status === "applied", "review-probe proposal created");
     await call(child, "mosan_propose", { project: "review-probe", target: "AGENTS.md", reason: "second cause named in review", evidence: [revId], change: "Add second rule", files: ["AGENTS.md"], from_review: revId, status: "rejected", result: "no rule change needed" });
     s = await call(child, "mosan_closeout", { project: "review-probe", text: "probe closeout two after proposal", confirm_root: true });
     assert(!(Array.isArray(s.warnings) && s.warnings.some((w) => String(w).includes(revId))), "closeout warning clears after linked proposal");
@@ -270,7 +270,7 @@ async function main() {
     const rev5 = s.review.id;
     s = await call(child, "mosan_state", { project: "probe5", patch: { step: "running" } });
     assert(Array.isArray(s.warnings) && s.warnings.some((w) => String(w).includes(rev5) && String(w).includes("2 cause")), "from_review warning shows 2 causes needed");
-    await call(child, "mosan_propose", { project: "probe5", target: "PLAN.md", reason: "cause 1", evidence: [], change: "fix 1", from_review: rev5 });
+    await call(child, "mosan_propose", { project: "probe5", target: "PLAN.md", reason: "cause 1", evidence: [], change: "fix 1", from_review: rev5, status: "applied", result: "fix 1 applied" });
     s = await call(child, "mosan_state", { project: "probe5", patch: { step: "running2" } });
     assert(Array.isArray(s.warnings) && s.warnings.some((w) => String(w).includes(rev5)), "one from_review proposal still warns");
     await call(child, "mosan_propose", { project: "probe5", target: "PLAN.md", reason: "cause 2", evidence: [], change: "fix 2", from_review: rev5, status: "rejected", result: "no rule change needed now" });
